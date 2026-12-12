@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { toast } from 'sonner'
 import initialList from './list.json'
-import { RandomLayout } from './components/random-layout'
+import { MasonryGallery } from './components/masonry-gallery'
 import UploadDialog from './components/upload-dialog'
 import { pushPictures } from './services/push-pictures'
 import type { ImageItem } from '../projects/components/image-upload-dialog'
@@ -123,19 +123,16 @@ export default function Page() {
 		})
 	}
 
-	const handleDeleteGroup = (picture: Picture) => {
-		if (!confirm('确定要删除这一组图片吗？')) return
-
-		setPictures(prev => prev.filter(p => p.id !== picture.id))
-		setImageItems(prev => {
-			const next = new Map(prev)
-			for (const key of next.keys()) {
-				if (key.startsWith(`${picture.id}::`)) {
-					next.delete(key)
+	const handleUpdateDescription = (pictureId: string, description: string) => {
+		setPictures(prev =>
+			prev.map(picture => {
+				if (picture.id !== pictureId) return picture
+				return {
+					...picture,
+					description: description || undefined
 				}
-			}
-			return next
-		})
+			})
+		)
 	}
 
 	const persist = async () => {
@@ -154,7 +151,12 @@ export default function Page() {
 		<>
 			<input ref={keyInputRef} type='file' accept='.pem' className='hidden' onChange={handlePemChange} />
 
-			<RandomLayout pictures={pictures} isEditMode={isEditMode} onDeleteSingle={handleDeleteSingleImage} onDeleteGroup={handleDeleteGroup} />
+			<MasonryGallery
+				pictures={pictures}
+				isEditMode={isEditMode}
+				onDeleteSingle={handleDeleteSingleImage}
+				onUpdateDescription={handleUpdateDescription}
+			/>
 
 			{pictures.length === 0 && (
 				<div className='text-secondary flex min-h-screen items-center justify-center text-center text-sm'>
