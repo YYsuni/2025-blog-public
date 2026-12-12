@@ -1,5 +1,5 @@
 {
 	"title": "关于本站",
-	"description": "一个基于 Github 的现代化博客系统",
-	"content": "📦网站基于 Github 仓库完全存储，所有内容版本可控\n\n🚀无后端，无 serverless function，纯静态站点\n\n✏️文章通过可视化 UI 直接编辑并提交到 Github 仓库\n\n🔑所有用户都可以编辑，提交需要 Owner 的 Private Key\n\n## 技术栈\n\n- Next.js\n- React\n- TypeScript\n- Tailwind CSS\n- Motion\n- Github API"
+	"description": "没有后端，没有数据库，所有文字和图片都老老实实躺在 GitHub 仓库里。",
+	"content": "写博客这件事本来就该轻一点——不用租服务器、不用折腾数据库，也不用担心哪天平台停运或者改版把内容锁死。在这里，每一篇文章、每一张图片、甚至首页卡片的配色和摆放位置，都是 GitHub 仓库里的普通文件，有完整的版本记录，随时可以带走。\n\n### 它是怎么运转的\n\n平时想写点东西、改改关于页或者换张背景图，不用打开代码编辑器，直接在网页右上角点编辑就行。保存时会通过 GitHub App 提交到仓库，随后由 Vercel 自动构建更新；任何人都可以试用前端编辑界面，只有持有仓库所有者 `.pem` 私钥的人才能真正提交生效。\n\n### 用到的工具\n\n整套站点基于 **Next.js**、**React**、**TypeScript** 与 **Tailwind CSS** 构建，动效交给 **Motion**，写作编辑器基于 **Tiptap**，内容读写直接对接 **GitHub API**。\n\n如果你也想拥有一块完全属于自己的网络自留地，右侧有一份从零开始的配置指南，就算不是程序员也可以跟着一步步搭起来。"
 }
