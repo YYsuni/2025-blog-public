@@ -178,7 +178,7 @@ export function WriteEditor() {
 			initial={{ opacity: 0, scale: 0.8 }}
 			animate={{ opacity: 1, scale: 1 }}
 			transition={{ delay: INIT_DELAY }}
-			className='bg-card flex min-h-[800px] w-[800px] flex-col rounded-[40px] border p-6 shadow'>
+			className='card static flex min-h-[800px] w-[800px] flex-col'>
 			<EditorToolbar editor={editor} />
 			<div className='h-[650px] w-full flex-1 overflow-y-auto rounded-xl text-sm'>
 				<EditorContent editor={editor} />

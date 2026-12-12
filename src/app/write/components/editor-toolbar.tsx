@@ -2,6 +2,7 @@
 
 import { Fragment } from 'react'
 import { useEditorState, type Editor } from '@tiptap/react'
+import { Table2 } from 'lucide-react'
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react'
 import {
 	Undo02Icon,
@@ -20,7 +21,6 @@ import {
 	LeftToRightListNumberIcon,
 	MinusSignIcon,
 	Link01Icon,
-	Table01Icon,
 	RowInsertIcon,
 	ColumnInsertIcon,
 	RowDeleteIcon,
@@ -45,7 +45,8 @@ export function setLink(editor: Editor) {
 type ToolbarItem = {
 	key: string
 	label: string
-	icon: IconSvgElement
+	icon?: IconSvgElement
+	customIcon?: React.ReactNode
 	run: () => void
 	active?: boolean
 	disabled?: boolean
@@ -66,7 +67,7 @@ function ToolbarButton({ item }: { item: ToolbarItem }) {
 				'flex size-8 items-center justify-center rounded-lg transition-colors hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-30',
 				item.active && 'bg-brand/10 text-brand'
 			)}>
-			<HugeiconsIcon icon={item.icon} size={18} strokeWidth={1.8} />
+			{item.customIcon ? item.customIcon : item.icon ? <HugeiconsIcon icon={item.icon} size={18} strokeWidth={1.8} /> : null}
 		</button>
 	)
 }
@@ -127,7 +128,7 @@ export function EditorToolbar({ editor }: { editor: Editor | null }) {
 			{
 				key: 'table',
 				label: '插入表格',
-				icon: Table01Icon,
+				customIcon: <Table2 size={17} strokeWidth={1.8} />,
 				run: () => chain().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run(),
 				disabled: state.table
 			},

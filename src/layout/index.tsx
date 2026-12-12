@@ -1,12 +1,13 @@
 'use client'
-import { PropsWithChildren } from 'react'
+import { PropsWithChildren, useEffect } from 'react'
 import { useCenterInit } from '@/hooks/use-center'
-import BlurredBubblesBackground from './backgrounds/blurred-bubbles'
+import { ThemeBackground } from './backgrounds/theme-background'
 import NavCard from '@/components/nav-card'
 import { Toaster } from 'sonner'
 import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon } from 'lucide-react'
 import { useSize, useSizeInit } from '@/hooks/use-size'
-import { useConfigStore } from '@/app/(home)/stores/config-store'
+import { getActiveThemeId, useConfigStore } from '@/app/(home)/stores/config-store'
+import { applyThemeToDocument } from '@/config/themes'
 import { ScrollTopButton } from '@/components/scroll-top-button'
 import MusicCard from '@/components/music-card'
 import { CommandPalette } from '@/components/command-palette'
@@ -16,6 +17,11 @@ export default function Layout({ children }: PropsWithChildren) {
 	useSizeInit()
 	const { cardStyles, siteContent, regenerateKey } = useConfigStore()
 	const { maxSM, init } = useSize()
+	const activeThemeId = getActiveThemeId(siteContent)
+
+	useEffect(() => {
+		applyThemeToDocument(activeThemeId)
+	}, [activeThemeId])
 
 	const backgroundImages = (siteContent.backgroundImages ?? []) as Array<{ id: string; url: string }>
 	const currentBackgroundImageId = siteContent.currentBackgroundImageId
@@ -51,7 +57,9 @@ export default function Layout({ children }: PropsWithChildren) {
 					}}
 				/>
 			)}
-			<BlurredBubblesBackground colors={siteContent.backgroundColors} regenerateKey={regenerateKey} />
+			{!currentBackgroundImage && (
+				<ThemeBackground themeId={activeThemeId} bubbleColors={siteContent.backgroundColors} regenerateKey={regenerateKey} />
+			)}
 
 			<main className='relative z-10 h-full'>
 				{children}

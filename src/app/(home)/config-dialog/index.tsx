@@ -6,7 +6,8 @@ import { toast } from 'sonner'
 import { Image as ImageIcon, LayoutGrid, Link2, Palette, Sliders, User } from 'lucide-react'
 import { DialogModal } from '@/components/dialog-modal'
 import { useAuthStore } from '@/hooks/use-auth'
-import { useConfigStore } from '../stores/config-store'
+import { getActiveThemeId, useConfigStore } from '../stores/config-store'
+import { applyThemeToDocument, getThemePreset } from '@/config/themes'
 import { pushSiteContent } from '../services/push-site-content'
 import type { SiteContent, CardStyles } from '../stores/config-store'
 import {
@@ -21,7 +22,7 @@ import {
 	type FileItem,
 	type SocialButtonImageUploads
 } from './site-settings'
-import { ColorConfig } from './color-config'
+import { ThemeGallery } from './theme-gallery'
 import { HomeLayout } from './home-layout'
 import { Switch } from '@/components/ui'
 import { cn } from '@/lib/utils'
@@ -42,24 +43,6 @@ function revokeUploadUrls(
 	}
 }
 
-function updateThemeVariables(theme?: SiteContent['theme']) {
-	if (typeof document === 'undefined' || !theme) return
-	const root = document.documentElement
-	const entries: Array<[string, string | undefined]> = [
-		['--color-brand', theme.colorBrand],
-		['--color-brand-secondary', theme.colorBrandSecondary],
-		['--color-primary', theme.colorPrimary],
-		['--color-secondary', theme.colorSecondary],
-		['--color-bg', theme.colorBg],
-		['--color-border', theme.colorBorder],
-		['--color-card', theme.colorCard],
-		['--color-article', theme.colorArticle]
-	]
-	for (const [cssVar, val] of entries) {
-		if (val) root.style.setProperty(cssVar, val)
-	}
-}
-
 interface ConfigDialogProps {
 	open: boolean
 	onClose: () => void
@@ -77,12 +60,12 @@ const NAV_SECTIONS: Array<{
 	{ id: 'profile', label: '基本资料', title: '基本资料', desc: '站点头像、浏览器图标、标题与备案信息', icon: User },
 	{ id: 'media', label: '视觉素材', title: '视觉素材', desc: '管理首页首图插画与全站背景图片', icon: ImageIcon },
 	{ id: 'social', label: '社交外链', title: '社交外链', desc: '配置首页展示的个人主页与联系方式', icon: Link2 },
-	{ id: 'color', label: '色彩配置', title: '色彩配置', desc: '自定义主题品牌色、文字色与流光背景配色', icon: Palette },
+	{ id: 'color', label: '主题风格', title: '主题风格', desc: '一键切换全局材质、线条、背景肌理与色彩氛围', icon: Palette },
 	{ id: 'layout', label: '首页布局', title: '首页布局', desc: '开关首页卡片、进入拖拽排版或微调尺寸位置', icon: LayoutGrid },
 	{ id: 'preferences', label: '功能偏好', title: '功能偏好', desc: '控制时钟、摘要展示、文章分类与编辑交互', icon: Sliders }
 ]
 
-const SETTINGS_THEME_VARS = {
+const LIGHT_SETTINGS_VARS = {
 	'--color-primary': '#0f172a',
 	'--color-secondary': '#64748b',
 	'--color-border': '#e2e8f0',
@@ -90,6 +73,16 @@ const SETTINGS_THEME_VARS = {
 	'--color-bg': '#f8fafc',
 	'--color-brand': '#0ea5e9',
 	'--color-brand-secondary': '#38bdf8'
+} as React.CSSProperties
+
+const DARK_SETTINGS_VARS = {
+	'--color-primary': '#e2eeff',
+	'--color-secondary': '#8ba2c4',
+	'--color-border': 'rgba(56, 189, 248, 0.22)',
+	'--color-card': '#131d31',
+	'--color-bg': '#0b1220',
+	'--color-brand': '#38bdf8',
+	'--color-brand-secondary': '#818cf8'
 } as React.CSSProperties
 
 const FEATURE_SWITCHES: Array<{
@@ -196,7 +189,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 			)
 			setSiteContent(nextFormData)
 			setCardStyles(cardStylesData)
-			updateThemeVariables(nextFormData.theme)
+			applyThemeToDocument(getActiveThemeId(nextFormData))
 			if (typeof document !== 'undefined' && nextFormData.faviconVersion) {
 				const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
 				if (link) link.href = `/favicon.png?v=${nextFormData.faviconVersion}`
@@ -223,7 +216,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				metaDescription.setAttribute('content', originalData.meta.description)
 			}
 		}
-		updateThemeVariables(originalData.theme)
+		applyThemeToDocument(getActiveThemeId(originalData))
 		resetUploadState()
 		onClose()
 	}
@@ -240,11 +233,12 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				metaDescription.setAttribute('content', formData.meta.description)
 			}
 		}
-		updateThemeVariables(formData.theme)
+		applyThemeToDocument(getActiveThemeId(formData))
 		onClose()
 	}
 
 	const currentMeta = NAV_SECTIONS.find(s => s.id === activeSection) || NAV_SECTIONS[0]
+	const isDarkSettings = Boolean(getThemePreset(getActiveThemeId(formData)).isDark)
 	const buttonText = isAuth ? '保存更改' : '导入密钥并保存'
 
 	return (
@@ -264,8 +258,13 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 			<DialogModal
 				open={open}
 				onClose={handleCancel}
-				style={SETTINGS_THEME_VARS}
-				className='static! flex h-[82vh] max-h-[760px] w-[840px] max-w-[94vw] flex-col overflow-hidden rounded-[24px] border border-slate-200/90 bg-[#f8fafc] font-sans text-[#0f172a] antialiased shadow-2xl md:flex-row'>
+				style={isDarkSettings ? DARK_SETTINGS_VARS : LIGHT_SETTINGS_VARS}
+				className={cn(
+					'static! flex h-[82vh] max-h-[760px] w-[840px] max-w-[94vw] flex-col overflow-hidden rounded-[24px] border font-sans antialiased shadow-2xl md:flex-row',
+					isDarkSettings
+						? 'settings-dark border-sky-400/25 bg-[#0b1220] text-[#e2eeff]'
+						: 'border-slate-200/90 bg-[#f8fafc] text-[#0f172a]'
+				)}>
 				{/* Left sidebar rail */}
 				<aside className='flex shrink-0 flex-row gap-1 overflow-x-auto border-b border-slate-200/80 bg-[#eff3f7] p-3 md:w-[196px] md:flex-col md:border-r md:border-b-0 md:p-4'>
 					<div className='mb-3 hidden px-2.5 pt-1 md:block'>
@@ -364,7 +363,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 							</div>
 						)}
 
-						{activeSection === 'color' && <ColorConfig formData={formData} setFormData={setFormData} />}
+						{activeSection === 'color' && <ThemeGallery formData={formData} setFormData={setFormData} />}
 
 						{activeSection === 'layout' && (
 							<HomeLayout cardStylesData={cardStylesData} setCardStylesData={setCardStylesData} onClose={onClose} />

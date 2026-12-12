@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'katex/dist/katex.min.css';
 @import './theme.css';
+@import './themes.css';
 @import './article.css';
 
 @plugin 'tailwindcss-animate';

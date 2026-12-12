@@ -111,14 +111,14 @@ export default function LikeButton({ slug = 'yysuni', delay, className }: LikeBu
 						initial={{ scale: 0.4 }}
 						animate={{ scale: 1 }}
 						className={cn(
-							'absolute -top-2 left-9 min-w-6 rounded-full px-1.5 py-1 text-center text-xs text-white tabular-nums',
-							liked ? 'bg-rose-400' : 'bg-gray-300'
+							'like-count-badge absolute -top-2 -right-2 min-w-6 rounded-full px-1.5 py-0.5 text-center text-[11px] font-medium tabular-nums shadow-xs',
+							liked ? 'bg-rose-400 text-white' : 'bg-slate-400/85 text-white'
 						)}>
 						{count}
 					</motion.span>
 				)}
 				<motion.div animate={justLiked ? { scale: [1, 1.4, 1], rotate: [0, -10, 10, 0] } : {}} transition={{ duration: 0.6, ease: 'easeOut' }}>
-					<Heart className={clsx('heartbeat', liked ? 'fill-rose-400 text-rose-400' : 'fill-rose-200 text-rose-200')} size={28} />
+					<Heart className={clsx('heartbeat', liked ? 'fill-rose-400 text-rose-400' : 'fill-rose-300/70 text-rose-300')} size={26} />
 				</motion.div>
 			</motion.button>
 		)

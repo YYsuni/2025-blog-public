@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import { type AvatarItem } from './components/avatar-upload-dialog'
 import { BloggerCard } from './components/blogger-card'
+import { Input } from '@/components/ui'
 
 export type BloggerStatus = 'recent' | 'disconnected'
 
@@ -38,26 +39,32 @@ export default function GridView({ bloggers, isEditMode = false, onUpdate, onDel
 	return (
 		<div className='mx-auto w-full max-w-7xl px-6 pt-24 pb-12'>
 			<div className='mb-8 space-y-4'>
-				<input
+				<Input
 					type='text'
 					placeholder='搜索博主...'
 					value={searchTerm}
 					onChange={e => setSearchTerm(e.target.value)}
-					className='focus:ring-brand mx-auto block w-full max-w-md rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:outline-none'
+					className='mx-auto block max-w-md'
 				/>
 
 				<div className='flex flex-wrap justify-center gap-2'>
 					<button
+						type='button'
 						onClick={() => setSelectedCategory('recent')}
-						className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
-							selectedCategory === 'recent' ? 'bg-brand text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+						className={`filter-pill rounded-full border px-4 py-1.5 text-sm transition-all ${
+							selectedCategory === 'recent'
+								? 'filter-pill-active border-brand bg-brand text-white shadow-xs'
+								: 'border-border bg-card text-secondary hover:text-primary'
 						}`}>
 						近期更新
 					</button>
 					<button
+						type='button'
 						onClick={() => setSelectedCategory('disconnected')}
-						className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
-							selectedCategory === 'disconnected' ? 'bg-brand text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+						className={`filter-pill rounded-full border px-4 py-1.5 text-sm transition-all ${
+							selectedCategory === 'disconnected'
+								? 'filter-pill-active border-brand bg-brand text-white shadow-xs'
+								: 'border-border bg-card text-secondary hover:text-primary'
 						}`}>
 						长期失联
 					</button>

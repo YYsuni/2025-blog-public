@@ -136,7 +136,6 @@ export default function NavCard() {
 								transition={{ duration: 0.2, delay: 0.08 }}
 								className='flex items-center gap-3 whitespace-nowrap'>
 								<span className='font-averia mt-1 text-2xl leading-none font-medium'>{siteContent.meta.title}</span>
-								<span className='text-brand mt-2 text-xs font-medium'>(开发中)</span>
 							</motion.div>
 						)}
 					</Link>

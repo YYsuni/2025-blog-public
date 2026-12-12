@@ -4,11 +4,15 @@ import type { Metadata } from 'next'
 import Layout from '@/layout'
 import Head from '@/layout/head'
 import siteContent from '@/config/site-content.json'
+import { DEFAULT_THEME_ID, getThemePreset } from '@/config/themes'
 
 const {
-	meta: { title, description },
-	theme
+	meta: { title, description }
 } = siteContent
+
+const initialThemeId = (siteContent as { themeId?: string }).themeId ?? DEFAULT_THEME_ID
+const activePreset = getThemePreset(initialThemeId)
+const theme = activePreset.tokens
 
 export const metadata: Metadata = {
 	title,
@@ -33,11 +37,11 @@ const htmlStyle = {
 	'--color-border': theme.colorBorder,
 	'--color-card': theme.colorCard,
 	'--color-article': theme.colorArticle
-}
+} as React.CSSProperties
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 	return (
-		<html lang='en' suppressHydrationWarning style={htmlStyle}>
+		<html lang='en' data-theme={activePreset.id} suppressHydrationWarning style={htmlStyle}>
 			<Head />
 
 			<body>

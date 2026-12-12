@@ -144,12 +144,12 @@ export default function MusicCard() {
 				<div className='flex-1'>
 					<div className='text-secondary text-sm'>Close To You</div>
 
-					<div className='mt-1 h-2 rounded-full bg-white/60'>
+					<div className='music-progress-track mt-1 h-2 rounded-full bg-white/60'>
 						<div className='bg-linear h-full rounded-full transition-all duration-300' style={{ width: `${progress}%` }} />
 					</div>
 				</div>
 
-				<button onClick={togglePlayPause} className='flex h-10 w-10 items-center justify-center rounded-full bg-white transition-opacity hover:opacity-80'>
+				<button onClick={togglePlayPause} className='music-play-btn flex h-10 w-10 items-center justify-center rounded-full bg-white transition-all hover:opacity-85'>
 					{isPlaying ? <Pause className='text-brand h-4 w-4' /> : <PlaySVG className='text-brand ml-1 h-4 w-4' />}
 				</button>
 			</Card>

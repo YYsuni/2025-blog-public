@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 import { type LogoItem } from './components/logo-upload-dialog'
 import { ShareCard, type Share } from './components/share-card'
+import { Input } from '@/components/ui'
 
 interface GridViewProps {
 	shares: Share[]
@@ -27,28 +28,34 @@ export default function GridView({ shares, isEditMode = false, onUpdate, onDelet
 	return (
 		<div className='mx-auto w-full max-w-7xl px-6 pt-24 pb-12'>
 			<div className='mb-8 space-y-4'>
-				<input
+				<Input
 					type='text'
 					placeholder='搜索资源...'
 					value={searchTerm}
 					onChange={e => setSearchTerm(e.target.value)}
-					className='focus:ring-brand mx-auto block w-full max-w-md rounded-lg border border-gray-300 px-4 py-2 focus:ring-2 focus:outline-none'
+					className='mx-auto block max-w-md'
 				/>
 
 				<div className='flex flex-wrap justify-center gap-2'>
 					<button
+						type='button'
 						onClick={() => setSelectedTag('all')}
-						className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
-							selectedTag === 'all' ? 'bg-brand text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+						className={`filter-pill rounded-full border px-4 py-1.5 text-sm transition-all ${
+							selectedTag === 'all'
+								? 'filter-pill-active border-brand bg-brand text-white shadow-xs'
+								: 'border-border bg-card text-secondary hover:text-primary'
 						}`}>
 						全部
 					</button>
 					{allTags.map(tag => (
 						<button
+							type='button'
 							key={tag}
 							onClick={() => setSelectedTag(tag)}
-							className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
-								selectedTag === tag ? 'bg-brand text-white' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+							className={`filter-pill rounded-full border px-4 py-1.5 text-sm transition-all ${
+								selectedTag === tag
+									? 'filter-pill-active border-brand bg-brand text-white shadow-xs'
+									: 'border-border bg-card text-secondary hover:text-primary'
 							}`}>
 							{tag}
 						</button>
