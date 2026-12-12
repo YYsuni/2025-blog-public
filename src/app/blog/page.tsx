@@ -15,6 +15,7 @@ import { useReadArticles } from '@/hooks/use-read-articles'
 import { useAuthStore } from '@/hooks/use-auth'
 import { useConfigStore } from '@/app/(home)/stores/config-store'
 import { readFileAsText } from '@/lib/file-utils'
+import { prefetchBlog } from '@/lib/load-blog'
 import { cn } from '@/lib/utils'
 import { saveBlogEdits } from './services/save-blog-edits'
 
@@ -175,6 +176,9 @@ export default function BlogPage() {
 										<Link
 											href={`/blog/${it.slug}`}
 											key={it.slug}
+											onMouseEnter={() => {
+												if (!editMode) prefetchBlog(it.slug)
+											}}
 											onClick={event => {
 												if (!editMode) return
 												event.preventDefault()
@@ -229,7 +233,7 @@ export default function BlogPage() {
 					</a>
 				)}
 
-				{!loading && items.length === 0 &&<div className='text-secondary py-6 text-center text-sm'>暂无文章</div>}
+				{!loading && items.length === 0 && <div className='text-secondary py-6 text-center text-sm'>暂无文章</div>}
 				{loading && <div className='text-secondary py-6 text-center text-sm'>加载中...</div>}
 			</div>
 

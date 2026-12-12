@@ -5,9 +5,10 @@ import { pushBlog } from '../services/push-blog'
 import { deleteBlog } from '../services/delete-blog'
 import { useWriteStore } from '../stores/write-store'
 import { useAuthStore } from '@/hooks/use-auth'
+import { invalidateBlogCache } from '@/lib/load-blog'
 
 export function usePublish() {
-	const { loading, setLoading, form, cover, images, attachments, mode, originalSlug } = useWriteStore()
+	const { loading, setLoading, form, cover, images, attachments, mode, originalSlug, clearDraft } = useWriteStore()
 	const { isAuth, setPrivateKey } = useAuthStore()
 
 	const onChoosePrivateKey = useCallback(
@@ -30,6 +31,10 @@ export function usePublish() {
 				originalSlug
 			})
 
+			invalidateBlogCache(originalSlug || form.slug)
+			if (mode === 'create') {
+				clearDraft()
+			}
 			const successMsg = mode === 'edit' ? '更新成功' : '发布成功'
 			toast.success(successMsg)
 		} catch (err: any) {
@@ -38,7 +43,7 @@ export function usePublish() {
 		} finally {
 			setLoading(false)
 		}
-	}, [form, cover, images, attachments, mode, originalSlug, setLoading])
+	}, [form, cover, images, attachments, mode, originalSlug, setLoading, clearDraft])
 
 	const onDelete = useCallback(async () => {
 		const targetSlug = originalSlug || form.slug

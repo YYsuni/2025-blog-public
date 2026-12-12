@@ -39,19 +39,41 @@ const computeSize = (): Omit<SizeState, 'recalc'> => {
 	return initState
 }
 
-export const useSizeStore = create<SizeState>(set => ({
+export const useSizeStore = create<SizeState>((set, get) => ({
 	...initState,
 	recalc: () => {
-		set(computeSize())
+		const next = computeSize()
+		const curr = get()
+		if (
+			curr.init === next.init &&
+			curr.maxXL === next.maxXL &&
+			curr.maxLG === next.maxLG &&
+			curr.maxMD === next.maxMD &&
+			curr.maxSM === next.maxSM &&
+			curr.maxXS === next.maxXS
+		) {
+			return
+		}
+		set(next)
 	}
 }))
 
 export function useSizeInit() {
 	useEffect(() => {
-		const update = () => useSizeStore.getState().recalc()
-		update()
-		window.addEventListener('resize', update)
-		return () => window.removeEventListener('resize', update)
+		let rafId = 0
+		const update = () => {
+			if (rafId) return
+			rafId = window.requestAnimationFrame(() => {
+				rafId = 0
+				useSizeStore.getState().recalc()
+			})
+		}
+		useSizeStore.getState().recalc()
+		window.addEventListener('resize', update, { passive: true })
+		return () => {
+			if (rafId) window.cancelAnimationFrame(rafId)
+			window.removeEventListener('resize', update)
+		}
 	}, [])
 }
 

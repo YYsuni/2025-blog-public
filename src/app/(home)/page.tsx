@@ -15,8 +15,10 @@ import { motion } from 'motion/react'
 import { useLayoutEditStore } from './stores/layout-edit-store'
 import { useConfigStore } from './stores/config-store'
 import { toast } from 'sonner'
-import ConfigDialog from './config-dialog/index'
+import dynamic from 'next/dynamic'
 import { useEffect } from 'react'
+
+const ConfigDialog = dynamic(() => import('./config-dialog/index'), { ssr: false })
 
 export default function Home() {
 	const { maxSM } = useSize()
@@ -86,7 +88,7 @@ export default function Home() {
 				{cardStyles.beianCard?.enabled !== false && <BeianCard />}
 			</div>
 
-			<ConfigDialog open={configDialogOpen} onClose={() => setConfigDialogOpen(false)} />
+			{configDialogOpen && <ConfigDialog open={configDialogOpen} onClose={() => setConfigDialogOpen(false)} />}
 		</>
 	)
 }

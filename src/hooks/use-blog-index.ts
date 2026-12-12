@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import useSWR from 'swr'
 import { useAuthStore } from '@/hooks/use-auth'
 import type { BlogIndexItem } from '@/app/blog/types'
@@ -20,16 +21,17 @@ export function useBlogIndex() {
 	const { isAuth } = useAuthStore()
 	const { data, error, isLoading } = useSWR<BlogIndexItem[]>('/blogs/index.json', fetcher, {
 		revalidateOnFocus: false,
-		revalidateOnReconnect: true
+		revalidateOnReconnect: true,
+		dedupingInterval: 10000
 	})
 
-	let result = data || []
-	if (!isAuth) {
-		result = result.filter(item => !item.hidden)
-	}
+	const items = useMemo(() => {
+		const list = data || []
+		return isAuth ? list : list.filter(item => !item.hidden)
+	}, [data, isAuth])
 
 	return {
-		items: result,
+		items,
 		loading: isLoading,
 		error
 	}
@@ -38,7 +40,19 @@ export function useBlogIndex() {
 export function useLatestBlog() {
 	const { items, loading, error } = useBlogIndex()
 
-	const latestBlog = items.length > 0 ? items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())[0] : null
+	const latestBlog = useMemo(() => {
+		if (items.length === 0) return null
+		let latest = items[0]
+		let latestTime = new Date(latest.date).getTime()
+		for (let i = 1; i < items.length; i++) {
+			const t = new Date(items[i].date).getTime()
+			if (t > latestTime) {
+				latest = items[i]
+				latestTime = t
+			}
+		}
+		return latest
+	}, [items])
 
 	return {
 		blog: latestBlog,

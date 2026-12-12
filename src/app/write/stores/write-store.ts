@@ -50,6 +50,30 @@ type WriteStore = {
 
 	// Reset to create mode
 	reset: () => void
+
+	// Draft persistence (create mode)
+	restoreDraft: () => boolean
+	clearDraft: () => void
+}
+
+const DRAFT_STORAGE_KEY = 'blog_write_draft_v1'
+let draftSaveTimer: ReturnType<typeof setTimeout> | null = null
+
+function scheduleDraftSave(form: PublishForm) {
+	if (typeof window === 'undefined') return
+	if (draftSaveTimer) clearTimeout(draftSaveTimer)
+	draftSaveTimer = setTimeout(() => {
+		try {
+			const hasContent = Boolean(form.title.trim() || form.md.trim() || form.slug.trim() || form.summary.trim())
+			if (!hasContent) {
+				window.localStorage.removeItem(DRAFT_STORAGE_KEY)
+				return
+			}
+			window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({ form, savedAt: Date.now() }))
+		} catch {
+			// Ignore storage quota errors
+		}
+	}, 800)
 }
 
 const initialForm: PublishForm = {
@@ -71,8 +95,21 @@ export const useWriteStore = create<WriteStore>((set, get) => ({
 
 	// Form state
 	form: { ...initialForm },
-	updateForm: updates => set(state => ({ form: { ...state.form, ...updates } })),
-	setForm: form => set({ form }),
+	updateForm: updates =>
+		set(state => {
+			const nextForm = { ...state.form, ...updates }
+			if (state.mode === 'create') {
+				scheduleDraftSave(nextForm)
+			}
+			return { form: nextForm }
+		}),
+	setForm: form =>
+		set(state => {
+			if (state.mode === 'create') {
+				scheduleDraftSave(form)
+			}
+			return { form }
+		}),
 
 	// Image state
 	images: [],
@@ -301,5 +338,43 @@ export const useWriteStore = create<WriteStore>((set, get) => ({
 			attachments: [],
 			cover: null
 		})
+	},
+
+	restoreDraft: () => {
+		if (typeof window === 'undefined') return false
+		try {
+			const raw = window.localStorage.getItem(DRAFT_STORAGE_KEY)
+			if (!raw) return false
+			const parsed = JSON.parse(raw) as { form?: Partial<PublishForm>; savedAt?: number }
+			if (!parsed?.form) return false
+			const { title = '', md = '', slug = '', summary = '' } = parsed.form
+			if (!title.trim() && !md.trim() && !slug.trim() && !summary.trim()) return false
+			set({
+				mode: 'create',
+				originalSlug: null,
+				form: {
+					...initialForm,
+					...parsed.form,
+					date: parsed.form.date || formatDateTimeLocal()
+				}
+			})
+			return true
+		} catch {
+			return false
+		}
+	},
+
+	clearDraft: () => {
+		if (draftSaveTimer) {
+			clearTimeout(draftSaveTimer)
+			draftSaveTimer = null
+		}
+		if (typeof window !== 'undefined') {
+			try {
+				window.localStorage.removeItem(DRAFT_STORAGE_KEY)
+			} catch {
+				// Ignore
+			}
+		}
 	}
 }))

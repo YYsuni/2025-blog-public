@@ -101,10 +101,42 @@ function walkTokens(tokenList: Tokens.Generic[], visit: (token: Tokens.Generic) 
 	}
 }
 
+const MAX_RENDER_CACHE = 24
+const renderCache = new Map<string, MarkdownRenderResult>()
+
+function getCachedRender(markdown: string): MarkdownRenderResult | undefined {
+	const cached = renderCache.get(markdown)
+	if (cached) {
+		renderCache.delete(markdown)
+		renderCache.set(markdown, cached)
+	}
+	return cached
+}
+
+function setCachedRender(markdown: string, result: MarkdownRenderResult) {
+	if (renderCache.has(markdown)) {
+		renderCache.delete(markdown)
+	} else if (renderCache.size >= MAX_RENDER_CACHE) {
+		const oldest = renderCache.keys().next().value
+		if (oldest !== undefined) renderCache.delete(oldest)
+	}
+	renderCache.set(markdown, result)
+}
+
 export async function renderMarkdown(markdown: string): Promise<MarkdownRenderResult> {
-	// Load optional renderers first so they apply on the FIRST lex/parse pass.
+	const cached = getCachedRender(markdown)
+	if (cached) {
+		return cached
+	}
+
+	// Only load optional heavy renderers when the markdown actually needs them
 	const codeBlockMap = new Map<string, { html: string; original: string }>()
-	const [shiki, katex] = await Promise.all([loadShiki(), loadKatex()])
+	const maybeHasMath = markdown.includes('$')
+	const maybeHasCode = markdown.includes('```') || markdown.includes('~~~') || /\n {4}\S/.test(markdown)
+	const [shiki, katex] = await Promise.all([
+		maybeHasCode ? loadShiki() : Promise.resolve(null),
+		maybeHasMath ? loadKatex() : Promise.resolve(null)
+	])
 
 	const renderMath = (content: string, displayMode: boolean) => {
 		if (!katex) {
@@ -272,6 +304,8 @@ export async function renderMarkdown(markdown: string): Promise<MarkdownRenderRe
 	await Promise.all(highlightJobs)
 
 	const html = (marked.parser(tokens) as string) || ''
+	const result: MarkdownRenderResult = { html, toc }
+	setCachedRender(markdown, result)
 
-	return { html, toc }
+	return result
 }

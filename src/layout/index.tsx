@@ -9,6 +9,7 @@ import { useSize, useSizeInit } from '@/hooks/use-size'
 import { useConfigStore } from '@/app/(home)/stores/config-store'
 import { ScrollTopButton } from '@/components/scroll-top-button'
 import MusicCard from '@/components/music-card'
+import { CommandPalette } from '@/components/command-palette'
 
 export default function Layout({ children }: PropsWithChildren) {
 	useCenterInit()
@@ -58,6 +59,8 @@ export default function Layout({ children }: PropsWithChildren) {
 
 				{!maxSM && cardStyles.musicCard?.enabled !== false && <MusicCard />}
 			</main>
+
+			<CommandPalette />
 
 			{maxSM && init && <ScrollTopButton className='bg-brand/20 fixed right-6 bottom-8 z-50 shadow-md' />}
 		</>
