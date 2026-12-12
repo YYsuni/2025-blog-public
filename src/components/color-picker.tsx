@@ -11,28 +11,46 @@ interface ColorPickerProps {
 	className?: string
 }
 
+const CHECKERBOARD_BG =
+	'repeating-conic-gradient(#cbd5e1 0% 25%, #f8fafc 0% 50%) 50% / 10px 10px'
+
 export function ColorPicker({ value = '#000000', onChange, className }: ColorPickerProps) {
 	const [open, setOpen] = useState(false)
 	const [mounted, setMounted] = useState(false)
 	const triggerRef = useRef<HTMLButtonElement>(null)
-	const [position, setPosition] = useState({ top: 0, left: 0 })
+	const [position, setPosition] = useState<{ top: number; left: number } | null>(null)
 
 	useEffect(() => {
 		setMounted(true)
 	}, [])
 
-	// Calculate position when opening
+	// Calculate viewport-safe position when opening
 	useEffect(() => {
-		if (open && triggerRef.current) {
+		if (!open) return
+
+		const updatePosition = () => {
+			if (!triggerRef.current) return
 			const rect = triggerRef.current.getBoundingClientRect()
-			setPosition({
-				top: rect.top - 240,
-				left: rect.left
-			})
+			const panelWidth = 260
+			const panelHeight = 260
+			const openUp = rect.top > panelHeight + 16
+			const top = openUp
+				? Math.max(12, rect.top - panelHeight - 8)
+				: Math.min(window.innerHeight - panelHeight - 12, rect.bottom + 8)
+			const left = Math.min(Math.max(12, rect.left), window.innerWidth - panelWidth - 12)
+			setPosition({ top, left })
+		}
+
+		updatePosition()
+		window.addEventListener('scroll', updatePosition, true)
+		window.addEventListener('resize', updatePosition)
+		return () => {
+			window.removeEventListener('scroll', updatePosition, true)
+			window.removeEventListener('resize', updatePosition)
 		}
 	}, [open])
 
-	// Close on outside click
+	// Close on outside click or Escape
 	useEffect(() => {
 		if (!open) return
 
@@ -46,9 +64,15 @@ export function ColorPicker({ value = '#000000', onChange, className }: ColorPic
 			}
 		}
 
+		const handleKeyDown = (e: KeyboardEvent) => {
+			if (e.key === 'Escape') setOpen(false)
+		}
+
 		document.addEventListener('mousedown', handleClickOutside)
+		document.addEventListener('keydown', handleKeyDown)
 		return () => {
 			document.removeEventListener('mousedown', handleClickOutside)
+			document.removeEventListener('keydown', handleKeyDown)
 		}
 	}, [open])
 
@@ -57,15 +81,22 @@ export function ColorPicker({ value = '#000000', onChange, className }: ColorPic
 			<button
 				ref={triggerRef}
 				type='button'
-				onClick={() => setOpen(!open)}
-				className={cn('h-10 w-10 rounded-lg border-2 border-white/20 shadow-sm transition-all hover:scale-105', className)}
-				style={{ backgroundColor: value }}>
+				onClick={() => setOpen(prev => !prev)}
+				className={cn(
+					'relative h-9 w-9 shrink-0 overflow-hidden rounded-lg shadow-xs transition-transform hover:scale-105 active:scale-95',
+					className
+				)}
+				style={{ background: CHECKERBOARD_BG }}>
+				<span
+					className='absolute inset-0 block rounded-lg ring-1 ring-black/15 ring-inset'
+					style={{ backgroundColor: value }}
+				/>
 				<span className='sr-only'>Select color</span>
 			</button>
 
 			{mounted &&
 				open &&
-				position.top > 0 &&
+				position &&
 				createPortal(
 					<ColorPickerPanel
 						value={value}

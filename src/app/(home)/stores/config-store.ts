@@ -2,8 +2,19 @@ import { create } from 'zustand'
 import siteContent from '@/config/site-content.json'
 import cardStyles from '@/config/card-styles.json'
 
-export type SiteContent = typeof siteContent
+export type SiteContent = typeof siteContent & {
+	avatarVersion?: number
+	faviconVersion?: number
+}
 export type CardStyles = typeof cardStyles
+
+export function getAvatarUrl(content?: Partial<SiteContent>): string {
+	return content?.avatarVersion ? `/images/avatar.png?v=${content.avatarVersion}` : '/images/avatar.png'
+}
+
+export function getFaviconUrl(content?: Partial<SiteContent>): string {
+	return content?.faviconVersion ? `/favicon.png?v=${content.faviconVersion}` : '/favicon.png'
+}
 
 interface ConfigStore {
 	siteContent: SiteContent
@@ -18,7 +29,7 @@ interface ConfigStore {
 	setConfigDialogOpen: (open: boolean) => void
 }
 
-export const useConfigStore = create<ConfigStore>((set, get) => ({
+export const useConfigStore = create<ConfigStore>(set => ({
 	siteContent: { ...siteContent },
 	cardStyles: { ...cardStyles },
 	regenerateKey: 0,
@@ -42,4 +53,3 @@ export const useConfigStore = create<ConfigStore>((set, get) => ({
 		set({ configDialogOpen: open })
 	}
 }))
-

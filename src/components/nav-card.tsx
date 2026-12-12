@@ -1,7 +1,6 @@
 'use client'
 
 import Card from '@/components/card'
-import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'motion/react'
@@ -21,7 +20,7 @@ import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 import { cn } from '@/lib/utils'
 import { useSize } from '@/hooks/use-size'
-import { useConfigStore } from '@/app/(home)/stores/config-store'
+import { getAvatarUrl, useConfigStore } from '@/app/(home)/stores/config-store'
 import { HomeDraggableLayer } from '@/app/(home)/home-draggable-layer'
 
 const list = [
@@ -80,7 +79,7 @@ export default function NavCard() {
 
 	let form = useMemo(() => {
 		if (pathname == '/') return 'full'
-		else if (pathname == '/write') return 'mini'
+		else if (pathname.startsWith('/write')) return 'mini'
 		else return 'icons'
 	}, [pathname])
 	if (maxSM) form = 'icons'
@@ -126,19 +125,39 @@ export default function NavCard() {
 					height={size.height}
 					x={position.x}
 					y={position.y}
-					className={clsx(form != 'full' && 'overflow-hidden', form === 'mini' && 'p-3', form === 'icons' && 'flex items-center gap-6 p-3')}>
+					className={clsx('overflow-hidden', form === 'mini' && 'p-3', form === 'icons' && 'flex items-center gap-6 p-3')}>
 
-					<Link className='flex items-center gap-3' href='/'>
-						<Image src='/images/avatar.png' alt='avatar' width={40} height={40} style={{ boxShadow: ' 0 12px 20px -5px #E2D9CE' }} className='rounded-full' />
-						{form === 'full' && <span className='font-averia mt-1 text-2xl leading-none font-medium'>{siteContent.meta.title}</span>}
-						{form === 'full' && <span className='text-brand mt-2 text-xs font-medium'>(开发中)</span>}
+					<Link className='flex items-center gap-3 whitespace-nowrap' href='/'>
+						<img src={getAvatarUrl(siteContent)} alt='avatar' width={40} height={40} style={{ boxShadow: ' 0 12px 20px -5px #E2D9CE' }} className='h-10 w-10 shrink-0 rounded-full object-cover' />
+						{form === 'full' && (
+							<motion.div
+								initial={{ opacity: 0 }}
+								animate={{ opacity: 1 }}
+								transition={{ duration: 0.2, delay: 0.08 }}
+								className='flex items-center gap-3 whitespace-nowrap'>
+								<span className='font-averia mt-1 text-2xl leading-none font-medium'>{siteContent.meta.title}</span>
+								<span className='text-brand mt-2 text-xs font-medium'>(开发中)</span>
+							</motion.div>
+						)}
 					</Link>
 
 					{(form === 'full' || form === 'icons') && (
 						<>
-							{form !== 'icons' && <div className='text-secondary mt-6 text-sm uppercase'>General</div>}
+							{form !== 'icons' && (
+								<motion.div
+									initial={{ opacity: 0 }}
+									animate={{ opacity: 1 }}
+									transition={{ duration: 0.2, delay: 0.1 }}
+									className='text-secondary mt-6 whitespace-nowrap text-sm uppercase'>
+									General
+								</motion.div>
+							)}
 
-							<div className={cn('relative mt-2 space-y-2', form === 'icons' && 'mt-0 flex items-center gap-6 space-y-0')}>
+							<motion.div
+								initial={form === 'full' ? { opacity: 0 } : false}
+								animate={{ opacity: 1 }}
+								transition={{ duration: 0.2, delay: 0.12 }}
+								className={cn('relative mt-2 space-y-2', form === 'icons' && 'mt-0 flex items-center gap-6 space-y-0')}>
 								<motion.div
 									className='absolute max-w-[230px] rounded-full border'
 									layoutId='nav-hover'
@@ -165,15 +184,15 @@ export default function NavCard() {
 									<Link
 										key={item.href}
 										href={item.href}
-										className={cn('text-secondary text-md relative z-10 flex items-center gap-3 rounded-full px-5 py-3', form === 'icons' && 'p-0')}
+										className={cn('text-secondary text-md relative z-10 flex items-center gap-3 whitespace-nowrap rounded-full px-5 py-3', form === 'icons' && 'p-0')}
 										onMouseEnter={() => setHoveredIndex(index)}>
-										<div className='flex h-7 w-7 items-center justify-center'>
+										<div className='flex h-7 w-7 shrink-0 items-center justify-center'>
 											{hoveredIndex == index ? <item.iconActive className='text-brand absolute h-7 w-7' /> : <item.icon className='absolute h-7 w-7' />}
 										</div>
-										{form !== 'icons' && <span className={clsx(index == hoveredIndex && 'text-primary font-medium')}>{item.label}</span>}
+										{form !== 'icons' && <span className={clsx('whitespace-nowrap', index == hoveredIndex && 'text-primary font-medium')}>{item.label}</span>}
 									</Link>
 								))}
-							</div>
+							</motion.div>
 						</>
 					)}
 				</Card>
