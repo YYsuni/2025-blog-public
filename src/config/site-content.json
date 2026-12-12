@@ -31,9 +31,13 @@
 		{
 			"id": "1c7b726fe720679b",
 			"url": "/images/art/1c7b726fe720679b.jpg"
+		},
+		{
+			"id": "bamboo-ink",
+			"url": "/images/art/bamboo-ink.jpg"
 		}
 	],
-	"currentArtImageId": "1c7b726fe720679b",
+	"currentArtImageId": "bamboo-ink",
 	"backgroundImages": [
 		{
 			"id": "",
@@ -69,6 +73,8 @@
 	"isCachePem": false,
 	"hideEditButton": false,
 	"enableCategories": true,
+	"themeId": "bamboo-ink",
+	"avatarVersion": 1797082624362,
 	"beian": {
 		"text": "",
 		"link": ""

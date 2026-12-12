@@ -5,6 +5,7 @@ import { motion } from 'motion/react'
 import { cn } from '@/lib/utils'
 import { useEffect, useState } from 'react'
 import { useSize } from '@/hooks/use-size'
+import { getActiveThemeId, useConfigStore } from '@/app/(home)/stores/config-store'
 
 interface Props {
 	className?: string
@@ -18,6 +19,8 @@ interface Props {
 
 export default function Card({ children, order, width, height, x, y, className }: Props) {
 	const { maxSM, init } = useSize()
+	const siteContent = useConfigStore(state => state.siteContent)
+	const isEmbeddedTheme = getActiveThemeId(siteContent) === 'bamboo-ink'
 	let [show, setShow] = useState(false)
 	if (maxSM && init) order = 0
 
@@ -38,8 +41,8 @@ export default function Card({ children, order, width, height, x, y, className }
 				className={cn('card squircle', className)}
 				initial={{ opacity: 0, scale: 0.6, left: x, top: y, width, height }}
 				animate={{ opacity: 1, scale: 1, left: x, top: y, width, height }}
-				whileHover={{ scale: 1.05 }}
-				whileTap={{ scale: 0.95 }}>
+				whileHover={isEmbeddedTheme ? undefined : { scale: 1.05 }}
+				whileTap={isEmbeddedTheme ? undefined : { scale: 0.95 }}>
 				{children}
 			</motion.div>
 		)

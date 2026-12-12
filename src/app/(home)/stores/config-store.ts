@@ -3,7 +3,7 @@ import siteContent from '@/config/site-content.json'
 import cardStyles from '@/config/card-styles.json'
 import { DEFAULT_THEME_ID, type ThemeId } from '@/config/themes'
 
-export type SiteContent = typeof siteContent & {
+export type SiteContent = Omit<typeof siteContent, 'themeId'> & {
 	themeId?: ThemeId
 	avatarVersion?: number
 	faviconVersion?: number
@@ -35,8 +35,10 @@ interface ConfigStore {
 	setConfigDialogOpen: (open: boolean) => void
 }
 
+const initialSiteContent = siteContent as SiteContent
+
 export const useConfigStore = create<ConfigStore>(set => ({
-	siteContent: { ...siteContent },
+	siteContent: { ...initialSiteContent },
 	cardStyles: { ...cardStyles },
 	regenerateKey: 0,
 	configDialogOpen: false,
@@ -47,7 +49,7 @@ export const useConfigStore = create<ConfigStore>(set => ({
 		set({ cardStyles: styles })
 	},
 	resetSiteContent: () => {
-		set({ siteContent: { ...siteContent } })
+		set({ siteContent: { ...initialSiteContent } })
 	},
 	resetCardStyles: () => {
 		set({ cardStyles: { ...cardStyles } })

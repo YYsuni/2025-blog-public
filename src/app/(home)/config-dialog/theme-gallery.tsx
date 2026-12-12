@@ -100,6 +100,44 @@ function ThemeMiniature({ preset }: { preset: ThemePreset }) {
 		)
 	}
 
+	if (preview.style === 'bamboo') {
+		return (
+			<div className='relative h-32 w-full overflow-hidden border-b border-slate-200/70 p-3.5' style={{ backgroundColor: preview.bg }}>
+				{/* Miniature bamboo grove + top-right drooping ink branch */}
+				<svg className='pointer-events-none absolute inset-0 h-full w-full' viewBox='0 0 260 128'>
+					<line x1='16' y1='130' x2='20' y2='0' stroke='rgba(74,146,108,0.28)' strokeWidth='5' />
+					<line x1='30' y1='130' x2='33' y2='0' stroke='rgba(108,168,152,0.18)' strokeWidth='3.5' />
+					<line x1='232' y1='130' x2='236' y2='0' stroke='rgba(108,168,152,0.2)' strokeWidth='4' />
+					<line x1='246' y1='130' x2='250' y2='0' stroke='rgba(74,146,108,0.3)' strokeWidth='5.5' />
+					<path d='M240 0 Q205 34 176 68' fill='none' stroke='rgba(30,42,36,0.35)' strokeWidth='1' />
+					<path d='M214 28 Q192 22 178 32 Q196 34 214 28' fill='rgba(26,36,31,0.45)' />
+					<path d='M196 48 Q178 44 166 56 Q184 56 196 48' fill='rgba(34,48,41,0.25)' />
+				</svg>
+
+				<div className='relative grid h-full grid-cols-12 gap-2.5'>
+					<div
+						className='relative col-span-5 flex flex-col justify-between rounded-[3px] border p-2.5 backdrop-blur-[2px]'
+						style={{ backgroundColor: preview.card, borderColor: 'rgba(31,40,35,0.2)' }}>
+						<span className='pointer-events-none absolute top-1.5 right-1.5 h-1.5 w-1.5 bg-[#B84A39]/80' />
+						<span className='h-1.5 w-8' style={{ backgroundColor: preview.accent }} />
+						<div className='space-y-1'>
+							<div className='h-1 w-full bg-[#1e2924]/22' />
+							<div className='h-1 w-3/4 bg-[#1e2924]/14' />
+						</div>
+					</div>
+					<div
+						className='relative col-span-7 flex flex-col justify-center gap-1.5 rounded-[3px] border p-2.5 backdrop-blur-[2px]'
+						style={{ backgroundColor: preview.card, borderColor: 'rgba(31,40,35,0.2)' }}>
+						<span className='pointer-events-none absolute top-1.5 right-1.5 h-1.5 w-1.5 bg-[#B84A39]/80' />
+						<span className='pointer-events-none absolute top-2 bottom-2 left-0 w-[1.5px] bg-[#3E7B5E]/45' />
+						<div className='h-2 w-16 bg-[#1e2924]/70' />
+						<div className='h-1 w-24 bg-[#1e2924]/25' />
+					</div>
+				</div>
+			</div>
+		)
+	}
+
 	// Classic glass-sky & glass-spring
 	return (
 		<div

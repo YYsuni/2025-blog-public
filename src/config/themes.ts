@@ -1,4 +1,4 @@
-export type ThemeId = 'glass-sky' | 'glass-spring' | 'cyber-nexus' | 'monochrome-grid'
+export type ThemeId = 'glass-sky' | 'glass-spring' | 'cyber-nexus' | 'monochrome-grid' | 'bamboo-ink'
 
 export interface ThemeTokens {
 	colorBrand: string
@@ -28,11 +28,11 @@ export interface ThemePreset {
 		muted: string
 		accent: string
 		accent2: string
-		style: 'scifi' | 'monochrome' | 'glass-sky' | 'glass-spring'
+		style: 'scifi' | 'monochrome' | 'bamboo' | 'glass-sky' | 'glass-spring'
 	}
 }
 
-export const DEFAULT_THEME_ID: ThemeId = 'glass-sky'
+export const DEFAULT_THEME_ID: ThemeId = 'bamboo-ink'
 
 export const THEME_PRESETS: ThemePreset[] = [
 	{
@@ -144,6 +144,33 @@ export const THEME_PRESETS: ThemePreset[] = [
 			accent: '#181B20',
 			accent2: '#525B6B',
 			style: 'monochrome'
+		}
+	},
+	{
+		id: 'bamboo-ink',
+		name: '墨竹',
+		subtitle: '熟宣纸质感与群竹随风柔弯 × 垂墨五色留白，细墨竹节装帧',
+		tag: '群竹 · 宣纸',
+		backgroundColors: ['#E6E8E0', '#DCE2D8', '#EFEFE8'],
+		tokens: {
+			colorBrand: '#376B52',
+			colorBrandSecondary: '#6F9E86',
+			colorPrimary: '#1E2722',
+			colorSecondary: '#5F6D65',
+			colorBg: '#E6E8E0',
+			colorBorder: 'rgba(30, 39, 34, 0.2)',
+			colorCard: 'rgba(241, 242, 235, 0.8)',
+			colorArticle: 'rgba(244, 245, 239, 0.92)'
+		},
+		preview: {
+			bg: '#E6E8E0',
+			card: 'rgba(241, 242, 235, 0.88)',
+			border: 'rgba(30, 39, 34, 0.24)',
+			text: '#1E2722',
+			muted: '#5F6D65',
+			accent: '#376B52',
+			accent2: '#6F9E86',
+			style: 'bamboo'
 		}
 	}
 ]
