@@ -1,79 +1,18 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { toast } from 'sonner'
-import { Download, ImagePlus, Loader2, Play, Trash2, X } from 'lucide-react'
+import { Download, ImagePlus, Loader2, Play, Trash2 } from 'lucide-react'
 import { INIT_DELAY } from '@/consts'
 import { DialogModal } from '@/components/dialog-modal'
 import { cn } from '@/lib/utils'
-
-type OutputFormat = 'image/webp' | 'image/jpeg' | 'image/png'
-
-const FORMATS: { value: OutputFormat; label: string; ext: string }[] = [
-	{ value: 'image/webp', label: 'WEBP', ext: 'webp' },
-	{ value: 'image/jpeg', label: 'JPG', ext: 'jpg' },
-	{ value: 'image/png', label: 'PNG', ext: 'png' }
-]
-
-type Result = { url: string; size: number; width: number; height: number; key: string }
-
-type Item = {
-	id: string
-	file: File
-	preview: string
-	width: number
-	height: number
-	result?: Result
-	errorKey?: string
-}
-
-function formatBytes(bytes: number) {
-	if (bytes < 1024) return `${bytes} B`
-	if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-	return `${(bytes / 1024 / 1024).toFixed(2)} MB`
-}
-
-function baseName(name: string) {
-	return name.replace(/\.[^.]+$/, '')
-}
-
-async function convertImage(file: File, format: OutputFormat, quality: number, maxWidth: number | null) {
-	const bitmap = await createImageBitmap(file)
-	let { width, height } = bitmap
-	if (maxWidth && width > maxWidth) {
-		height = Math.round((height * maxWidth) / width)
-		width = maxWidth
-	}
-	const canvas = document.createElement('canvas')
-	canvas.width = width
-	canvas.height = height
-	const ctx = canvas.getContext('2d')
-	if (!ctx) throw new Error('无法初始化画布')
-	if (format === 'image/jpeg') {
-		// JPG 不支持透明，铺白底
-		ctx.fillStyle = '#fff'
-		ctx.fillRect(0, 0, width, height)
-	}
-	ctx.drawImage(bitmap, 0, 0, width, height)
-	bitmap.close()
-	const blob = await new Promise<Blob>((resolve, reject) => {
-		canvas.toBlob(b => (b ? resolve(b) : reject(new Error('导出失败'))), format, quality)
-	})
-	return { blob, width, height }
-}
-
-function downloadUrl(url: string, filename: string) {
-	const link = document.createElement('a')
-	link.href = url
-	link.download = filename
-	document.body.appendChild(link)
-	link.click()
-	link.remove()
-}
+import { baseName, convertImage, downloadUrl, formatBytes, FORMATS, type ImageItem, type OutputFormat } from './utils'
+import { WidthPicker } from './width-picker'
+import { CompareView } from './compare-view'
 
 export default function Page() {
-	const [items, setItems] = useState<Item[]>([])
+	const [items, setItems] = useState<ImageItem[]>([])
 	const [format, setFormat] = useState<OutputFormat>('image/webp')
 	const [quality, setQuality] = useState(0.8)
 	const [maxWidth, setMaxWidth] = useState<number | null>(null)
@@ -81,7 +20,7 @@ export default function Page() {
 	const [compareId, setCompareId] = useState<string | null>(null)
 	const [dragging, setDragging] = useState(false)
 	const inputRef = useRef<HTMLInputElement>(null)
-	const itemsRef = useRef<Item[]>([])
+	const itemsRef = useRef<ImageItem[]>([])
 	useEffect(() => {
 		itemsRef.current = items
 	}, [items])
@@ -134,7 +73,7 @@ export default function Page() {
 			if (files.length) toast.error('请选择图片文件')
 			return
 		}
-		const added: Item[] = []
+		const added: ImageItem[] = []
 		for (const file of images) {
 			const exists = itemsRef.current.some(it => it.file.name === file.name && it.file.size === file.size && it.file.lastModified === file.lastModified)
 			if (exists) continue
@@ -220,7 +159,7 @@ export default function Page() {
 		setItems([])
 	}, [])
 
-	const isDone = (it: Item) => it.result?.key === settingsKey
+	const isDone = (it: ImageItem) => it.result?.key === settingsKey
 	const doneItems = items.filter(isDone)
 	const allDone = items.length > 0 && doneItems.length === items.length
 
@@ -436,121 +375,6 @@ export default function Page() {
 			<DialogModal open={!!compareItem} onClose={() => setCompareId(null)}>
 				{compareItem && <CompareView item={compareItem} label={FORMATS.find(f => f.value === format)!.label} onClose={() => setCompareId(null)} />}
 			</DialogModal>
-		</div>
-	)
-}
-
-const WIDTH_PRESETS = [2560, 1920, 1280, 800]
-
-function WidthPicker({ value, onChange }: { value: number | null; onChange: (v: number | null) => void }) {
-	const isPreset = value === null || WIDTH_PRESETS.includes(value)
-	const [custom, setCustom] = useState(!isPreset)
-	const [draft, setDraft] = useState(!isPreset && value ? String(value) : '')
-
-	const commit = (text: string) => {
-		const v = parseInt(text)
-		if (Number.isFinite(v) && v > 0) onChange(v)
-	}
-
-	const chip = (active: boolean) =>
-		cn('rounded-lg px-2.5 py-1 text-xs font-medium transition-colors', active ? 'bg-brand text-white shadow-sm' : 'text-secondary hover:text-brand')
-
-	return (
-		<div className='flex items-center gap-2'>
-			<span className='text-secondary text-xs'>最大宽度</span>
-			<div className='flex items-center rounded-xl bg-white/60 p-1'>
-				<button
-					className={chip(!custom && value === null)}
-					onClick={() => {
-						setCustom(false)
-						onChange(null)
-					}}>
-					原尺寸
-				</button>
-				{WIDTH_PRESETS.map(w => (
-					<button
-						key={w}
-						className={chip(!custom && value === w)}
-						onClick={() => {
-							setCustom(false)
-							onChange(w)
-						}}>
-						{w}
-					</button>
-				))}
-				{custom ? (
-					<span className='bg-brand/10 ml-0.5 flex items-center rounded-lg pr-2'>
-						<input
-							autoFocus
-							inputMode='numeric'
-							value={draft}
-							placeholder='宽度'
-							onChange={e => {
-								const text = e.target.value.replace(/\D/g, '').slice(0, 5)
-								setDraft(text)
-								commit(text)
-							}}
-							onBlur={() => !draft && (setCustom(false), onChange(null))}
-							className='text-brand w-14 bg-transparent px-2 py-1 text-xs font-medium outline-none'
-						/>
-						<span className='text-brand/70 text-xs'>px</span>
-					</span>
-				) : (
-					<button className={chip(false)} onClick={() => setCustom(true)}>
-						自定义
-					</button>
-				)}
-			</div>
-		</div>
-	)
-}
-
-function CompareView({ item, label, onClose }: { item: Item; label: string; onClose: () => void }) {
-	const [pos, setPos] = useState(50)
-	const ref = useRef<HTMLDivElement>(null)
-	const draggingRef = useRef(false)
-
-	const update = (e: ReactPointerEvent) => {
-		const rect = ref.current?.getBoundingClientRect()
-		if (!rect) return
-		setPos(Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100)))
-	}
-
-	return (
-		<div className='flex flex-col items-center gap-3' onClick={e => e.stopPropagation()}>
-			<div className='text-secondary flex w-full items-center justify-between gap-6 text-xs'>
-				<span>原图 · {formatBytes(item.file.size)}</span>
-				<span>拖动滑块对比</span>
-				<span>
-					{label} · {formatBytes(item.result!.size)}
-				</span>
-			</div>
-			<div
-				ref={ref}
-				onPointerDown={e => {
-					draggingRef.current = true
-					e.currentTarget.setPointerCapture(e.pointerId)
-					update(e)
-				}}
-				onPointerMove={e => draggingRef.current && update(e)}
-				onPointerUp={() => (draggingRef.current = false)}
-				className='relative cursor-ew-resize touch-none overflow-hidden rounded-xl bg-white select-none'
-				style={{ aspectRatio: `${item.width} / ${item.height}`, maxHeight: '75vh', maxWidth: '90vw', height: `min(75vh, 90vw * ${item.height / item.width})` }}>
-				<img src={item.result!.url} alt='converted' className='absolute inset-0 h-full w-full object-contain' draggable={false} />
-				<img
-					src={item.preview}
-					alt='original'
-					className='absolute inset-0 h-full w-full object-contain'
-					style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
-					draggable={false}
-				/>
-				<div className='absolute inset-y-0 w-0.5 bg-white shadow-[0_0_6px_rgba(0,0,0,0.4)]' style={{ left: `${pos}%` }}>
-					<div className='absolute top-1/2 left-1/2 h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-black/30 backdrop-blur' />
-				</div>
-			</div>
-			<button onClick={onClose} className='text-secondary flex items-center gap-1 text-xs hover:text-primary'>
-				<X className='h-3.5 w-3.5' /> 关闭 (Esc)
-			</button>
 		</div>
 	)
 }

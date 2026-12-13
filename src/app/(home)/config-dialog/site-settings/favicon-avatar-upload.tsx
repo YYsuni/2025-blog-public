@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import { RotateCcw, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import { hashFileSHA256 } from '@/lib/file-utils'
-import { getAvatarUrl, getFaviconUrl, useConfigStore } from '../../stores/config-store'
+import { getAvatarUrl, getFaviconUrl, useConfigStore } from '@/stores/config-store'
 import type { FileItem } from './types'
 
 interface FaviconAvatarUploadProps {

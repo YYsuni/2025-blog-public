@@ -1,20 +1,20 @@
 'use client'
 
-import '@/styles/bamboo-home.css'
+import './bamboo-home.css'
 import HiCard from '@/app/(home)/hi-card'
 import ArtCard from '@/app/(home)/art-card'
 import ClockCard from '@/app/(home)/clock-card'
 import CalendarCard from '@/app/(home)/calendar-card'
 import SocialButtons from '@/app/(home)/social-buttons'
 import ShareCard from '@/app/(home)/share-card'
-import AritcleCard from '@/app/(home)/aritcle-card'
+import ArticleCard from '@/app/(home)/article-card'
 import WriteButtons from '@/app/(home)/write-buttons'
 import LikePosition from './like-position'
 import BeianCard from './beian-card'
 import { useSize } from '@/hooks/use-size'
 import { motion } from 'motion/react'
 import { useLayoutEditStore } from './stores/layout-edit-store'
-import { useConfigStore } from './stores/config-store'
+import { useConfigStore } from '@/stores/config-store'
 import { toast } from 'sonner'
 import dynamic from 'next/dynamic'
 import { useEffect } from 'react'
@@ -83,7 +83,7 @@ export default function Home() {
 				{!maxSM && cardStyles.calendarCard?.enabled !== false && <CalendarCard />}
 				{cardStyles.socialButtons?.enabled !== false && <SocialButtons />}
 				{!maxSM && cardStyles.shareCard?.enabled !== false && <ShareCard />}
-				{cardStyles.articleCard?.enabled !== false && <AritcleCard />}
+				{cardStyles.articleCard?.enabled !== false && <ArticleCard />}
 				{!maxSM && cardStyles.writeButtons?.enabled !== false && <WriteButtons />}
 				{cardStyles.likePosition?.enabled !== false && <LikePosition />}
 				{cardStyles.beianCard?.enabled !== false && <BeianCard />}

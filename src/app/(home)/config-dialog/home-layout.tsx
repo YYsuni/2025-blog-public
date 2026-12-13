@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Move, RotateCcw, SlidersHorizontal } from 'lucide-react'
-import { useConfigStore, type CardStyles } from '../stores/config-store'
+import { useConfigStore, type CardStyles } from '@/stores/config-store'
 import { useLayoutEditStore } from '../stores/layout-edit-store'
 import cardStylesDefault from '@/config/card-styles-default.json'
 import { Switch } from '@/components/ui/switch'

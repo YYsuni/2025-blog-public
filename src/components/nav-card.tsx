@@ -20,7 +20,7 @@ import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 import { cn } from '@/lib/utils'
 import { useSize } from '@/hooks/use-size'
-import { getAvatarUrl, useConfigStore } from '@/app/(home)/stores/config-store'
+import { getAvatarUrl, useConfigStore } from '@/stores/config-store'
 import { HomeDraggableLayer } from '@/app/(home)/home-draggable-layer'
 
 const list = [

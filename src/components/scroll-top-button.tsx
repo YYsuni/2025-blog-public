@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
 import TopSVG from '@/svgs/top.svg'
-import { getActiveThemeId, useConfigStore } from '@/app/(home)/stores/config-store'
+import { getActiveThemeId, useConfigStore } from '@/stores/config-store'
 import { cn } from '@/lib/utils'
 import './scroll-top-button.css'
 

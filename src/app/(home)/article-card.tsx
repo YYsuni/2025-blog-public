@@ -1,7 +1,7 @@
 import Card from '@/components/card'
 import { useCenterStore } from '@/hooks/use-center'
 import { useLatestBlog } from '@/hooks/use-blog-index'
-import { useConfigStore } from './stores/config-store'
+import { useConfigStore } from '@/stores/config-store'
 import { CARD_SPACING } from '@/consts'
 import dayjs from 'dayjs'
 import Link from 'next/link'

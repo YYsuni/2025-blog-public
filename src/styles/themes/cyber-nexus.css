@@ -1,0 +1,262 @@
+/* ==========================================================================
+   鏄熺┕ (Cyber Nexus) 鈥?3D Sci-Fi Holographic HUD & Complete Dark Adaptation
+   ========================================================================== */
+html[data-theme='cyber-nexus'] .card:not(.heartbeat-container) {
+	border-radius: 4px !important;
+	border: 1px solid rgba(56, 189, 248, 0.28);
+	background:
+		repeating-linear-gradient(0deg, rgba(56, 189, 248, 0.025) 0px, rgba(56, 189, 248, 0.025) 1px, transparent 1px, transparent 4px),
+		linear-gradient(160deg, rgba(13, 22, 42, 0.84), rgba(7, 12, 26, 0.9));
+	backdrop-filter: blur(8px);
+	box-shadow:
+		inset 0 0 24px rgba(56, 189, 248, 0.06),
+		0 16px 38px -16px rgba(0, 0, 0, 0.78);
+	transition:
+		border-color 0.25s ease,
+		box-shadow 0.25s ease;
+}
+
+html[data-theme='cyber-nexus'] .card.squircle:not(.heartbeat-container) {
+	corner-shape: initial;
+	border-radius: 4px !important;
+}
+
+html[data-theme='cyber-nexus'] .card.static {
+	position: relative !important;
+}
+
+/* 4 glowing tactical HUD corner brackets */
+html[data-theme='cyber-nexus'] .card:not(.heartbeat-container)::before {
+	content: '';
+	position: absolute;
+	inset: -1px;
+	pointer-events: none;
+	background:
+		linear-gradient(to right, #38bdf8 12px, transparent 12px) 0 0 / 100% 2px no-repeat,
+		linear-gradient(to bottom, #38bdf8 12px, transparent 12px) 0 0 / 2px 100% no-repeat,
+		linear-gradient(to left, #38bdf8 12px, transparent 12px) 100% 0 / 100% 2px no-repeat,
+		linear-gradient(to bottom, #38bdf8 12px, transparent 12px) 100% 0 / 2px 100% no-repeat,
+		linear-gradient(to right, #818cf8 12px, transparent 12px) 0 100% / 100% 2px no-repeat,
+		linear-gradient(to top, #818cf8 12px, transparent 12px) 0 100% / 2px 100% no-repeat,
+		linear-gradient(to left, #818cf8 12px, transparent 12px) 100% 100% / 100% 2px no-repeat,
+		linear-gradient(to top, #818cf8 12px, transparent 12px) 100% 100% / 2px 100% no-repeat;
+	opacity: 0.85;
+}
+
+/* Top-center holographic energy hairline */
+html[data-theme='cyber-nexus'] .card:not(.heartbeat-container)::after {
+	content: '';
+	position: absolute;
+	top: -1px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 44%;
+	max-width: 120px;
+	height: 2px;
+	pointer-events: none;
+	background: linear-gradient(90deg, transparent, #38bdf8 30%, #818cf8 70%, transparent);
+	box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
+}
+
+html[data-theme='cyber-nexus'] .card:not(.heartbeat-container):hover {
+	border-color: rgba(56, 189, 248, 0.58);
+	box-shadow:
+		inset 0 0 28px rgba(56, 189, 248, 0.1),
+		0 0 26px -4px rgba(56, 189, 248, 0.28),
+		0 18px 40px -16px rgba(0, 0, 0, 0.85);
+}
+
+/* Heart / Like circular orb in cyber-nexus */
+html[data-theme='cyber-nexus'] .heartbeat-container {
+	border-radius: 9999px !important;
+	background: radial-gradient(circle at 30% 30%, rgba(22, 34, 60, 0.92), rgba(9, 15, 29, 0.96)) !important;
+	border: 1px solid rgba(56, 189, 248, 0.42) !important;
+	box-shadow:
+		inset 0 0 14px rgba(56, 189, 248, 0.12),
+		0 0 20px -4px rgba(56, 189, 248, 0.35) !important;
+}
+
+html[data-theme='cyber-nexus'] .like-count-badge {
+	background: linear-gradient(135deg, #0ea5e9, #6366f1) !important;
+	color: #f8fafc !important;
+	border: 1px solid rgba(186, 230, 253, 0.5);
+	box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+}
+
+/* Music card play button & progress track */
+html[data-theme='cyber-nexus'] .music-progress-track {
+	background-color: rgba(56, 189, 248, 0.16) !important;
+}
+
+html[data-theme='cyber-nexus'] .music-play-btn {
+	background-color: rgba(56, 189, 248, 0.15) !important;
+	border: 1px solid rgba(56, 189, 248, 0.45);
+	box-shadow: 0 0 14px -2px rgba(56, 189, 248, 0.35);
+}
+
+html[data-theme='cyber-nexus'] .music-play-btn:hover {
+	background-color: rgba(56, 189, 248, 0.25) !important;
+}
+
+/* Share & Bloggers filter pills */
+html[data-theme='cyber-nexus'] .filter-pill {
+	border-radius: 4px !important;
+	background-color: rgba(13, 22, 42, 0.78);
+	border-color: rgba(56, 189, 248, 0.25);
+	color: #94a3b8;
+}
+
+html[data-theme='cyber-nexus'] .filter-pill:hover {
+	border-color: rgba(56, 189, 248, 0.55);
+	color: #e2eeff;
+}
+
+html[data-theme='cyber-nexus'] .filter-pill-active {
+	background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(99, 102, 241, 0.28)) !important;
+	border-color: #38bdf8 !important;
+	color: #e0f2fe !important;
+	box-shadow: 0 0 16px -4px rgba(56, 189, 248, 0.55);
+}
+
+/* Brand button */
+html[data-theme='cyber-nexus'] .brand-btn {
+	border-radius: 6px;
+	background: linear-gradient(135deg, #0ea5e9, #6366f1);
+	color: #f8fafc;
+	border: 1px solid rgba(125, 211, 252, 0.5);
+	box-shadow: 0 0 18px -2px rgba(56, 189, 248, 0.45);
+}
+
+/* Global form controls & translucent light buttons in cyber-nexus */
+html[data-theme='cyber-nexus'] input:not([type='checkbox']):not([type='radio']):not([type='range']),
+html[data-theme='cyber-nexus'] textarea {
+	background-color: rgba(9, 16, 30, 0.85) !important;
+	border-color: rgba(56, 189, 248, 0.24) !important;
+	color: #e2eeff !important;
+}
+
+html[data-theme='cyber-nexus'] input::placeholder,
+html[data-theme='cyber-nexus'] textarea::placeholder {
+	color: rgba(148, 163, 184, 0.65) !important;
+}
+
+html[data-theme='cyber-nexus'] input:focus,
+html[data-theme='cyber-nexus'] textarea:focus {
+	border-color: #38bdf8 !important;
+	background-color: rgba(12, 21, 39, 0.96) !important;
+}
+
+/* Select, DateTimePicker, TagInput & white surfaces inside cards on cyber-nexus */
+html[data-theme='cyber-nexus'] .card .bg-white,
+html[data-theme='cyber-nexus'] button[aria-haspopup='listbox'] {
+	background-color: rgba(9, 16, 30, 0.85) !important;
+	border-color: rgba(56, 189, 248, 0.24) !important;
+	color: #e2eeff !important;
+}
+
+html[data-theme='cyber-nexus'] .bg-white\/60,
+html[data-theme='cyber-nexus'] .bg-white\/80,
+html[data-theme='cyber-nexus'] .bg-white\/85,
+html[data-theme='cyber-nexus'] .bg-white\/88,
+html[data-theme='cyber-nexus'] .bg-white\/96,
+html[data-theme='cyber-nexus'] .bg-white\/50 {
+	background-color: rgba(11, 18, 34, 0.92) !important;
+	border-color: rgba(56, 189, 248, 0.28) !important;
+	color: var(--color-primary);
+}
+
+/* Dark Settings Center (ConfigDialog when cyber-nexus is active) */
+.settings-dark aside {
+	background-color: #080e1a !important;
+	border-color: rgba(56, 189, 248, 0.16) !important;
+}
+
+.settings-dark > div {
+	background-color: #0b1220 !important;
+}
+
+.settings-dark .bg-white,
+.settings-dark .bg-white\/70,
+.settings-dark .bg-white\/85,
+.settings-dark .bg-slate-50,
+.settings-dark .bg-slate-50\/70,
+.settings-dark .bg-slate-50\/75,
+.settings-dark .bg-slate-50\/80,
+.settings-dark .bg-slate-50\/90,
+.settings-dark .bg-slate-100,
+.settings-dark .bg-slate-100\/70 {
+	background-color: #111c30 !important;
+	border-color: rgba(56, 189, 248, 0.18) !important;
+}
+
+.settings-dark .text-slate-900,
+.settings-dark .text-slate-800,
+.settings-dark .text-slate-700 {
+	color: #e2eeff !important;
+}
+
+.settings-dark .text-slate-600,
+.settings-dark .text-slate-500,
+.settings-dark .text-slate-400 {
+	color: #8ba2c4 !important;
+}
+
+.settings-dark .border-slate-200,
+.settings-dark .border-slate-200\/75,
+.settings-dark .border-slate-200\/80,
+.settings-dark .border-slate-200\/85,
+.settings-dark .border-slate-200\/90,
+.settings-dark .border-slate-100,
+.settings-dark .divide-slate-100 > * + * {
+	border-color: rgba(56, 189, 248, 0.16) !important;
+}
+
+.settings-dark button:hover.hover\:bg-slate-50,
+.settings-dark button:hover.hover\:bg-slate-100 {
+	background-color: rgba(56, 189, 248, 0.12) !important;
+}
+
+/* Prose / Article readability in cyber-nexus */
+html[data-theme='cyber-nexus'] .art-card-img {
+	border-radius: 2px !important;
+}
+
+html[data-theme='cyber-nexus'] .hi-card-avatar {
+	border: 1px solid rgba(56, 189, 248, 0.45);
+	box-shadow: 0 0 20px -4px rgba(56, 189, 248, 0.4) !important;
+}
+
+html[data-theme='cyber-nexus'] .nav-card-avatar {
+	border: 1px solid rgba(56, 189, 248, 0.35);
+	box-shadow: none !important;
+}
+
+html[data-theme='cyber-nexus'] .nav-hover-pill {
+	border-radius: 4px !important;
+	background: rgba(56, 189, 248, 0.14) !important;
+	border: 1px solid rgba(56, 189, 248, 0.4) !important;
+}
+
+html[data-theme='cyber-nexus'] .prose {
+	color: var(--color-primary);
+}
+
+html[data-theme='cyber-nexus'] .prose pre {
+	background-color: #060a14 !important;
+	border-color: rgba(56, 189, 248, 0.22) !important;
+}
+
+html[data-theme='cyber-nexus'] .prose code {
+	background-color: rgba(56, 189, 248, 0.12);
+	color: #7dd3fc;
+}
+
+html[data-theme='cyber-nexus'] .prose pre code {
+	background-color: transparent;
+	color: inherit;
+}
+
+html[data-theme='cyber-nexus'] .prose blockquote {
+	border-left-color: #38bdf8;
+	background-color: rgba(56, 189, 248, 0.05);
+}

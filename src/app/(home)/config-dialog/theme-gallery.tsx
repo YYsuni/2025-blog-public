@@ -2,7 +2,7 @@
 
 import { Check } from 'lucide-react'
 import { THEME_PRESETS, applyThemeToDocument, type ThemePreset } from '@/config/themes'
-import { getActiveThemeId, type SiteContent } from '../stores/config-store'
+import { getActiveThemeId, type SiteContent } from '@/stores/config-store'
 import { cn } from '@/lib/utils'
 
 interface ThemeGalleryProps {

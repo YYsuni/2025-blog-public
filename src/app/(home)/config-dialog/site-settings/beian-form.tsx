@@ -1,6 +1,6 @@
 'use client'
 
-import type { SiteContent } from '../../stores/config-store'
+import type { SiteContent } from '@/stores/config-store'
 import { Input } from '@/components/ui/input'
 
 interface BeianFormProps {

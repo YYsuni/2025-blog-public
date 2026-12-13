@@ -5,7 +5,7 @@ import { Check, ImagePlus, Link2, Sparkles, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { hashFileSHA256 } from '@/lib/file-utils'
 import { Input } from '@/components/ui/input'
-import type { SiteContent } from '../../stores/config-store'
+import type { SiteContent } from '@/stores/config-store'
 import type { BackgroundImageUploads } from './types'
 
 interface BackgroundImagesSectionProps {

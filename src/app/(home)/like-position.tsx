@@ -2,7 +2,7 @@ import LikeButton from '@/components/like-button'
 import { ANIMATION_DELAY, CARD_SPACING } from '@/consts'
 import { motion } from 'motion/react'
 import { useCenterStore } from '@/hooks/use-center'
-import { useConfigStore } from './stores/config-store'
+import { useConfigStore } from '@/stores/config-store'
 import { HomeDraggableLayer } from './home-draggable-layer'
 
 export default function LikePosition() {

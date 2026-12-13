@@ -2,7 +2,7 @@ import { commitFiles, fileTreeItem } from '@/lib/github-commit'
 import type { TreeItem } from '@/lib/github-client'
 import { fileToBase64NoPrefix } from '@/lib/file-utils'
 import { toast } from 'sonner'
-import type { SiteContent, CardStyles } from '../stores/config-store'
+import type { SiteContent, CardStyles } from '@/stores/config-store'
 import type { FileItem, ArtImageUploads, SocialButtonImageUploads, BackgroundImageUploads } from '../config-dialog/site-settings'
 
 type ArtImageConfig = SiteContent['artImages'][number]

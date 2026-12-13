@@ -1,6 +1,6 @@
 import Card from '@/components/card'
 import { useCenterStore } from '@/hooks/use-center'
-import { useConfigStore } from './stores/config-store'
+import { useConfigStore } from '@/stores/config-store'
 import { CARD_SPACING } from '@/consts'
 import dayjs from 'dayjs'
 import 'dayjs/locale/zh-cn'

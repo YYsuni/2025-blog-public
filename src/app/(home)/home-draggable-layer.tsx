@@ -3,7 +3,7 @@
 import { useRef, useCallback } from 'react'
 import { useCenterStore } from '@/hooks/use-center'
 import { useLayoutEditStore } from './stores/layout-edit-store'
-import type { CardStyles } from './stores/config-store'
+import type { CardStyles } from '@/stores/config-store'
 import DraggerSVG from '@/svgs/dragger.svg'
 
 type CardKey = keyof CardStyles

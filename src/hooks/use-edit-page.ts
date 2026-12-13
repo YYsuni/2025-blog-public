@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useAuthStore } from '@/hooks/use-auth'
-import { useConfigStore } from '@/app/(home)/stores/config-store'
+import { useConfigStore } from '@/stores/config-store'
 
 type UseEditPageOptions = {
 	/** Ctrl/Cmd+, enters edit mode (default true) */

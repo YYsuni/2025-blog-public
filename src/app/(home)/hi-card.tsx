@@ -1,6 +1,6 @@
 import { useCenterStore } from '@/hooks/use-center'
 import Card from '@/components/card'
-import { getAvatarUrl, useConfigStore } from './stores/config-store'
+import { getAvatarUrl, useConfigStore } from '@/stores/config-store'
 import { HomeDraggableLayer } from './home-draggable-layer'
 import Link from 'next/link'
 

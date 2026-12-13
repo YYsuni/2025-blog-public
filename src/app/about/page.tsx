@@ -11,7 +11,7 @@ import GithubSVG from '@/svgs/github.svg'
 import initialData from './list.json'
 import { useEditPage } from '@/hooks/use-edit-page'
 import { EditToolbar, EditToolbarActionButton } from '@/components/edit-toolbar'
-import { getAvatarUrl, useConfigStore } from '@/app/(home)/stores/config-store'
+import { getAvatarUrl, useConfigStore } from '@/stores/config-store'
 import { useBlogIndex } from '@/hooks/use-blog-index'
 
 const COLOPHON = [

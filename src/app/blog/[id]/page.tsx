@@ -10,7 +10,7 @@ import { getCachedBlog, loadBlog, type BlogConfig } from '@/lib/load-blog'
 import { useReadArticles } from '@/hooks/use-read-articles'
 import { useBlogIndex } from '@/hooks/use-blog-index'
 
-const LiquidGrass = dynamic(() => import('@/components/liquid-grass'), { ssr: false })
+const LiquidGrass = dynamic(() => import('./liquid-grass'), { ssr: false })
 
 export default function Page() {
 	const params = useParams() as { id?: string | string[] }
