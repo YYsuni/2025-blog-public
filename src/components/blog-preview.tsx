@@ -106,7 +106,7 @@ export function BlogPreview({
 					transition={{ delay: Math.min(INIT_DELAY, 0.12) }}
 					className='card bg-article static flex-1 overflow-auto rounded-xl p-8'>
 					<div>
-						<div className='text-center text-2xl font-semibold'>{title}</div>
+						<div className='article-title text-center text-2xl font-semibold'>{title}</div>
 
 						{tags.length > 0 && (
 							<div className='text-secondary mt-4 flex flex-wrap items-center justify-center gap-3 px-8 text-center text-sm'>

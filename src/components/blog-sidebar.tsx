@@ -49,8 +49,7 @@ export function BlogSidebar({ cover, summary, toc, slug }: BlogSidebarProps) {
 
 			<BlogToc toc={toc} delay={INIT_DELAY + ANIMATION_DELAY * 3} />
 
-			<LikeButton slug={slug} delay={(INIT_DELAY + ANIMATION_DELAY * 4) * 1000} />
-
+			<LikeButton className='article-like' slug={slug} delay={(INIT_DELAY + ANIMATION_DELAY * 4) * 1000} />
 			<ScrollTopButton delay={INIT_DELAY + ANIMATION_DELAY * 5} />
 		</div>
 	)

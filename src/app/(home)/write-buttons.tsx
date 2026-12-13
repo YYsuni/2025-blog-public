@@ -52,7 +52,8 @@ export default function WriteButton() {
 					whileHover={{ scale: 1.05 }}
 					whileTap={{ scale: 0.95 }}
 					onClick={() => setConfigDialogOpen(true)}
-					className='p-2'>
+					aria-label='打开站点设置'
+					className='home-settings p-2'>
 					<DotsSVG className='h-6 w-6' />
 				</motion.button>
 			</motion.div>

@@ -149,26 +149,26 @@ export const THEME_PRESETS: ThemePreset[] = [
 	{
 		id: 'bamboo-ink',
 		name: '墨竹',
-		subtitle: '熟宣纸质感与群竹随风柔弯 × 垂墨五色留白，细墨竹节装帧',
+		subtitle: '疏竹随风，远山入雾，暖白宣纸托起正文',
 		tag: '群竹 · 宣纸',
-		backgroundColors: ['#E6E8E0', '#DCE2D8', '#EFEFE8'],
+		backgroundColors: ['#EFEEE2', '#C3D1C4', '#FFFDF2'],
 		tokens: {
-			colorBrand: '#376B52',
+			colorBrand: '#285D49',
 			colorBrandSecondary: '#6F9E86',
 			colorPrimary: '#1E2722',
-			colorSecondary: '#5F6D65',
-			colorBg: '#E6E8E0',
+			colorSecondary: '#536359',
+			colorBg: '#EFEEE2',
 			colorBorder: 'rgba(30, 39, 34, 0.2)',
-			colorCard: 'rgba(241, 242, 235, 0.8)',
-			colorArticle: 'rgba(244, 245, 239, 0.92)'
+			colorCard: 'rgba(253, 251, 240, 0.8)',
+			colorArticle: 'rgba(253, 251, 242, 0.96)'
 		},
 		preview: {
-			bg: '#E6E8E0',
-			card: 'rgba(241, 242, 235, 0.88)',
+			bg: '#EFEEE2',
+			card: 'rgba(253, 251, 240, 0.88)',
 			border: 'rgba(30, 39, 34, 0.24)',
 			text: '#1E2722',
-			muted: '#5F6D65',
-			accent: '#376B52',
+			muted: '#536359',
+			accent: '#285D49',
 			accent2: '#6F9E86',
 			style: 'bamboo'
 		}

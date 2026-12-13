@@ -1,0 +1,214 @@
+/* The home grid and the shared navigation and music cards live under the same main. */
+html[data-theme='bamboo-ink'] main:has(> .home-cards) {
+	--paper-grain: url('/images/xuan-grain.svg');
+	--ink-rule: linear-gradient(90deg, #46685366, #46685308);
+	--book-face: Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
+
+	.card:not(.heartbeat-container) {
+		--paper: rgba(253, 250, 238, 0.77);
+		--illustration: none;
+		border-color: #435d482f;
+		background:
+			var(--illustration) left top / 38% auto no-repeat,
+			var(--paper-grain),
+			var(--paper);
+		box-shadow:
+			0 2px 3px #39432e09,
+			0 7px 16px -9px #39432e26 !important;
+		transition:
+			border-color 0.24s,
+			translate 0.24s,
+			box-shadow 0.24s;
+		&::before,
+		&::after {
+			content: none;
+		}
+	}
+
+	.card.home-profile,
+	.card.home-art {
+		--paper: rgba(255, 252, 242, 0.94);
+		&::before {
+			content: '';
+			inset: 5px;
+			background: none;
+			border: 1px solid #47654c42;
+		}
+	}
+	.card.home-profile {
+		--illustration: url('/images/ink-sprig.svg');
+		padding: 22px 14px;
+		& h1 {
+			font: 21px/1.28 var(--book-face);
+			margin-top: 8px;
+			letter-spacing: 0.015em;
+		}
+		& .text-linear {
+			font-style: italic;
+			color: var(--color-brand);
+			background: none;
+			-webkit-text-fill-color: currentColor;
+		}
+		& .hi-card-avatar-frame {
+			padding: 4px;
+			background: #faf8ee;
+			border-radius: 50%;
+			&::after {
+				content: none;
+			}
+		}
+		& .hi-card-avatar {
+			border-radius: 50% !important;
+		}
+		&::after {
+			content: '竹';
+			inset: 22px 21px auto auto;
+			width: 24px;
+			height: 26px;
+			text-align: center;
+			font:
+				bold 17px/24px KaiTi,
+				STKaiti,
+				serif;
+			background: #a04431;
+			color: #fff8e8;
+			border: 1px solid #a04431;
+			box-shadow: inset 0 0 0 1px #fff8e8;
+			border-radius: 3px 2px 4px 2px;
+			rotate: -5deg;
+			opacity: 0.92;
+		}
+	}
+	.card.home-art {
+		padding: 12px;
+	}
+	.home-art .art-card-img {
+		border-radius: 1px !important;
+		outline: 1px solid #29452e36;
+	}
+	.card.home-article,
+	.card.home-share,
+	.card.home-calendar {
+		padding: 18px 21px;
+		& > :is(h2, h3) {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+			font: 600 15px/1.4 var(--book-face);
+			letter-spacing: 0.1em;
+			color: var(--color-brand);
+			&::after {
+				content: '';
+				flex: 1;
+				height: 1px;
+				background: var(--ink-rule);
+			}
+		}
+		& .rounded-xl {
+			border-radius: 3px;
+		}
+	}
+	.card.home-article {
+		border-left: 3px double #53705b70;
+		& a > div:last-child {
+			min-width: 0;
+		}
+		& a p:last-child {
+			margin-top: 6px;
+		}
+	}
+	.home-calendar ul {
+		font-family: var(--book-face);
+		font-variant-numeric: tabular-nums;
+	}
+	.home-calendar [aria-current='date'] {
+		border: none;
+		color: #a13f2b;
+		background: none;
+		position: relative;
+		font-weight: 700;
+		&::after {
+			content: '';
+			position: absolute;
+			width: 1.9em;
+			height: 1.72em;
+			border: 1px solid #ad4637;
+			border-left-width: 2px;
+			border-radius: 49% 54% 47% 57%;
+			rotate: -14deg;
+		}
+	}
+	.card.home-clock,
+	.card.home-filing {
+		background: radial-gradient(ellipse, #fffdf1a8, transparent 72%);
+		border-color: transparent;
+		box-shadow: none !important;
+	}
+	.home-clock .card-rounded {
+		background: none;
+		container-type: inline-size;
+		border-radius: 0;
+	}
+	.home-time {
+		font: min(54px, 22cqi) / 1 var(--book-face);
+		font-variant-numeric: tabular-nums;
+		color: #223e31;
+		white-space: nowrap;
+		& small {
+			font-size: 55%;
+			color: var(--color-secondary);
+		}
+		&::after {
+			content: '';
+			display: block;
+			margin: 10px auto 0;
+			height: 1px;
+			background: linear-gradient(90deg, transparent, #38594288, transparent);
+		}
+	}
+	.home-social :is(a, button) {
+		color: #294f3d;
+		border: 1px solid #3d62484a;
+		background: var(--paper-grain), #fcf9ecb8;
+		border-radius: 3px;
+		box-shadow: none !important;
+	}
+	.home-settings {
+		color: var(--color-brand);
+	}
+	.home-settings path,
+	.home-github path {
+		fill: currentColor;
+	}
+	.nav-hover-pill {
+		background: #42664b14 !important;
+		border-color: transparent !important;
+	}
+	.music-progress-track {
+		height: 3px;
+	}
+	.brand-btn {
+		font-family: var(--book-face);
+		letter-spacing: 0.06em;
+		box-shadow: none !important;
+	}
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.card:is(.home-profile, .home-art, .home-article, .home-share):hover {
+			translate: 0 -2px;
+			border-color: #3b614f80;
+			box-shadow: 0 9px 18px -8px #30493440 !important;
+		}
+	}
+	@media (max-width: 639px) {
+		.home-cards .card.squircle {
+			max-width: calc(100vw - 32px);
+			position: relative;
+			inset: auto !important;
+		}
+		.home-social {
+			max-width: calc(100vw - 24px);
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+	}
+}

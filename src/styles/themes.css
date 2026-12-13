@@ -12,13 +12,7 @@ html[data-theme='cyber-nexus'] .card:not(.heartbeat-container) {
 	border-radius: 4px !important;
 	border: 1px solid rgba(56, 189, 248, 0.28);
 	background:
-		repeating-linear-gradient(
-			0deg,
-			rgba(56, 189, 248, 0.025) 0px,
-			rgba(56, 189, 248, 0.025) 1px,
-			transparent 1px,
-			transparent 4px
-		),
+		repeating-linear-gradient(0deg, rgba(56, 189, 248, 0.025) 0px, rgba(56, 189, 248, 0.025) 1px, transparent 1px, transparent 4px),
 		linear-gradient(160deg, rgba(13, 22, 42, 0.84), rgba(7, 12, 26, 0.9));
 	backdrop-filter: blur(8px);
 	box-shadow:
@@ -414,12 +408,69 @@ html[data-theme='monochrome-grid'] .nav-hover-pill {
    墨竹 (Bamboo & Ink) — Embedded Xuan-Paper Frame, Bamboo Node Accent & Cinnabar Seal
    Paired with the swaying bamboo grove & sumi-e drooping branch canvas.
    ========================================================================== */
+@keyframes bamboo-sway {
+	0%,
+	100% {
+		transform: skewX(-0.55deg);
+	}
+	45% {
+		transform: skewX(0.7deg);
+	}
+	72% {
+		transform: skewX(0.12deg);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.bamboo-edge {
+		transform-origin: center bottom;
+		animation: bamboo-sway 11s ease-in-out infinite;
+	}
+	.bamboo-canopy {
+		transform-origin: right top;
+		animation: bamboo-sway 8s ease-in-out -3s infinite reverse;
+	}
+}
+
+html[data-theme='bamboo-ink'] main :is(h1, h2, .article-title) {
+	font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', SimSun, serif;
+	letter-spacing: 0.05em;
+}
+
+html[data-theme='bamboo-ink'] ::selection {
+	background: #c5daca;
+	color: #17352a;
+}
+
+html[data-theme='bamboo-ink'] .card.bg-article:not(.heartbeat-container) {
+	background: var(--color-article);
+}
+
+html[data-theme='bamboo-ink'] .article-title::after {
+	content: '';
+	display: block;
+	width: 96px;
+	height: 6px;
+	margin: 16px auto 0;
+	background:
+		linear-gradient(#a74732 0 0) center / 6px 6px no-repeat,
+		linear-gradient(90deg, transparent, #658473 38%, transparent 38% 62%, #658473 62%, transparent) center / 100% 1px no-repeat;
+}
+
+html[data-theme='bamboo-ink'] .prose blockquote {
+	border-inline-start: 2px solid var(--color-brand);
+	background: rgba(79, 116, 88, 0.06);
+	padding: 0.5em 1em;
+}
+
 html[data-theme='bamboo-ink'] .card:not(.heartbeat-container) {
 	border-radius: 3px !important;
 	border: 1px solid rgba(31, 40, 35, 0.18);
-	background: var(--color-card);
-	backdrop-filter: blur(4px);
-	box-shadow: none !important;
+	background: linear-gradient(115deg, #fffef84d, transparent 60%, #92ac9014), var(--color-card);
+	backdrop-filter: none;
+	box-shadow:
+		0 5px 18px #273e3010,
+		inset 0 0 0 3px #fffdf64d !important;
 	transition:
 		border-color 0.25s ease,
 		background-color 0.25s ease;
@@ -443,8 +494,7 @@ html[data-theme='bamboo-ink'] .card:not(.heartbeat-container)::before {
 	background:
 		/* Subtle cinnabar red seal dot at top-right */
 		linear-gradient(rgba(184, 74, 57, 0.72), rgba(184, 74, 57, 0.72)) calc(100% - 2px) 2px / 4px 4px no-repeat,
-		/* Delicate ink corner ticks */
-		linear-gradient(to right, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 0 0 / 100% 1px no-repeat,
+		/* Delicate ink corner ticks */ linear-gradient(to right, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 0 0 / 100% 1px no-repeat,
 		linear-gradient(to bottom, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 0 0 / 1px 100% no-repeat,
 		linear-gradient(to left, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 100% 100% / 100% 1px no-repeat,
 		linear-gradient(to top, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 100% 100% / 1px 100% no-repeat;
@@ -518,7 +568,7 @@ html[data-theme='bamboo-ink'] .filter-pill {
 	border-radius: 2px !important;
 	background-color: rgba(252, 253, 251, 0.78);
 	border-color: rgba(62, 123, 94, 0.22);
-	color: #6c7c73;
+	color: var(--color-secondary);
 }
 
 html[data-theme='bamboo-ink'] .filter-pill:hover {
@@ -599,5 +649,3 @@ html[data-theme='bamboo-ink'] .nav-hover-pill {
 	background: rgba(55, 107, 82, 0.1) !important;
 	border: 1px solid rgba(55, 107, 82, 0.28) !important;
 }
-
-

@@ -22,7 +22,7 @@ export default function ArtCard() {
 
 	return (
 		<HomeDraggableLayer cardKey='artCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card className='p-2 max-sm:static max-sm:translate-0' order={styles.order} width={styles.width} height={styles.height} x={x} y={y}>
+			<Card className='home-art p-2 max-sm:static max-sm:translate-0' order={styles.order} width={styles.width} height={styles.height} x={x} y={y}>
 
 				<img onClick={() => router.push('/pictures')} src={artUrl} alt='wall art' className='art-card-img h-full w-full rounded-[32px] object-cover' />
 			</Card>

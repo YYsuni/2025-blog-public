@@ -105,8 +105,9 @@ function ThemeMiniature({ preset }: { preset: ThemePreset }) {
 			<div className='relative h-32 w-full overflow-hidden border-b border-slate-200/70 p-3.5' style={{ backgroundColor: preview.bg }}>
 				{/* Miniature bamboo grove + top-right drooping ink branch */}
 				<svg className='pointer-events-none absolute inset-0 h-full w-full' viewBox='0 0 260 128'>
-					<line x1='16' y1='130' x2='20' y2='0' stroke='rgba(74,146,108,0.28)' strokeWidth='5' />
-					<line x1='30' y1='130' x2='33' y2='0' stroke='rgba(108,168,152,0.18)' strokeWidth='3.5' />
+					<line x1='16' y1='130' x2='34' y2='0' stroke='rgba(33,66,52,0.46)' strokeWidth='5' />
+					<path d='M0 80 38 101 54 86 128 125 214 78 229 88 260 56V128H0Z' fill='#436454' opacity='.13'/>
+<line x1='30' y1='130' x2='12' y2='0' stroke='rgba(108,168,152,0.18)' strokeWidth='3.5' />
 					<line x1='232' y1='130' x2='236' y2='0' stroke='rgba(108,168,152,0.2)' strokeWidth='4' />
 					<line x1='246' y1='130' x2='250' y2='0' stroke='rgba(74,146,108,0.3)' strokeWidth='5.5' />
 					<path d='M240 0 Q205 34 176 68' fill='none' stroke='rgba(30,42,36,0.35)' strokeWidth='1' />

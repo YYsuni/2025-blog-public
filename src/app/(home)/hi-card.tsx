@@ -30,7 +30,7 @@ export default function HiCard() {
 
 	return (
 		<HomeDraggableLayer cardKey='hiCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='relative text-center max-sm:static max-sm:translate-0'>
+			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-profile relative text-center max-sm:static max-sm:translate-0'>
 				<Link href='/avatar' className='hi-card-avatar-frame relative mx-auto inline-block'>
 					<img src={getAvatarUrl(siteContent)} alt='avatar' className='hi-card-avatar mx-auto rounded-full object-cover' style={{ width: 120, height: 120, boxShadow: ' 0 16px 32px -5px #E2D9CE' }} />
 				</Link>

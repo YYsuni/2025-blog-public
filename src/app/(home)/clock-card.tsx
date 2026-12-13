@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Card from '@/components/card'
 import { useCenterStore } from '@/hooks/use-center'
-import { useConfigStore } from './stores/config-store'
+import { getActiveThemeId, useConfigStore } from './stores/config-store'
 import { useLayoutEditStore } from './stores/layout-edit-store'
 import { CARD_SPACING } from '@/consts'
 import { HomeDraggableLayer } from './home-draggable-layer'
@@ -37,7 +37,7 @@ export default function ClockCard() {
 
 	return (
 		<HomeDraggableLayer cardKey='clockCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='p-2'>
+			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-clock p-2'>
 				<div
 					onClick={() => {
 						if (!editing) {
@@ -45,16 +45,25 @@ export default function ClockCard() {
 						}
 					}}
 					className='bg-secondary/20 card-rounded flex h-full w-full cursor-pointer items-center justify-center gap-1.5 p-2'>
-					<SevenSegmentDigit value={parseInt(hours[0])} />
-					<SevenSegmentDigit value={parseInt(hours[1])} />
-					<Colon />
-					<SevenSegmentDigit value={parseInt(minutes[0])} />
-					<SevenSegmentDigit value={parseInt(minutes[1])} />
-					{showSeconds && (
+					{getActiveThemeId(siteContent) === 'bamboo-ink' ? (
+						<time className='home-time' dateTime={hours + ':' + minutes + (showSeconds ? ':' + seconds : '')}>
+							{hours}:{minutes}
+							{showSeconds && <small>:{seconds}</small>}
+						</time>
+					) : (
 						<>
+							<SevenSegmentDigit value={parseInt(hours[0])} />
+							<SevenSegmentDigit value={parseInt(hours[1])} />
 							<Colon />
-							<SevenSegmentDigit value={parseInt(seconds[0])} />
-							<SevenSegmentDigit value={parseInt(seconds[1])} />
+							<SevenSegmentDigit value={parseInt(minutes[0])} />
+							<SevenSegmentDigit value={parseInt(minutes[1])} />
+							{showSeconds && (
+								<>
+									<Colon />
+									<SevenSegmentDigit value={parseInt(seconds[0])} />
+									<SevenSegmentDigit value={parseInt(seconds[1])} />
+								</>
+							)}
 						</>
 					)}
 				</div>
