@@ -1,0 +1,380 @@
+.pond-surface {
+	background:
+		radial-gradient(ellipse at 13% 16%, #507e80, transparent 29%), radial-gradient(ellipse at 92% 64%, #215258, transparent 40%),
+		linear-gradient(160deg, #123744, #0b2030 52%, #091924);
+}
+.pond-surface.fixed {
+	--moon-x: clamp(46px, calc(25vw - 248px), 13vw);
+}
+.pond-moon {
+	position: absolute;
+	left: var(--moon-x, 13%);
+	top: 16%;
+	translate: -50% -50%;
+	width: clamp(60px, calc(16vw - 120px), 116px);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(circle at 36% 36%, #fffeef, #fff4cc 74%, #efdda7);
+	box-shadow:
+		0 0 2em #fffac580,
+		0 0 6em 1em #c0f2dd42;
+}
+.pond-lotus {
+	position: absolute;
+	left: -2%;
+	bottom: -2%;
+	width: clamp(255px, 31vw, 560px);
+	aspect-ratio: 480/340;
+	background: url('/images/lotus.svg') center/contain no-repeat;
+	transform-origin: bottom left;
+}
+.pond-far {
+	inset: 4% -2% auto auto;
+	mask-image: linear-gradient(black 62%, transparent);
+	width: clamp(196px, 23vw, 405px);
+	scale: -1 1;
+	transform-origin: center;
+	opacity: 0.82;
+}
+@keyframes lotus-drift {
+	to {
+		transform: translateY(-5px) rotate(1.5deg);
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.pond-surface.fixed .pond-lotus {
+		animation: lotus-drift 7s ease-in-out infinite alternate;
+	}
+	.pond-surface.fixed .pond-far {
+		animation-delay: -4s;
+	}
+}
+html[data-theme='lotus-moonlight'] {
+	color-scheme: dark;
+	--moon-rule: linear-gradient(90deg, transparent, #9ce4cd88, transparent);
+	::selection {
+		color: #082b34;
+		background: #ffc5c2;
+	}
+	main :is(h1, h2, .article-title):not(.font-averia) {
+		letter-spacing: 0.05em;
+	}
+	.card:not(.heartbeat-container) {
+		border: 1px solid var(--color-border);
+		border-radius: 22px 7px !important;
+		corner-shape: initial;
+		background: linear-gradient(125deg, #93e6d51a, transparent 54%, #8db4c50a), var(--color-card);
+		box-shadow:
+			inset 0 1px #ddfff51a,
+			0 12px 32px -16px #020e1ac9;
+		backdrop-filter: blur(6px);
+		transition:
+			border-color 0.25s,
+			translate 0.25s;
+	}
+	.card.bg-article:not(.heartbeat-container) {
+		background: var(--color-article);
+	}
+	.article-title::after {
+		content: '';
+		display: block;
+		width: 130px;
+		height: 14px;
+		margin: 16px auto 0;
+		background:
+			radial-gradient(circle, #ffdaa4 4px, transparent 5px),
+			var(--moon-rule) center/100% 1px no-repeat;
+	}
+	.prose {
+		color: var(--color-primary);
+		& blockquote {
+			border-left: 2px solid var(--color-brand-secondary);
+			background: #ffbdba0b;
+			padding: 0.65em 1em;
+			color: #d3e3df;
+		}
+		& pre {
+			background: #081822 !important;
+			border: 1px solid var(--color-border);
+		}
+		& :not(pre) > code {
+			color: #ffc5c2;
+			background: #ffc5c210;
+		}
+		& hr {
+			height: 1px;
+			border: none;
+			background: var(--moon-rule);
+		}
+	}
+	.brand-btn,
+	.filter-pill-active,
+	.music-play-btn {
+		background: var(--color-brand);
+		color: #092f38;
+		box-shadow: none;
+	}
+	.filter-pill:not(.filter-pill-active),
+	.nav-hover-pill,
+	.music-progress-track {
+		background: #96e1cd21 !important;
+	}
+	.heartbeat-container,
+	.like-count-badge {
+		background: #153845;
+		color: var(--color-brand-secondary);
+	}
+	.home-profile {
+		padding: 20px 14px;
+		background:
+			url('/images/lotus.svg') left -12px bottom -6px / 38% auto no-repeat,
+			linear-gradient(145deg, #24535bed, #102936f7) !important;
+		&::after {
+			content: '月';
+			position: absolute;
+			right: 20px;
+			top: 18px;
+			border: 1px solid #f7d9a6;
+			color: #f7d9a6;
+			width: 28px;
+			border-radius: 50%;
+			font:
+				16px/26px KaiTi,
+				serif;
+		}
+		& .text-linear {
+			color: #ffc5c2;
+			background: none;
+			-webkit-text-fill-color: currentColor;
+		}
+		& .hi-card-avatar {
+			border: 3px solid #ffefce;
+			box-shadow:
+				0 0 0 5px #ffefce20,
+				0 0 26px #fff3c33b !important;
+		}
+	}
+	.home-art {
+		padding: 11px;
+	}
+	.art-card-img {
+		border-radius: 15px 4px !important;
+	}
+	:is(.home-article, .home-calendar, .home-share) {
+		padding: 18px 21px;
+		& > :is(h2, h3) {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			color: var(--color-brand);
+			font: 600 15px/1.4 var(--font-sans);
+			letter-spacing: 0.035em;
+			&::after {
+				content: '';
+				flex: 1;
+				height: 1px;
+				background: linear-gradient(90deg, #9ce4cd66, transparent);
+			}
+		}
+	}
+	.home-calendar ul {
+		font-variant-numeric: tabular-nums;
+	}
+	.home-calendar [aria-current='date'] {
+		border: none;
+		border-radius: 50%;
+		color: #153845;
+		background: #ffedc4;
+		box-shadow: 0 0 12px #ffda9380;
+		font-weight: 700;
+	}
+	.home-clock .card-rounded {
+		background: none;
+		container-type: inline-size;
+	}
+	.home-time {
+		font: 300 min(54px, 22cqi) / 1 var(--font-sans);
+		letter-spacing: -0.025em;
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+		color: #fff1cc;
+		& small {
+			font-size: 55%;
+			color: var(--color-secondary);
+		}
+		&::after {
+			content: '';
+			display: block;
+			height: 1px;
+			background: var(--moon-rule);
+			margin: 10px auto 0;
+		}
+	}
+	.home-social :is(a, button) {
+		color: var(--color-brand);
+		background: #153845;
+		border: 1px solid var(--color-border);
+		border-radius: 24px !important;
+		box-shadow: none !important;
+	}
+	.home-write {
+		position: relative;
+		justify-content: center;
+		width: 124px;
+		height: 42px;
+		padding: 0;
+		border: 1px solid #e6d6a6a6;
+		border-radius: 20px 6px;
+		corner-shape: initial;
+		color: #fff0c9;
+		font: 600 15px/1 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
+		letter-spacing: 0.12em;
+		background: linear-gradient(125deg, #326663, #174648 65%, #12373f);
+		box-shadow:
+			inset 0 1px #fffad82b,
+			0 5px 14px #03171e66 !important;
+		transition: border-color 0.2s, color 0.2s;
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset: 3px;
+			border: 1px solid #ffedbb36;
+			border-radius: 17px 4px;
+			pointer-events: none;
+		}
+		& svg {
+			width: 21px;
+			height: 21px;
+			transition: rotate 0.25s;
+		}
+		&:hover,
+		&:focus-visible {
+			color: #fff9e5;
+			border-color: #ffedbb;
+			background: linear-gradient(125deg, #407b72, #205657 65%, #174648);
+		}
+		@media (prefers-reduced-motion: no-preference) {
+			&:hover svg {
+				rotate: -12deg;
+			}
+		}
+	}
+	.home-settings {
+		color: var(--color-brand);
+		border-radius: 50%;
+		background: #10313bd9;
+		box-shadow: inset 0 0 0 1px var(--color-border);
+	}
+	.home-write path,
+	.home-settings path,
+	.home-github path {
+		fill: currentColor;
+	}
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.card:is(.home-profile, .home-article, .home-art, .home-share):hover {
+			translate: 0 -3px;
+			border-color: #9ce4cd94;
+		}
+	}
+	@media (max-width: 639px) {
+		.home-cards .card.squircle {
+			max-width: calc(100vw - 32px);
+			position: relative;
+			inset: auto !important;
+		}
+		.home-social {
+			max-width: calc(100vw - 24px);
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+	}
+}
+
+html[data-theme='lotus-moonlight'] input:not([type='checkbox']):not([type='radio']):not([type='range']),
+html[data-theme='lotus-moonlight'] textarea {
+	background-color: rgba(9, 29, 39, 0.85) !important;
+	border-color: rgba(156, 228, 205, 0.24) !important;
+	color: #f5f4e7 !important;
+}
+
+html[data-theme='lotus-moonlight'] input::placeholder,
+html[data-theme='lotus-moonlight'] textarea::placeholder {
+	color: rgba(148, 163, 184, 0.65) !important;
+}
+
+html[data-theme='lotus-moonlight'] input:focus,
+html[data-theme='lotus-moonlight'] textarea:focus {
+	border-color: #9ce4cd !important;
+	background-color: rgba(12, 21, 39, 0.96) !important;
+}
+
+/* Select, DateTimePicker, TagInput & white surfaces inside cards on lotus-moonlight */
+html[data-theme='lotus-moonlight'] .card .bg-white,
+html[data-theme='lotus-moonlight'] button[aria-haspopup='listbox'] {
+	background-color: rgba(9, 29, 39, 0.85) !important;
+	border-color: rgba(156, 228, 205, 0.24) !important;
+	color: #f5f4e7 !important;
+}
+
+html[data-theme='lotus-moonlight'] .bg-white\/60,
+html[data-theme='lotus-moonlight'] .bg-white\/80,
+html[data-theme='lotus-moonlight'] .bg-white\/85,
+html[data-theme='lotus-moonlight'] .bg-white\/88,
+html[data-theme='lotus-moonlight'] .bg-white\/96,
+html[data-theme='lotus-moonlight'] .bg-white\/50 {
+	background-color: rgba(12, 41, 51, 0.92) !important;
+	border-color: rgba(156, 228, 205, 0.28) !important;
+	color: var(--color-primary);
+}
+
+/* Dark Settings Center (ConfigDialog when lotus-moonlight is active) */
+.settings-dark aside {
+	background-color: #0a1c27 !important;
+	border-color: rgba(156, 228, 205, 0.16) !important;
+}
+
+.settings-dark > div {
+	background-color: #102d39 !important;
+}
+
+.settings-dark .bg-white,
+.settings-dark .bg-white\/70,
+.settings-dark .bg-white\/85,
+.settings-dark .bg-slate-50,
+.settings-dark .bg-slate-50\/70,
+.settings-dark .bg-slate-50\/75,
+.settings-dark .bg-slate-50\/80,
+.settings-dark .bg-slate-50\/90,
+.settings-dark .bg-slate-100,
+.settings-dark .bg-slate-100\/70 {
+	background-color: #153845 !important;
+	border-color: rgba(156, 228, 205, 0.18) !important;
+}
+
+.settings-dark .text-slate-900,
+.settings-dark .text-slate-800,
+.settings-dark .text-slate-700 {
+	color: #f5f4e7 !important;
+}
+
+.settings-dark .text-slate-600,
+.settings-dark .text-slate-500,
+.settings-dark .text-slate-400 {
+	color: #b1ccca !important;
+}
+
+.settings-dark .border-slate-200,
+.settings-dark .border-slate-200\/75,
+.settings-dark .border-slate-200\/80,
+.settings-dark .border-slate-200\/85,
+.settings-dark .border-slate-200\/90,
+.settings-dark .border-slate-100,
+.settings-dark .divide-slate-100 > * + * {
+	border-color: rgba(156, 228, 205, 0.16) !important;
+}
+
+.settings-dark button:hover.hover\:bg-slate-50,
+.settings-dark button:hover.hover\:bg-slate-100 {
+	background-color: rgba(156, 228, 205, 0.12) !important;
+}

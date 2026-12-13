@@ -26,17 +26,17 @@ export const LIGHT_SETTINGS_VARS = {
 	'--color-card': '#ffffff',
 	'--color-bg': '#f8fafc',
 	'--color-brand': '#0ea5e9',
-	'--color-brand-secondary': '#38bdf8'
+	'--color-brand-secondary': '#9ce4cd'
 } as React.CSSProperties
 
 export const DARK_SETTINGS_VARS = {
-	'--color-primary': '#e2eeff',
-	'--color-secondary': '#8ba2c4',
-	'--color-border': 'rgba(56, 189, 248, 0.22)',
-	'--color-card': '#131d31',
-	'--color-bg': '#0b1220',
-	'--color-brand': '#38bdf8',
-	'--color-brand-secondary': '#818cf8'
+	'--color-primary': '#f5f4e7',
+	'--color-secondary': '#b1ccca',
+	'--color-border': 'rgba(156, 228, 205, 0.22)',
+	'--color-card': '#153845',
+	'--color-bg': '#102d39',
+	'--color-brand': '#9ce4cd',
+	'--color-brand-secondary': '#ffb9b6'
 } as React.CSSProperties
 
 export const FEATURE_SWITCHES: Array<{

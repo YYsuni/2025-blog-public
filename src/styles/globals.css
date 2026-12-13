@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 @import 'katex/dist/katex.min.css';
-@import './themes/cyber-nexus.css';
+@import './themes/lotus-moonlight.css';
 @import './themes/monochrome-grid.css';
 @import './themes/bamboo-ink.css';
 @import './article.css';

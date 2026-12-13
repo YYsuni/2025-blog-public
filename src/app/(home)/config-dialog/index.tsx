@@ -197,7 +197,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				className={cn(
 					'static! flex h-[82vh] max-h-[760px] w-[840px] max-w-[94vw] flex-col overflow-hidden rounded-[24px] border font-sans antialiased shadow-2xl md:flex-row',
 					isDarkSettings
-						? 'settings-dark border-sky-400/25 bg-[#0b1220] text-[#e2eeff]'
+						? 'settings-dark border-sky-400/25 bg-[#102d39] text-[#f5f4e7]'
 						: 'border-slate-200/90 bg-[#f8fafc] text-[#0f172a]'
 				)}>
 				{/* Left sidebar rail */}

@@ -1,4 +1,4 @@
-export type ThemeId = 'glass-sky' | 'glass-spring' | 'cyber-nexus' | 'monochrome-grid' | 'bamboo-ink'
+export type ThemeId = 'glass-sky' | 'glass-spring' | 'lotus-moonlight' | 'monochrome-grid' | 'bamboo-ink'
 
 export interface ThemeTokens {
 	colorBrand: string
@@ -28,7 +28,7 @@ export interface ThemePreset {
 		muted: string
 		accent: string
 		accent2: string
-		style: 'scifi' | 'monochrome' | 'bamboo' | 'glass-sky' | 'glass-spring'
+		style: 'lotus' | 'monochrome' | 'bamboo' | 'glass-sky' | 'glass-spring'
 	}
 }
 
@@ -92,31 +92,31 @@ export const THEME_PRESETS: ThemePreset[] = [
 		}
 	},
 	{
-		id: 'cyber-nexus',
-		name: '星穹',
-		subtitle: '3D 实时星环多面体画布 × 深空全息扫描面板，四角机甲能量折角',
-		tag: '3D · 科幻终端',
+		id: 'lotus-moonlight',
+		name: '荷塘月色',
+		subtitle: '月映碧波，锦鲤穿荷，流萤点亮夏夜',
+		tag: '夜荷 · 游鱼',
 		isDark: true,
-		backgroundColors: ['#0F172A', '#1E1B4B', '#082F49'],
+		backgroundColors: ['#0b2030', '#23565c', '#091923'],
 		tokens: {
-			colorBrand: '#38BDF8',
-			colorBrandSecondary: '#818CF8',
-			colorPrimary: '#E2EEFF',
-			colorSecondary: '#8BA2C4',
-			colorBg: '#070B14',
-			colorBorder: 'rgba(56, 189, 248, 0.28)',
-			colorCard: 'rgba(11, 18, 34, 0.8)',
-			colorArticle: 'rgba(10, 16, 30, 0.88)'
+			colorBrand: '#9ce4cd',
+			colorBrandSecondary: '#ffb9b6',
+			colorPrimary: '#f5f4e7',
+			colorSecondary: '#b1ccca',
+			colorBg: '#0b2030',
+			colorBorder: 'rgba(165, 222, 207, 0.26)',
+			colorCard: 'rgba(12, 41, 51, 0.84)',
+			colorArticle: 'rgba(12, 33, 44, 0.97)'
 		},
 		preview: {
-			bg: '#070B14',
-			card: 'rgba(13, 22, 40, 0.88)',
-			border: 'rgba(56, 189, 248, 0.45)',
-			text: '#E2EEFF',
-			muted: '#7B93B8',
-			accent: '#38BDF8',
-			accent2: '#818CF8',
-			style: 'scifi'
+			bg: '#0b2030',
+			card: '#10323d',
+			border: '#507773',
+			text: '#f5f4e7',
+			muted: '#b1ccca',
+			accent: '#9ce4cd',
+			accent2: '#ffb9b6',
+			style: 'lotus'
 		}
 	},
 	{
@@ -176,7 +176,8 @@ export const THEME_PRESETS: ThemePreset[] = [
 ]
 
 export function getThemePreset(themeId?: string | null): ThemePreset {
-	return THEME_PRESETS.find(t => t.id === themeId) ?? THEME_PRESETS[0]
+	const id = themeId === 'cyber-nexus' ? 'lotus-moonlight' : themeId
+	return THEME_PRESETS.find(t => t.id === id) ?? THEME_PRESETS[0]
 }
 
 export function applyThemeToDocument(themeId?: string | null) {

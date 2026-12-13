@@ -46,7 +46,7 @@ export default function ClockCard() {
 						}
 					}}
 					className='bg-secondary/20 card-rounded flex h-full w-full cursor-pointer items-center justify-center gap-1.5 p-2'>
-					{getActiveThemeId(siteContent) === 'bamboo-ink' ? (
+					{['bamboo-ink', 'lotus-moonlight'].includes(getActiveThemeId(siteContent)) ? (
 						<time className='home-time' dateTime={hours + ':' + minutes + (showSeconds ? ':' + seconds : '')}>
 							{hours}:{minutes}
 							{showSeconds && <small>:{seconds}</small>}

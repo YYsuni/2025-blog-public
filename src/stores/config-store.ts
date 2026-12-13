@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import siteContent from '@/config/site-content.json'
 import cardStyles from '@/config/card-styles.json'
-import { DEFAULT_THEME_ID, type ThemeId } from '@/config/themes'
+import { DEFAULT_THEME_ID, getThemePreset, type ThemeId } from '@/config/themes'
 
 export type SiteContent = Omit<typeof siteContent, 'themeId'> & {
 	themeId?: ThemeId
@@ -11,7 +11,7 @@ export type SiteContent = Omit<typeof siteContent, 'themeId'> & {
 export type CardStyles = typeof cardStyles
 
 export function getActiveThemeId(content?: Partial<SiteContent>): ThemeId {
-	return content?.themeId ?? DEFAULT_THEME_ID
+	return getThemePreset(content?.themeId ?? DEFAULT_THEME_ID).id
 }
 
 export function getAvatarUrl(content?: Partial<SiteContent>): string {

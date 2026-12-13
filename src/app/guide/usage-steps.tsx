@@ -130,7 +130,7 @@ export function UsageSteps({ expandedIds, onToggleExpand }: UsageStepsProps) {
 
 					<AccordionItem title='主题配色与站点默认配置' subtitle='src/config/site-content.json & src/config/themes.ts'>
 						<p className='text-secondary'>
-							站点的文字资料、社交按钮、当前主题 ID 与背景图保存在 <code className='rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs'>src/config/site-content.json</code>；5 套内置主题预设（晴空、春意、赛博、极简网格、水墨竹韵）定义在{' '}
+							站点的文字资料、社交按钮、当前主题 ID 与背景图保存在 <code className='rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs'>src/config/site-content.json</code>；5 套内置主题预设（晴空、春暖、荷塘月色、素墨、墨竹）定义在{' '}
 							<code className='rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs'>src/config/themes.ts</code>。旧版的全局 Liquid Grass 特效已迁移至文章内展示，无需手动移除。
 						</p>
 					</AccordionItem>

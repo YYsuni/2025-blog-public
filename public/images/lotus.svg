@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340">
+  <defs>
+    <radialGradient id="leaf" cx=".44" cy=".55" r=".63">
+      <stop stop-color="#163e40"/><stop offset=".74" stop-color="#286359"/><stop offset="1" stop-color="#6daca0"/>
+    </radialGradient>
+    <linearGradient id="petal" x2=".28" y2="1">
+      <stop stop-color="#ef829a"/><stop offset=".42" stop-color="#ffcaca"/><stop offset=".8" stop-color="#fff0db"/><stop offset="1" stop-color="#df938c"/>
+    </linearGradient>
+    <radialGradient id="dew" cx=".3" cy=".2" r=".84">
+      <stop stop-color="white"/><stop offset=".38" stop-color="#488e88"/><stop offset=".8" stop-color="#184948"/><stop offset="1" stop-color="#a3dacf"/>
+    </radialGradient>
+    <g id="vein" fill="none" stroke="#b5dfb5" stroke-width=".8">
+      <path d="M0 0Q-6-40 2-91M-2-31Q-15-52-13-78M-2-46Q8-60 11-81M-2-23Q8-40 16-47"/>
+    </g>
+    <g id="pad">
+      <path fill="#03191f" opacity=".45" d="M-105 10a105 97 0 1 0 210 0a105 97 0 1 0-210 0"/>
+      <path fill="url(#leaf)" stroke="#7ab59b" stroke-width="1.2" d="M4 4L94-29Q106-40 86-57Q78-76 55-78Q36-102 4-95Q-24-102-46-86Q-75-85-84-60Q-110-41-102-16Q-117 7-97 28Q-101 52-76 63Q-66 89-34 88Q-8 105 12 93Q40 105 64 79Q96 67 93 43Q111 23 101 8Z"/>
+      <g opacity=".32">
+        <use href="#vein"/><use href="#vein" transform="rotate(24)"/><use href="#vein" transform="rotate(48)"/>
+        <use href="#vein" transform="rotate(102)"/><use href="#vein" transform="rotate(124)"/><use href="#vein" transform="rotate(146)"/>
+        <use href="#vein" transform="rotate(168)"/><use href="#vein" transform="rotate(190)"/><use href="#vein" transform="rotate(212)"/>
+        <use href="#vein" transform="rotate(234)"/><use href="#vein" transform="rotate(256)"/><use href="#vein" transform="rotate(278)"/>
+        <use href="#vein" transform="rotate(300)"/><use href="#vein" transform="rotate(320)"/><use href="#vein" transform="rotate(340)"/>
+      </g>
+      <circle r="7" fill="url(#dew)"/><circle cx="32" cy="-48" r="4" fill="url(#dew)"/><circle cx="39" cy="-41" r="2" fill="url(#dew)"/>
+    </g>
+    <g id="p">
+      <path d="M0 1Q-32-24 0-72Q31-22 0 1" fill="url(#petal)" stroke="#ffdbd4" stroke-width=".8"/>
+      <path d="M0-69Q-7-35 0-7Q-3-37 0-69" fill="#fff9ee" opacity=".65"/>
+    </g>
+    <g id="bloom">
+      <use href="#p" transform="rotate(-10)"/><use href="#p" transform="rotate(31)"/>
+      <use href="#p" transform="rotate(-48)"/><use href="#p" transform="rotate(68)"/>
+      <use href="#p" transform="rotate(-80)"/><use href="#p" transform="rotate(98) scale(.9)"/>
+      <use href="#p" transform="rotate(-101) scale(.85)"/>
+      <use href="#p" transform="rotate(-30) scale(.86 .72)"/><use href="#p" transform="rotate(14) scale(.86 .75)"/>
+      <use href="#p" transform="rotate(54) scale(.76 .69)"/><use href="#p" transform="rotate(-65) scale(.8 .7)"/>
+      <ellipse cy="-4" rx="15" ry="9" fill="#ffcd74" stroke="#fff1a6" stroke-width="5" stroke-dasharray="2 3"/>
+      <use href="#p" transform="rotate(118) scale(.87 .68)"/><use href="#p" transform="rotate(-127) scale(.87 .68)"/>
+      <use href="#p" transform="rotate(173) scale(1 .42)"/>
+    </g>
+  </defs>
+  <g fill="none" stroke="#96dbcb" opacity=".32">
+    <ellipse cx="121" cy="204" rx="184" ry="55"/><ellipse cx="121" cy="204" rx="204" ry="62" stroke-dasharray="155 26 54 81"/>
+    <ellipse cx="328" cy="294" rx="142" ry="42"/>
+  </g>
+  <use href="#pad" transform="translate(42 101) scale(.92 .59) rotate(-38)" opacity=".7"/>
+  <use href="#pad" transform="translate(210 190) scale(.72 .42) rotate(37)" opacity=".84"/>
+  <use href="#pad" transform="translate(342 295) scale(.94 .56) rotate(198)" opacity=".86"/>
+  <path d="M65 289Q118 213 142 157M179 305Q273 247 289 151" stroke="#76a682" stroke-width="4" fill="none"/>
+  <use href="#p" transform="translate(289 157) rotate(17) scale(.8 .89)"/>
+  <use href="#p" transform="translate(289 157) rotate(29) scale(.64 .68)"/>
+  <path fill="#82ad86" d="M289 161Q275 152 280 133L291 153L310 142Z"/>
+  <use href="#pad" transform="translate(46 216) scale(1.25 .75) rotate(19)"/>
+  <use href="#bloom" transform="translate(143 156) scale(1.21) rotate(-8)"/>
+  <use href="#pad" transform="translate(217 310) scale(1.36 .81) rotate(-39)"/>
+  <use href="#pad" transform="translate(27 353) scale(1.12 .81) rotate(-117)"/>
+  <use href="#p" transform="translate(378 213) rotate(84) scale(.38 .43)"/>
+  <use href="#p" transform="translate(415 224) rotate(123) scale(.22 .32)"/>
+</svg>

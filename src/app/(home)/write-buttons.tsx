@@ -41,8 +41,7 @@ export default function WriteButton() {
 					whileHover={{ scale: 1.05 }}
 					whileTap={{ scale: 0.95 }}
 					style={{ boxShadow: 'inset 0 0 12px rgba(255, 255, 255, 0.4)' }}
-					className='brand-btn whitespace-nowrap'>
-
+					className='home-write brand-btn whitespace-nowrap'>
 					<PenSVG />
 					<span>写文章</span>
 				</motion.button>

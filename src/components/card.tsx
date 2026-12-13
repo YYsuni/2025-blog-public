@@ -20,7 +20,7 @@ interface Props {
 export default function Card({ children, order, width, height, x, y, className }: Props) {
 	const { maxSM, init } = useSize()
 	const siteContent = useConfigStore(state => state.siteContent)
-	const isEmbeddedTheme = getActiveThemeId(siteContent) === 'bamboo-ink'
+	const isEmbeddedTheme = ['bamboo-ink', 'lotus-moonlight'].includes(getActiveThemeId(siteContent))
 	let [show, setShow] = useState(false)
 	if (maxSM && init) order = 0
 

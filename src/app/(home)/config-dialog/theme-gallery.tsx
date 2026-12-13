@@ -13,39 +13,16 @@ interface ThemeGalleryProps {
 function ThemeMiniature({ preset }: { preset: ThemePreset }) {
 	const { preview } = preset
 
-	if (preview.style === 'scifi') {
+	if (preview.style === 'lotus') {
 		return (
-			<div className='relative h-32 w-full overflow-hidden border-b border-slate-200/70 p-3.5' style={{ backgroundColor: preview.bg }}>
-				{/* Mini 3D orbital rings & horizon glow */}
-				<svg className='pointer-events-none absolute inset-0 h-full w-full' viewBox='0 0 260 128'>
-					<ellipse cx='130' cy='60' rx='74' ry='22' fill='none' stroke='rgba(56,189,248,0.32)' strokeWidth='1' transform='rotate(-14 130 60)' />
-					<ellipse cx='130' cy='60' rx='54' ry='16' fill='none' stroke='rgba(129,140,248,0.35)' strokeWidth='1' transform='rotate(18 130 60)' />
-					<line x1='0' y1='102' x2='260' y2='102' stroke='rgba(56,189,248,0.18)' strokeWidth='1' />
-					<line x1='0' y1='116' x2='260' y2='116' stroke='rgba(56,189,248,0.28)' strokeWidth='1' />
-				</svg>
-
-				<div className='relative grid h-full grid-cols-12 gap-2.5'>
-					<div
-						className='relative col-span-5 flex flex-col justify-between p-2'
-						style={{ backgroundColor: preview.card, border: `1px solid ${preview.border}` }}>
-						<span className='pointer-events-none absolute top-0 left-0 h-2 w-2 border-t-2 border-l-2 border-sky-400' />
-						<span className='pointer-events-none absolute right-0 bottom-0 h-2 w-2 border-r-2 border-b-2 border-indigo-400' />
-						<span className='h-1.5 w-10 rounded-xs bg-sky-400/90' />
-						<div className='space-y-1'>
-							<div className='h-1 w-full bg-sky-200/30' />
-							<div className='h-1 w-2/3 bg-sky-200/20' />
-						</div>
-					</div>
-					<div
-						className='relative col-span-7 flex flex-col justify-center gap-1.5 p-2.5'
-						style={{ backgroundColor: preview.card, border: `1px solid ${preview.border}` }}>
-						<span className='pointer-events-none absolute top-0 right-0 h-2 w-2 border-t-2 border-r-2 border-sky-400' />
-						<span className='pointer-events-none absolute bottom-0 left-0 h-2 w-2 border-b-2 border-l-2 border-indigo-400' />
-						<span className='pointer-events-none absolute top-0 left-1/2 h-[2px] w-10 -translate-x-1/2 bg-gradient-to-r from-transparent via-sky-400 to-transparent' />
-						<div className='h-2 w-16 bg-sky-100/85' />
-						<div className='h-1.5 w-24 bg-indigo-300/45' />
-					</div>
+			<div className='pond-surface relative h-32 w-full overflow-hidden' aria-hidden='true'>
+				<div className='pond-moon' style={{ width: 34, top: '28%' }} />
+				<div className='absolute top-7 left-[35%] h-16 w-[43%] rounded-xl border p-3' style={{ background: preview.card, borderColor: preview.border }}>
+					<div className='mb-2 h-1.5 w-2/3 rounded' style={{ background: preview.accent }} />
+					<div className='mb-1 h-1 w-full rounded opacity-60' style={{ background: preview.text }} />
+					<div className='h-1 w-3/4 rounded opacity-50' style={{ background: preview.muted }} />
 				</div>
+				<div className='pond-lotus' style={{ width: '52%' }} />
 			</div>
 		)
 	}
