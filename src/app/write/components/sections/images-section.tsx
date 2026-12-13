@@ -1,15 +1,10 @@
 'use client'
 
 import { useMemo, useRef, useState } from 'react'
-import { motion } from 'motion/react'
 import { useWriteStore } from '../../stores/write-store'
 import Link from 'next/link'
 
-type ImagesSectionProps = {
-	delay?: number
-}
-
-export function ImagesSection({ delay = 0 }: ImagesSectionProps) {
+export function ImagesSection() {
 	const { images, cover, addUrlImage, addFiles, deleteImage } = useWriteStore()
 	const [urlInput, setUrlInput] = useState<string>('')
 	const fileInputRef = useRef<HTMLInputElement>(null)
@@ -17,7 +12,7 @@ export function ImagesSection({ delay = 0 }: ImagesSectionProps) {
 	const coverId = cover?.id ?? null
 
 	return (
-		<motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay }} className='card relative py-8'>
+		<>
 			<div className='flex items-center gap-2'>
 				<input
 					type='text'
@@ -98,6 +93,6 @@ export function ImagesSection({ delay = 0 }: ImagesSectionProps) {
 					)
 				})}
 			</div>
-		</motion.div>
+		</>
 	)
 }

@@ -1,22 +1,15 @@
 'use client'
 
 import { useRef } from 'react'
-import { motion } from 'motion/react'
 import { useWriteStore } from '../../stores/write-store'
 import { formatBytes } from '@/lib/utils'
 
-type AttachmentsSectionProps = {
-	delay?: number
-}
-
-export function AttachmentsSection({ delay = 0 }: AttachmentsSectionProps) {
+export function AttachmentsSection() {
 	const { attachments, addAttachments, deleteAttachment } = useWriteStore()
 	const fileInputRef = useRef<HTMLInputElement>(null)
 
 	return (
-		<motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay }} className='card relative py-8'>
-			<div className='mb-3 text-sm font-medium'>附件</div>
-
+		<>
 			<input
 				ref={fileInputRef}
 				type='file'
@@ -68,6 +61,6 @@ export function AttachmentsSection({ delay = 0 }: AttachmentsSectionProps) {
 					})}
 				</ul>
 			)}
-		</motion.div>
+		</>
 	)
 }
