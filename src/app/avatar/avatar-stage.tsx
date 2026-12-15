@@ -3,21 +3,29 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, type TargetAndTransition } from 'motion/react'
 
-type PenguinView = 'front' | 'side' | 'back'
+type PenguinFrame = 'front' | 'happy' | 'wink' | 'pout' | 'wave' | 'side' | 'back'
 
-const VIEWS: Record<PenguinView, string> = {
+const FRAMES: Record<PenguinFrame, string> = {
 	front: '/avatar/penguin-front.webp',
+	happy: '/avatar/penguin-happy.webp',
+	wink: '/avatar/penguin-wink.webp',
+	pout: '/avatar/penguin-pout.webp',
+	wave: '/avatar/penguin-wave.webp',
 	side: '/avatar/penguin-side.webp',
 	back: '/avatar/penguin-back.webp'
+}
+
+/** 一段动作里依次展示的帧（表情 / 三视图） */
+interface FrameStep {
+	frame: PenguinFrame
+	/** 停留时长（毫秒） */
+	hold: number
 }
 
 interface Interaction {
 	id: string
 	label: string
-	/** 动作期间依次展示的视角（正/侧/背三视图） */
-	views: PenguinView[]
-	/** 每个视角停留时长（毫秒），与 views 一一对应 */
-	viewDurations: number[]
+	frames: FrameStep[]
 	/** 企鹅本体的动作动画 */
 	animate: TargetAndTransition
 	duration: number
@@ -30,17 +38,22 @@ const INTERACTIONS: Interaction[] = [
 	{
 		id: 'greet',
 		label: '打招呼',
-		views: ['front'],
-		viewDurations: [3200],
-		animate: { y: [0, -26, 0, -14, 0], rotate: [0, -4, 4, -2, 0] },
-		duration: 1.1,
+		frames: [
+			{ frame: 'wave', hold: 1500 },
+			{ frame: 'happy', hold: 900 },
+			{ frame: 'front', hold: 800 }
+		],
+		animate: { y: [0, -22, 0, -12, 0], rotate: [0, -3, 3, -1.5, 0] },
+		duration: 1.2,
 		lines: ['咕咕嘎嘎！我是凑企鹅 🐧', '嘎嘎~ 今天也要一起玩吗？', '咕咕！见到你超开心的！']
 	},
 	{
 		id: 'pet',
 		label: '摸摸头',
-		views: ['front'],
-		viewDurations: [3200],
+		frames: [
+			{ frame: 'happy', hold: 2400 },
+			{ frame: 'front', hold: 800 }
+		],
 		animate: { scaleY: [1, 0.9, 1.04, 0.94, 1], scaleX: [1, 1.07, 0.97, 1.04, 1], y: [0, 8, -4, 5, 0] },
 		duration: 1.2,
 		hearts: true,
@@ -49,26 +62,40 @@ const INTERACTIONS: Interaction[] = [
 	{
 		id: 'blink',
 		label: '眨眨眼',
-		views: ['front'],
-		viewDurations: [3200],
-		animate: { scaleY: [1, 0.96, 1, 0.96, 1], rotate: [0, 3, 0, -3, 0] },
-		duration: 0.9,
+		frames: [
+			{ frame: 'wink', hold: 700 },
+			{ frame: 'happy', hold: 450 },
+			{ frame: 'wink', hold: 700 },
+			{ frame: 'front', hold: 800 }
+		],
+		animate: { scaleY: [1, 0.97, 1, 0.97, 1], rotate: [0, 3, 0, -3, 0] },
+		duration: 1.1,
 		lines: ['咕？你也在看我吗？', '嘎嘎，被你发现啦', '眨眨眼，发送企鹅电波 ⚡']
 	},
 	{
 		id: 'shake',
 		label: '摇摇头',
-		views: ['side', 'front', 'side', 'front'],
-		viewDurations: [420, 420, 420, 1940],
+		frames: [
+			{ frame: 'pout', hold: 500 },
+			{ frame: 'side', hold: 420 },
+			{ frame: 'pout', hold: 420 },
+			{ frame: 'side', hold: 420 },
+			{ frame: 'pout', hold: 900 },
+			{ frame: 'front', hold: 600 }
+		],
 		animate: { rotate: [0, -6, 6, -6, 6, 0], x: [0, -8, 8, -8, 8, 0] },
-		duration: 1.4,
+		duration: 1.5,
 		lines: ['嘎嘎，不行不行~', '咕咕，我都摇成拨浪鼓啦', '才不要呢，企鹅摇头拒绝！']
 	},
 	{
 		id: 'poke',
 		label: '戳一下',
-		views: ['front', 'back', 'front'],
-		viewDurations: [650, 1500, 1050],
+		frames: [
+			{ frame: 'pout', hold: 800 },
+			{ frame: 'back', hold: 1400 },
+			{ frame: 'pout', hold: 700 },
+			{ frame: 'front', hold: 600 }
+		],
 		animate: { scaleX: [1, 1.12, 0.9, 1.06, 1], scaleY: [1, 0.86, 1.1, 0.95, 1], rotate: [0, -3, 3, -1, 0] },
 		duration: 1.1,
 		lines: ['咕！别戳我肚子啦', '嘎！尾巴球都要被戳扁了', '咕咕嘎嘎，再戳我就转过去不理你']
@@ -78,24 +105,103 @@ const INTERACTIONS: Interaction[] = [
 const IDLE_LINE = '咕咕嘎嘎，我是凑企鹅，点点我或者摸摸头吧 🐧'
 const HEARTS = ['♡', '♥', '♡', '♥', '♡']
 
+/* ---------------- 咕咕嘎嘎音效（WebAudio 合成，无音频文件） ---------------- */
+
+let audioCtx: AudioContext | null = null
+
+function chirp(from: number, to: number, duration: number, delay: number, type: OscillatorType = 'sine', volume = 0.12) {
+	if (!audioCtx) audioCtx = new window.AudioContext()
+	const ctx = audioCtx
+	if (ctx.state === 'suspended') void ctx.resume()
+	const start = ctx.currentTime + delay
+	const osc = ctx.createOscillator()
+	const gain = ctx.createGain()
+	osc.type = type
+	osc.frequency.setValueAtTime(from, start)
+	osc.frequency.exponentialRampToValueAtTime(Math.max(to, 1), start + duration)
+	gain.gain.setValueAtTime(0, start)
+	gain.gain.linearRampToValueAtTime(volume, start + 0.015)
+	gain.gain.exponentialRampToValueAtTime(0.0001, start + duration)
+	osc.connect(gain).connect(ctx.destination)
+	osc.start(start)
+	osc.stop(start + duration + 0.02)
+}
+
+/** 每个动作对应的叫声：咕咕（上扬短音）/ 嘎嘎（高音连叫）/ 咕噜（低柔连音） */
+const SOUNDS: Record<string, () => void> = {
+	greet: () => {
+		chirp(880, 1320, 0.14, 0)
+		chirp(990, 1480, 0.14, 0.16)
+		chirp(1568, 2093, 0.18, 0.36, 'triangle', 0.14)
+		chirp(1568, 2093, 0.18, 0.56, 'triangle', 0.14)
+	},
+	pet: () => {
+		chirp(523, 784, 0.22, 0, 'triangle', 0.09)
+		chirp(587, 880, 0.22, 0.24, 'triangle', 0.09)
+		chirp(659, 988, 0.3, 0.48, 'triangle', 0.09)
+	},
+	blink: () => {
+		chirp(1318, 1975, 0.1, 0)
+		chirp(2637, 2637, 0.08, 0.12, 'sine', 0.06)
+		chirp(1318, 1975, 0.1, 0.55)
+	},
+	shake: () => {
+		chirp(988, 587, 0.16, 0, 'triangle', 0.1)
+		chirp(988, 587, 0.16, 0.22, 'triangle', 0.1)
+		chirp(880, 523, 0.2, 0.44, 'triangle', 0.1)
+	},
+	poke: () => {
+		chirp(1975, 988, 0.12, 0, 'sine', 0.14)
+		chirp(1760, 880, 0.16, 0.18, 'sine', 0.12)
+	}
+}
+
 export default function AvatarStage() {
 	const lineIndexRef = useRef<Record<string, number>>({})
 	const timersRef = useRef<ReturnType<typeof setTimeout>[]>([])
+	const activeRef = useRef(false)
 
-	const [view, setView] = useState<PenguinView>('front')
+	const [frame, setFrame] = useState<PenguinFrame>('front')
 	const [bubble, setBubble] = useState<string>(IDLE_LINE)
 	const [activeId, setActiveId] = useState<string | null>(null)
 	const [action, setAction] = useState<{ item: Interaction; key: number } | null>(null)
 	const [showHearts, setShowHearts] = useState(false)
 	const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 })
+	const [soundOn, setSoundOn] = useState(true)
 
-	// 预加载侧/背视图，切换时不闪烁
+	// 预加载全部帧，切换表情不闪烁；恢复音效偏好
 	useEffect(() => {
-		Object.values(VIEWS).forEach(src => {
+		Object.values(FRAMES).forEach(src => {
 			const img = new window.Image()
 			img.src = src
 		})
+		setSoundOn(window.localStorage.getItem('penguin-sound') !== 'off')
 		return () => timersRef.current.forEach(clearTimeout)
+	}, [])
+
+	// 待机自动眨眼：随机间隔切到闭眼开心帧一小会儿
+	useEffect(() => {
+		let blinkTimer: ReturnType<typeof setTimeout>
+		let restoreTimer: ReturnType<typeof setTimeout>
+		const schedule = () => {
+			blinkTimer = setTimeout(
+				() => {
+					if (!activeRef.current) {
+						setFrame('happy')
+						restoreTimer = setTimeout(() => {
+							if (!activeRef.current) setFrame('front')
+						}, 160)
+					}
+					schedule()
+				},
+				2400 + Math.random() * 2600
+			)
+		}
+		schedule()
+		return () => {
+			clearTimeout(blinkTimer)
+			clearTimeout(restoreTimer)
+		}
 	}, [])
 
 	const trigger = (item: Interaction) => {
@@ -104,23 +210,26 @@ export default function AvatarStage() {
 
 		timersRef.current.forEach(clearTimeout)
 		timersRef.current = []
+		activeRef.current = true
 
 		setBubble(item.lines[idx % item.lines.length])
 		setActiveId(item.id)
 		setAction({ item, key: Date.now() })
 		setShowHearts(Boolean(item.hearts))
+		if (soundOn) SOUNDS[item.id]?.()
 
-		// 按节奏切换三视图，最后回到正面
+		// 按节奏切换表情 / 三视图，最后回到正面待机
 		let elapsed = 0
-		item.views.forEach((v, i) => {
-			timersRef.current.push(setTimeout(() => setView(v), elapsed))
-			elapsed += item.viewDurations[i]
+		item.frames.forEach(step => {
+			timersRef.current.push(setTimeout(() => setFrame(step.frame), elapsed))
+			elapsed += step.hold
 		})
 		timersRef.current.push(
 			setTimeout(() => {
-				setView('front')
+				setFrame('front')
 				setActiveId(null)
 				setShowHearts(false)
+				activeRef.current = false
 			}, elapsed)
 		)
 	}
@@ -130,6 +239,13 @@ export default function AvatarStage() {
 		const nextIdx = (lineIndexRef.current.__click ?? 0) % clickPool.length
 		lineIndexRef.current.__click = nextIdx + 1
 		trigger(clickPool[nextIdx])
+	}
+
+	const toggleSound = () => {
+		setSoundOn(prev => {
+			window.localStorage.setItem('penguin-sound', prev ? 'off' : 'on')
+			return !prev
+		})
 	}
 
 	// 鼠标/手指移动时企鹅微微探头跟随
@@ -211,21 +327,28 @@ export default function AvatarStage() {
 							key={action?.key ?? 'idle'}
 							animate={action?.item.animate}
 							transition={{ duration: action?.item.duration ?? 0.3, ease: 'easeInOut' }}
-							className='flex h-full items-center justify-center'
+							className='relative flex h-full items-center justify-center'
 							style={{ transformOrigin: '50% 92%' }}>
-							<AnimatePresence mode='wait'>
+							{/* 表情 / 三视图帧叠放交叉淡入，换表情像真的动起来 */}
+							{(Object.keys(FRAMES) as PenguinFrame[]).map(name => (
 								<motion.img
-									key={view}
-									src={VIEWS[view]}
-									alt='凑企鹅'
+									key={name}
+									src={FRAMES[name]}
+									alt={name === 'front' ? '凑企鹅' : ''}
+									aria-hidden={name !== 'front'}
 									draggable={false}
-									initial={{ opacity: 0, rotateY: 55, scale: 0.96 }}
-									animate={{ opacity: 1, rotateY: 0, scale: 1 }}
-									exit={{ opacity: 0, rotateY: -55, scale: 0.96 }}
-									transition={{ duration: 0.22, ease: 'easeOut' }}
-									className='pointer-events-none h-full w-auto object-contain drop-shadow-[0_18px_24px_rgba(80,90,110,0.25)]'
+									initial={false}
+									animate={{
+										opacity: frame === name ? 1 : 0,
+										rotateY: frame === name ? 0 : name === 'side' || name === 'back' ? 40 : 0,
+										scale: frame === name ? 1 : 0.985
+									}}
+									transition={{ duration: 0.16, ease: 'easeOut' }}
+									className={`pointer-events-none h-full w-auto object-contain drop-shadow-[0_18px_24px_rgba(80,90,110,0.25)] ${
+										name === 'front' ? 'relative' : 'absolute inset-0 m-auto'
+									}`}
 								/>
-							</AnimatePresence>
+							))}
 						</motion.div>
 					</motion.div>
 				</motion.div>
@@ -253,6 +376,14 @@ export default function AvatarStage() {
 						</button>
 					)
 				})}
+				<button
+					type='button'
+					onClick={toggleSound}
+					aria-label={soundOn ? '关闭音效' : '打开音效'}
+					title={soundOn ? '关闭音效' : '打开音效'}
+					className='text-secondary hover:text-primary rounded-full px-2.5 py-1.5 text-xs transition hover:bg-white/70'>
+					{soundOn ? '🔊' : '🔇'}
+				</button>
 			</motion.div>
 		</div>
 	)
