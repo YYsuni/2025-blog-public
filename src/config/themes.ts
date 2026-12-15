@@ -1,4 +1,4 @@
-export type ThemeId = 'glass-sky' | 'glass-spring' | 'lotus-moonlight' | 'monochrome-grid' | 'bamboo-ink'
+export type ThemeId = 'glass-sky' | 'glass-spring' | 'lotus-moonlight' | 'monochrome-grid' | 'bamboo-ink' | 'sakura-sky' | 'penguin-ice'
 
 export interface ThemeTokens {
 	colorBrand: string
@@ -28,7 +28,7 @@ export interface ThemePreset {
 		muted: string
 		accent: string
 		accent2: string
-		style: 'lotus' | 'monochrome' | 'bamboo' | 'glass-sky' | 'glass-spring'
+		style: 'lotus' | 'monochrome' | 'bamboo' | 'glass-sky' | 'glass-spring' | 'sakura' | 'penguin'
 	}
 }
 
@@ -172,7 +172,63 @@ export const THEME_PRESETS: ThemePreset[] = [
 			accent2: '#6F9E86',
 			style: 'bamboo'
 		}
+	},
+	{
+		id: 'sakura-sky',
+		name: '樱空',
+		subtitle: '二次元粉蓝天空，樱花瓣与星光一起飘落，圆润毛玻璃卡片',
+		tag: '二次元 · 樱花',
+		backgroundColors: ['#ffb7d5', '#bfe3ff', '#ffe3f1'],
+		tokens: {
+			colorBrand: '#ff7eb6',
+			colorBrandSecondary: '#7ec8ff',
+			colorPrimary: '#4a3f55',
+			colorSecondary: '#8a7f9a',
+			colorBg: '#fdf0f6',
+			colorBorder: 'rgba(255, 255, 255, 0.85)',
+			colorCard: 'rgba(255, 255, 255, 0.62)',
+			colorArticle: 'rgba(255, 252, 254, 0.92)'
+		},
+		preview: {
+			bg: '#ffe3f1',
+			card: 'rgba(255,255,255,0.75)',
+			border: '#ffffff',
+			text: '#4a3f55',
+			muted: '#8a7f9a',
+			accent: '#ff7eb6',
+			accent2: '#7ec8ff',
+			style: 'sakura'
+		}
 	}
+,
+	{
+		id: 'penguin-ice',
+		name: '企鹅冰蓝',
+		subtitle: '二次元冬日冰蓝天空，飘雪与冰晶星光，凑企鹅在角落陪你',
+		tag: '二次元 · 企鹅',
+		backgroundColors: ['#bfe3ff', '#7ec8ff', '#eaf6ff'],
+		tokens: {
+			colorBrand: '#3d9be9',
+			colorBrandSecondary: '#ffb7d5',
+			colorPrimary: '#2c4257',
+			colorSecondary: '#6d87a0',
+			colorBg: '#eaf4fd',
+			colorBorder: 'rgba(255, 255, 255, 0.9)',
+			colorCard: 'rgba(255, 255, 255, 0.6)',
+			colorArticle: 'rgba(252, 254, 255, 0.92)'
+		},
+		preview: {
+			bg: '#d9ecff',
+			card: 'rgba(255,255,255,0.75)',
+			border: '#ffffff',
+			text: '#2c4257',
+			muted: '#6d87a0',
+			accent: '#3d9be9',
+			accent2: '#ffb7d5',
+			style: 'penguin'
+		}
+	}
+
 ]
 
 export function getThemePreset(themeId?: string | null): ThemePreset {

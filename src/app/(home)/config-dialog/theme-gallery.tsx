@@ -116,6 +116,101 @@ function ThemeMiniature({ preset }: { preset: ThemePreset }) {
 		)
 	}
 
+	if (preview.style === 'sakura') {
+		return (
+			<div
+				className='relative h-32 w-full overflow-hidden border-b border-pink-200/70 p-3.5'
+				style={{ background: 'linear-gradient(180deg, #bfe3ff 0%, #d9ecff 40%, #ffe3f1 100%)' }}>
+				{/* Miniature sakura petals + sparkles */}
+				<svg className='pointer-events-none absolute inset-0 h-full w-full' viewBox='0 0 260 128'>
+					<ellipse cx='36' cy='24' rx='26' ry='10' fill='#ffffff' opacity='.65' />
+					<ellipse cx='222' cy='18' rx='30' ry='11' fill='#ffffff' opacity='.55' />
+					{[
+						[52, 44, 7, '#ff9ec7'],
+						[96, 26, 5, '#ffb7d5'],
+						[150, 52, 6, '#ff8fb8'],
+						[204, 66, 5, '#ffc9de'],
+						[238, 96, 7, '#ff9ec7'],
+						[24, 92, 5, '#ffb7d5']
+					].map(([cx, cy, r, fill], i) => (
+						<path
+							key={i}
+							d={`M${cx} ${Number(cy) - Number(r)} Q${Number(cx) + Number(r)} ${cy} ${cx} ${Number(cy) + Number(r)} Q${Number(cx) - Number(r)} ${cy} ${cx} ${Number(cy) - Number(r)}`}
+							fill={fill as string}
+							opacity='.85'
+							transform={`rotate(${i * 37} ${cx} ${cy})`}
+						/>
+					))}
+					<path d='M178 30 l2.2 5.8 5.8 2.2 -5.8 2.2 -2.2 5.8 -2.2 -5.8 -5.8 -2.2 5.8 -2.2Z' fill='#ffffff' opacity='.9' />
+					<path d='M70 104 l1.8 4.6 4.6 1.8 -4.6 1.8 -1.8 4.6 -1.8 -4.6 -4.6 -1.8 4.6 -1.8Z' fill='#ffffff' opacity='.8' />
+				</svg>
+				<div className='relative grid h-full grid-cols-12 gap-2.5'>
+					<div
+						className='col-span-5 flex flex-col justify-between rounded-[18px] border p-2.5 backdrop-blur-xs'
+						style={{ backgroundColor: preview.card, borderColor: preview.border }}>
+						<span className='text-[11px] leading-none'>🌸</span>
+						<div className='space-y-1'>
+							<div className='h-1.5 w-full rounded-full' style={{ backgroundColor: preview.muted, opacity: 0.35 }} />
+							<div className='h-1.5 w-3/4 rounded-full' style={{ backgroundColor: preview.accent, opacity: 0.55 }} />
+						</div>
+					</div>
+					<div
+						className='col-span-7 flex flex-col justify-center gap-1.5 rounded-[18px] border p-2.5 backdrop-blur-xs'
+						style={{ backgroundColor: preview.card, borderColor: preview.border }}>
+						<div className='h-2 w-16 rounded-full' style={{ backgroundColor: preview.text, opacity: 0.8 }} />
+						<div className='h-1.5 w-20 rounded-full' style={{ background: `linear-gradient(90deg, ${preview.accent}, ${preview.accent2})` }} />
+					</div>
+				</div>
+			</div>
+		)
+	}
+
+	if (preview.style === 'penguin') {
+		return (
+			<div
+				className='relative h-32 w-full overflow-hidden border-b border-sky-200/70 p-3.5'
+				style={{ background: 'linear-gradient(180deg, #a8d8ff 0%, #d9ecff 55%, #ffffff 100%)' }}>
+				<svg className='pointer-events-none absolute inset-0 h-full w-full' viewBox='0 0 260 128'>
+					<ellipse cx='44' cy='22' rx='30' ry='10' fill='#ffffff' opacity='.7' />
+					<ellipse cx='216' cy='16' rx='34' ry='11' fill='#ffffff' opacity='.6' />
+					<path d='M0 128 L0 108 Q70 92 140 106 Q210 118 260 104 L260 128Z' fill='#ffffff' opacity='.85' />
+					{[
+						[40, 52],
+						[90, 34],
+						[140, 62],
+						[196, 44],
+						[232, 78],
+						[64, 84]
+					].map(([cx, cy], i) => (
+						<g key={i} stroke='#ffffff' strokeWidth='1.4' opacity='.9'>
+							<line x1={cx - 4} y1={cy} x2={cx + 4} y2={cy} />
+							<line x1={cx} y1={cy - 4} x2={cx} y2={cy + 4} />
+							<line x1={cx - 3} y1={cy - 3} x2={cx + 3} y2={cy + 3} />
+							<line x1={cx - 3} y1={cy + 3} x2={cx + 3} y2={cy - 3} />
+						</g>
+					))}
+				</svg>
+				<div className='relative grid h-full grid-cols-12 gap-2.5'>
+					<div
+						className='col-span-5 flex flex-col justify-between rounded-[18px] border p-2.5 backdrop-blur-xs'
+						style={{ backgroundColor: preview.card, borderColor: preview.border }}>
+						<span className='text-[11px] leading-none'>🐧</span>
+						<div className='space-y-1'>
+							<div className='h-1.5 w-full rounded-full' style={{ backgroundColor: preview.muted, opacity: 0.35 }} />
+							<div className='h-1.5 w-3/4 rounded-full' style={{ backgroundColor: preview.accent, opacity: 0.55 }} />
+						</div>
+					</div>
+					<div
+						className='col-span-7 flex flex-col justify-center gap-1.5 rounded-[18px] border p-2.5 backdrop-blur-xs'
+						style={{ backgroundColor: preview.card, borderColor: preview.border }}>
+						<div className='h-2 w-16 rounded-full' style={{ backgroundColor: preview.text, opacity: 0.8 }} />
+						<div className='h-1.5 w-20 rounded-full' style={{ background: `linear-gradient(90deg, ${preview.accent}, ${preview.accent2})` }} />
+					</div>
+				</div>
+			</div>
+		)
+	}
+
 	// Classic glass-sky & glass-spring
 	return (
 		<div

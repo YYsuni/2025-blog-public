@@ -1,0 +1,59 @@
+/* ==========================================================================
+   樱空 (Sakura Sky) — 二次元粉蓝天空，樱花瓣飘落
+   圆润大圆角毛玻璃卡片 + 粉色柔光阴影 + 渐变标题下划线
+   ========================================================================== */
+
+html[data-theme='sakura-sky'] ::selection {
+	background: #ffc9de;
+	color: #7a2e52;
+}
+
+html[data-theme='sakura-sky'] .card:not(.heartbeat-container) {
+	border-radius: 28px !important;
+	border: 1.5px solid rgba(255, 255, 255, 0.85);
+	background: linear-gradient(140deg, rgba(255, 255, 255, 0.55), rgba(255, 227, 241, 0.28) 55%, rgba(191, 227, 255, 0.3)), var(--color-card);
+	backdrop-filter: blur(14px) saturate(1.25);
+	box-shadow:
+		0 10px 32px rgba(255, 126, 182, 0.16),
+		0 3px 10px rgba(126, 200, 255, 0.14),
+		inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+	transition:
+		transform 0.3s ease,
+		box-shadow 0.3s ease;
+}
+
+html[data-theme='sakura-sky'] .card.squircle:not(.heartbeat-container) {
+	corner-shape: initial;
+	border-radius: 28px !important;
+}
+
+html[data-theme='sakura-sky'] .card.bg-article:not(.heartbeat-container) {
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.72), rgba(255, 240, 246, 0.5)), var(--color-article);
+}
+
+html[data-theme='sakura-sky'] .article-title::after {
+	content: '🌸';
+	display: block;
+	margin-top: 10px;
+	font-size: 15px;
+	line-height: 1;
+	text-align: center;
+	filter: drop-shadow(0 2px 4px rgba(255, 126, 182, 0.45));
+}
+
+html[data-theme='sakura-sky'] .prose blockquote {
+	border-inline-start: 3px solid #ff9ec7;
+	border-radius: 0 14px 14px 0;
+	background: rgba(255, 183, 213, 0.14);
+	padding: 0.5em 1em;
+}
+
+html[data-theme='sakura-sky'] .prose a {
+	color: #e7549a;
+	text-decoration-color: rgba(255, 126, 182, 0.5);
+}
+
+html[data-theme='sakura-sky'] .prose code {
+	background: rgba(255, 183, 213, 0.22);
+	border-radius: 6px;
+}

@@ -5,19 +5,19 @@
 		"username": "KoBari"
 	},
 	"theme": {
-		"colorBrand": "#2fcbe7",
-		"colorBrandSecondary": "#eec25e",
-		"colorPrimary": "#5B423F",
-		"colorSecondary": "#8b7667",
-		"colorBg": "#d4e8f3",
-		"colorBorder": "#ffffff",
-		"colorCard": "#ffffff99",
-		"colorArticle": "#ffffffcc"
+		"colorBrand": "#ff7eb6",
+		"colorBrandSecondary": "#7ec8ff",
+		"colorPrimary": "#4a3f55",
+		"colorSecondary": "#8a7f9a",
+		"colorBg": "#fdf0f6",
+		"colorBorder": "rgba(255, 255, 255, 0.85)",
+		"colorCard": "rgba(255, 255, 255, 0.62)",
+		"colorArticle": "rgba(255, 252, 254, 0.92)"
 	},
 	"backgroundColors": [
-		"#f7da3987",
-		"#8fdbe9",
-		"#fffef8"
+		"#ffb7d5",
+		"#bfe3ff",
+		"#ffe3f1"
 	],
 	"artImages": [
 		{
@@ -120,5 +120,5 @@
 		"text": "",
 		"link": ""
 	},
-	"themeId": "glass-sky"
+	"themeId": "sakura-sky"
 }

@@ -1,0 +1,60 @@
+/* ==========================================================================
+   企鹅冰蓝 (Penguin Ice) — 二次元冬日冰蓝天空，飘雪与冰晶星光
+   大圆角白蓝毛玻璃卡片 + 细腻描边 + 柔和弥散阴影
+   ========================================================================== */
+
+html[data-theme='penguin-ice'] ::selection {
+	background: #bfe3ff;
+	color: #1d4e79;
+}
+
+html[data-theme='penguin-ice'] .card:not(.heartbeat-container) {
+	border-radius: 28px !important;
+	border: 1.5px solid rgba(255, 255, 255, 0.9);
+	background: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(224, 242, 255, 0.34) 60%, rgba(255, 255, 255, 0.42)), var(--color-card);
+	backdrop-filter: blur(16px) saturate(1.3);
+	box-shadow:
+		0 12px 36px rgba(90, 150, 210, 0.18),
+		0 3px 10px rgba(120, 180, 230, 0.14),
+		inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+	transition:
+		transform 0.3s ease,
+		box-shadow 0.3s ease;
+}
+
+html[data-theme='penguin-ice'] .card.squircle:not(.heartbeat-container) {
+	corner-shape: initial;
+	border-radius: 28px !important;
+}
+
+html[data-theme='penguin-ice'] .card.bg-article:not(.heartbeat-container) {
+	background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(235, 246, 255, 0.55)), var(--color-article);
+}
+
+html[data-theme='penguin-ice'] .article-title::after {
+	content: '❄';
+	display: block;
+	margin-top: 10px;
+	font-size: 14px;
+	line-height: 1;
+	text-align: center;
+	color: #7ec8ff;
+	filter: drop-shadow(0 2px 4px rgba(90, 150, 210, 0.5));
+}
+
+html[data-theme='penguin-ice'] .prose blockquote {
+	border-inline-start: 3px solid #7ec8ff;
+	border-radius: 0 14px 14px 0;
+	background: rgba(160, 210, 255, 0.16);
+	padding: 0.5em 1em;
+}
+
+html[data-theme='penguin-ice'] .prose a {
+	color: #2b7fc4;
+	text-decoration-color: rgba(126, 200, 255, 0.55);
+}
+
+html[data-theme='penguin-ice'] .prose code {
+	background: rgba(160, 210, 255, 0.24);
+	border-radius: 6px;
+}
