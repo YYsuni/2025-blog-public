@@ -1,5 +1,99 @@
 [
 	{
+		"name": "RyuChan",
+		"year": 2026,
+		"description": "基于Astro框架的静态博客主题模板☆",
+		"image": "https://demo.131714.xyz/favicon.ico",
+		"url": "https://demo.131714.xyz",
+		"tags": [
+			"主题"
+		],
+		"github": "https://github.com/kobaridev/RyuChan"
+	},
+	{
+		"name": "Blog",
+		"year": 2025,
+		"description": "个人Blog，发布文章~ (ﾉ>ω<)ﾉ",
+		"image": "https://blog.131714.xyz/images/avatar.png",
+		"url": "https://hub.131714.xyz",
+		"tags": [
+			"自用",
+			"Blog"
+		]
+	},
+	{
+		"name": "HomePage",
+		"year": 2025,
+		"description": "🏠 小张的个人主页！",
+		"image": "https://img.131714.xyz/file/Avatar/1753366550828_avatar1.jpg",
+		"url": "https://131714.xyz",
+		"tags": [
+			"Profile"
+		]
+	},
+	{
+		"name": "ImgBed",
+		"year": 2025,
+		"description": "🌄 Cloudflare-ImgBed + Telegram实现的无限存储图床~",
+		"image": "https://img.131714.xyz/file/Avatar/1753366548855_avatar3.jpg",
+		"url": "https://img.131714.xyz",
+		"tags": [
+			"ImgBed"
+		]
+	},
+	{
+		"name": "OpenList",
+		"year": 2025,
+		"description": "✨ 网盘挂载器~当然也可以添加本机的存储哇 (≧∇≦)ﾉ",
+		"image": "https://img.131714.xyz/file/Avatar/1753366556506_avatar4.jpg",
+		"url": "https://openlist.131714.xyz",
+		"tags": [
+			"Storage"
+		]
+	},
+	{
+		"name": "LibreTV",
+		"year": 2025,
+		"description": "📺 LibreTV - 个人视频点播站，支持多种格式",
+		"image": "https://picbed.131714.xyz/picbed/20250726182011085.png",
+		"url": "https://libretv.131714.xyz",
+		"tags": [
+			"Media"
+		]
+	},
+	{
+		"name": "MoonTV",
+		"year": 2025,
+		"description": "🌙 MoonTV - 个人视频点播站，支持多种格式",
+		"image": "https://img.131714.xyz/file/Avatar/1753524992480_avatar11.jpg",
+		"url": "https://moontv.131714.xyz",
+		"tags": [
+			"Media"
+		]
+	},
+	{
+		"name": "Tipdm",
+		"year": 2025,
+		"description": "🏆 泰迪杯的一些项目代码🌷",
+		"image": "https://img.131714.xyz/file/Avatar/1753366554462_avatar5.jpg",
+		"url": "https://github.com/kobaridev/Tipdm",
+		"tags": [
+			"Code"
+		],
+		"github": "https://github.com/kobaridev/Tipdm"
+	},
+	{
+		"name": "PicBed",
+		"year": 2025,
+		"description": "🌄 PicGo+Github仓库的小图床awa",
+		"image": "https://img.131714.xyz/file/Avatar/1753366550329_avatar6.jpg",
+		"url": "https://github.com/kobaridev/PicBed",
+		"tags": [
+			"ImgBed"
+		],
+		"github": "https://github.com/kobaridev/PicBed"
+	},
+	{
 		"name": "Pixel Motion",
 		"year": 2025,
 		"description": "网页端像素绘画工具，支持组件化画布，多画布同时绘画，色彩变量",
