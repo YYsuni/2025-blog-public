@@ -106,22 +106,69 @@ const INTERACTIONS: Interaction[] = [
 const IDLE_LINE = '咕咕嘎嘎，我是凑企鹅，点点我或者摸摸头吧 🐧'
 const HEARTS = ['♡', '♥', '♡', '♥', '♡']
 
-/* ---------------- 咕咕嘎嘎音效（凑企鹅情绪叫声原声片段） ---------------- */
+/* ---------------- 舒缓可爱音效（WebAudio 音乐盒合成，无音频文件） ---------------- */
 
-/** 播放凑企鹅情绪叫声片段（开心/生气/忍无可忍/委屈/难过至极） */
-function playClip(name: string) {
-	const audio = new window.Audio(`/avatar/sounds/${name}.mp3`)
-	audio.volume = 0.4
-	void audio.play().catch(() => {})
+let audioCtx: AudioContext | null = null
+
+/** 音乐盒拨弦：基音 + 弱泛音，慢衰减，音量轻柔 */
+function pluck(freq: number, delay: number, volume = 0.08, duration = 0.9) {
+	if (!audioCtx) audioCtx = new window.AudioContext()
+	const ctx = audioCtx
+	if (ctx.state === 'suspended') void ctx.resume()
+	const start = ctx.currentTime + delay
+	;[
+		{ ratio: 1, gain: 1 },
+		{ ratio: 2, gain: 0.25 },
+		{ ratio: 3, gain: 0.08 }
+	].forEach(({ ratio, gain }) => {
+		const osc = ctx.createOscillator()
+		const env = ctx.createGain()
+		osc.type = 'sine'
+		osc.frequency.value = freq * ratio
+		env.gain.setValueAtTime(0, start)
+		env.gain.linearRampToValueAtTime(volume * gain, start + 0.012)
+		env.gain.exponentialRampToValueAtTime(0.0001, start + duration)
+		osc.connect(env).connect(ctx.destination)
+		osc.start(start)
+		osc.stop(start + duration + 0.05)
+	})
 }
 
-/** 每个动作对应的叫声；戳得越多越生气：委屈 → 生气 → 忍无可忍 */
+/** 柔软的泡泡音：低频正弦快速下滑，戳肚子用 */
+function bubble(delay: number, volume = 0.1) {
+	if (!audioCtx) audioCtx = new window.AudioContext()
+	const ctx = audioCtx
+	if (ctx.state === 'suspended') void ctx.resume()
+	const start = ctx.currentTime + delay
+	const osc = ctx.createOscillator()
+	const env = ctx.createGain()
+	osc.type = 'sine'
+	osc.frequency.setValueAtTime(420, start)
+	osc.frequency.exponentialRampToValueAtTime(180, start + 0.16)
+	env.gain.setValueAtTime(0, start)
+	env.gain.linearRampToValueAtTime(volume, start + 0.01)
+	env.gain.exponentialRampToValueAtTime(0.0001, start + 0.22)
+	osc.connect(env).connect(ctx.destination)
+	osc.start(start)
+	osc.stop(start + 0.3)
+}
+
+// 五声音阶：C5 D5 E5 G5 A5 C6
+const NOTE = { C: 523.25, D: 587.33, E: 659.25, G: 783.99, A: 880, C6: 1046.5 }
+
+/** 每个动作一段小旋律 */
 const SOUNDS: Record<string, (count: number) => void> = {
-	greet: () => playClip('happy'),
-	pet: () => playClip('happy'),
-	blink: () => playClip('blink'),
-	shake: () => playClip('angry'),
-	poke: count => playClip(count % 3 === 0 ? 'wronged' : count % 3 === 1 ? 'angry' : 'furious')
+	greet: () => [NOTE.C, NOTE.E, NOTE.G, NOTE.C6].forEach((f, i) => pluck(f, i * 0.13, 0.075)),
+	pet: () => [NOTE.E, NOTE.G, NOTE.A].forEach((f, i) => pluck(f, i * 0.22, 0.06, 1.2)),
+	blink: () => {
+		pluck(NOTE.A, 0, 0.055, 0.6)
+		pluck(NOTE.C6, 0.5, 0.045, 0.6)
+	},
+	shake: () => [NOTE.G, NOTE.E, NOTE.D].forEach((f, i) => pluck(f, i * 0.18, 0.06, 0.8)),
+	poke: () => {
+		bubble(0)
+		pluck(NOTE.D, 0.14, 0.05, 0.7)
+	}
 }
 
 export default function AvatarStage() {
