@@ -1,0 +1,13 @@
+{
+  "title": "🐧 Ubuntu 26.04 + Windows 双系统部署教程",
+  "tags": [
+    "Ubuntu",
+    "Windows",
+    "双系统"
+  ],
+  "date": "2026-12-15",
+  "summary": "在已装 Windows 的电脑上再装 Ubuntu 26.04 LTS：处理 BitLocker、压缩分区、关闭快速启动、制作启动盘到与 Windows 共存安装，完整双系统部署流程与常见问题。",
+  "cover": "/blogs/ubuntu-windows-dual-boot/cover.webp",
+  "hidden": false,
+  "category": "教程"
+}
