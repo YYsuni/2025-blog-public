@@ -16,4 +16,4 @@ wrangler deploy
 ```
 
 部署后把前端 `src/components/like-button.tsx` 里的 `ENDPOINT` 改成
-`https://blog-liker.<你的子域>.workers.dev/api/like`（或绑定的自定义域名）。
+`https://like.kobari.de5.net/api/like`（自定义域名；workers.dev 地址为 blog-liker.xzzya03-7f9.workers.dev）。

@@ -13,7 +13,7 @@ type LikeButtonProps = {
 }
 
 // 自建点赞 Worker，代码在 workers/blog-liker/
-const ENDPOINT = 'https://blog-liker.xzzya03-7f9.workers.dev/api/like'
+const ENDPOINT = 'https://like.kobari.de5.net/api/like'
 
 export default function LikeButton({ slug = 'kobari', delay, className }: LikeButtonProps) {
 	const [liked, setLiked] = useState(false)

@@ -10,3 +10,7 @@ id = "cc4e7176e73141cf854f081b317bbfc2"
 
 [observability]
 enabled = true
+
+routes = [
+  { pattern = "like.kobari.de5.net", custom_domain = true }
+]
