@@ -68,7 +68,7 @@
 			"url": "/images/art/bamboo-ink.jpg"
 		}
 	],
-	"currentArtImageId": "ab0178df6c6fcb10",
+	"currentArtImageId": "2df44155a1a8a5ab",
 	"backgroundImages": [
 		{
 			"id": "",
@@ -114,9 +114,9 @@
 			"order": 4
 		}
 	],
-	"clockShowSeconds": false,
+	"clockShowSeconds": true,
 	"summaryInContent": true,
-	"isCachePem": false,
+	"isCachePem": true,
 	"hideEditButton": false,
 	"enableCategories": true,
 	"beian": {
