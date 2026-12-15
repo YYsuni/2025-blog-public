@@ -111,7 +111,7 @@ const HEARTS = ['♡', '♥', '♡', '♥', '♡']
 /** 播放凑企鹅情绪叫声片段（开心/生气/忍无可忍/委屈/难过至极） */
 function playClip(name: string) {
 	const audio = new window.Audio(`/avatar/sounds/${name}.mp3`)
-	audio.volume = 0.9
+	audio.volume = 0.4
 	void audio.play().catch(() => {})
 }
 
