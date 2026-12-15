@@ -5,22 +5,22 @@
 		"username": "KoBari"
 	},
 	"theme": {
-		"colorBrand": "#de4331",
-		"colorPrimary": "#4E3F42",
+		"colorBrand": "#35bfab",
+		"colorBrandSecondary": "#1fc9e7",
+		"colorPrimary": "#334f52",
 		"colorSecondary": "#7b888e",
-		"colorBrandSecondary": "#FCC841",
 		"colorBg": "#eeeeee",
 		"colorBorder": "#ffffff",
 		"colorCard": "#ffffff66",
 		"colorArticle": "#ffffffcc"
 	},
 	"backgroundColors": [
-		"#FCC841",
-		"#DFEFFC",
-		"#DEDE92",
-		"#DE4331",
-		"#FE9750",
-		"#FCC841"
+		"#EDDD62",
+		"#9EE7D1",
+		"#84D68A",
+		"#EDDD62",
+		"#88E6E5",
+		"#a7f3d0"
 	],
 	"artImages": [
 		{
@@ -68,7 +68,7 @@
 			"url": "/images/art/bamboo-ink.jpg"
 		}
 	],
-	"currentArtImageId": "2df44155a1a8a5ab",
+	"currentArtImageId": "url-1766119267752",
 	"backgroundImages": [
 		{
 			"id": "",
@@ -123,5 +123,5 @@
 		"text": "",
 		"link": ""
 	},
-	"themeId": "bamboo-ink"
+	"themeId": "glass-spring"
 }

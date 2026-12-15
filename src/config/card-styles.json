@@ -45,8 +45,8 @@
 		"width": 310,
 		"height": 50,
 		"order": 6,
-		"offsetX": -138,
-		"offsetY": 178,
+		"offsetX": null,
+		"offsetY": null,
 		"enabled": true
 	},
 	"shareCard": {
