@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /**
  * Penguin Ice Background (企鹅冰蓝 · 二次元)
@@ -126,14 +126,101 @@ export default function PenguinIceCanvas() {
 				backgroundPosition: 'center'
 			}}>
 			<canvas ref={canvasRef} className='h-full w-full' />
-			{/* 凑企鹅贴纸，右下角探头 */}
-			<img
-				src='/avatar/penguin-front.webp'
-				alt=''
-				aria-hidden='true'
-				draggable={false}
-				className='absolute right-4 bottom-0 w-24 opacity-95 drop-shadow-[0_10px_18px_rgba(90,150,210,0.35)] max-sm:w-16'
-			/>
+			<RoamingPenguin />
+		</div>
+	)
+}
+
+const IDLE_FRAMES = ['front', 'happy', 'wink', 'wave', 'pout', 'happy', 'front', 'dizzy'] as const
+type PenguinFrame = (typeof IDLE_FRAMES)[number] | 'side' | 'back' | 'side-pout'
+
+/**
+ * 凑企鹅在页面底部随机走动：走一会儿、停下来随机待机动作（挥手/开心/眨眼/噘嘴/晕乎乎），
+ * 偶尔转身背对大家或蹦一下。点击会冒泡说话。
+ */
+function RoamingPenguin() {
+	const wrapRef = useRef<HTMLDivElement>(null)
+	const [frame, setFrame] = useState<PenguinFrame>('front')
+	const [bubble, setBubble] = useState('')
+	const [flip, setFlip] = useState(false)
+	const bubbleTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+	useEffect(() => {
+		const el = wrapRef.current
+		if (!el) return
+		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+		let raf = 0
+		let x = window.innerWidth * 0.72
+		let targetX = x
+		let mode: 'idle' | 'walk' = 'idle'
+		let until = performance.now() + 1800
+		let last = performance.now()
+		let hopUntil = 0
+
+		const pickIdle = () => {
+			mode = 'idle'
+			until = performance.now() + 2200 + Math.random() * 3800
+			const roll = Math.random()
+			if (roll < 0.12) setFrame('back')
+			else if (roll < 0.2) setFrame('side-pout')
+			else setFrame(IDLE_FRAMES[Math.floor(Math.random() * IDLE_FRAMES.length)])
+			if (Math.random() < 0.22) hopUntil = performance.now() + 520
+		}
+		const pickWalk = () => {
+			mode = 'walk'
+			const margin = 24
+			targetX = margin + Math.random() * Math.max(80, window.innerWidth - margin * 2 - 110)
+			setFlip(targetX < x)
+			setFrame('side')
+		}
+
+		const tick = (now: number) => {
+			const dt = Math.min(50, now - last)
+			last = now
+			if (mode === 'walk') {
+				const dir = Math.sign(targetX - x)
+				x += dir * dt * 0.085
+				if (Math.abs(targetX - x) < 4) pickIdle()
+			} else if (now > until) {
+				if (Math.random() < 0.72) pickWalk()
+				else pickIdle()
+			}
+			const walking = mode === 'walk'
+			const bob = walking ? Math.abs(Math.sin(now * 0.012)) * 7 : Math.sin(now * 0.0022) * 2.5
+			const hop = now < hopUntil ? Math.sin(((hopUntil - now) / 520) * Math.PI) * 26 : 0
+			const tilt = walking ? Math.sin(now * 0.012) * 4 : 0
+			el.style.transform = `translate3d(${x}px, ${-(bob + hop)}px, 0) rotate(${tilt}deg)`
+			raf = requestAnimationFrame(tick)
+		}
+		if (!reduced) raf = requestAnimationFrame(tick)
+		else el.style.transform = `translate3d(${x}px, 0, 0)`
+		return () => cancelAnimationFrame(raf)
+	}, [])
+
+	const say = () => {
+		const lines = ['咕咕嘎嘎！', '雪下得好大呀~', '凑企鹅巡逻中 🐧', '别戳我啦，嘎！', '今天也要开心哦']
+		setBubble(lines[Math.floor(Math.random() * lines.length)])
+		setFrame('happy')
+		if (bubbleTimer.current) clearTimeout(bubbleTimer.current)
+		bubbleTimer.current = setTimeout(() => setBubble(''), 2200)
+	}
+
+	return (
+		<div ref={wrapRef} className='pointer-events-auto absolute bottom-1 left-0 z-10 will-change-transform'>
+			{bubble && (
+				<div className='absolute -top-9 left-1/2 -translate-x-1/2 rounded-full border border-white/90 bg-white/85 px-3 py-1 text-xs whitespace-nowrap text-sky-900 shadow-lg backdrop-blur-md'>
+					{bubble}
+				</div>
+			)}
+			<button type='button' aria-label='凑企鹅' onClick={say} className='block cursor-pointer'>
+				<img
+					src={`/avatar/penguin-${frame}.webp`}
+					alt='凑企鹅'
+					draggable={false}
+					className='w-24 drop-shadow-[0_10px_18px_rgba(90,150,210,0.35)] max-sm:w-16'
+					style={{ transform: flip && frame === 'side' ? 'scaleX(-1)' : undefined }}
+				/>
+			</button>
 		</div>
 	)
 }

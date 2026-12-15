@@ -7,7 +7,6 @@ const BlurredBubblesBackground = dynamic(() => import('./blurred-bubbles'), { ss
 const LotusMoonlight = dynamic(() => import('./lotus-moonlight'), { ssr: false })
 const MonochromeGridCanvas = dynamic(() => import('./monochrome-grid-canvas'), { ssr: false })
 const BambooInkCanvas = dynamic(() => import('./bamboo-ink-canvas'), { ssr: false })
-const SakuraSkyCanvas = dynamic(() => import('./sakura-sky-canvas'), { ssr: false })
 const PenguinIceCanvas = dynamic(() => import('./penguin-ice-canvas'), { ssr: false })
 
 interface ThemeBackgroundProps {
@@ -29,9 +28,6 @@ export function ThemeBackground({ themeId, bubbleColors, regenerateKey = 0 }: Th
 		return <BambooInkCanvas />
 	}
 
-	if (themeId === 'sakura-sky') {
-		return <SakuraSkyCanvas />
-	}
 
 	if (themeId === 'penguin-ice') {
 		return <PenguinIceCanvas />
