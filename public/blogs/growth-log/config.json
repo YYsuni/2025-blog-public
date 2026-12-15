@@ -1,0 +1,19 @@
+{
+  "title": "🛠️ 少年游未尽，我在折腾中成长",
+  "tags": [
+    "博客",
+    "网盘",
+    "评论组件",
+    "SMB",
+    "Astro",
+    "Cloudflare",
+    "Git",
+    "WordPress",
+    "Umami"
+  ],
+  "date": "2025-07-27T08:00",
+  "summary": "从零开始捣鼓博客与建站：搭博客、部署评论、配置 Cloudflare 和图床、用 Git 管理项目……这是我从小白到站长的完整技术成长记录。",
+  "cover": "/blogs/growth-log/cover.webp",
+  "hidden": false,
+  "category": "总结"
+}

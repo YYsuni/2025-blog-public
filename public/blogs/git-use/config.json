@@ -1,0 +1,12 @@
+{
+  "title": "Git使用教程",
+  "tags": [
+    "Git",
+    "GitHub"
+  ],
+  "date": "2025-06-17",
+  "summary": "git是一个分布式版本控制系统，广泛用于软件开发和其他版本控制任务。本文将介绍git的基本使用方法，包括安装、配置、常用命令等。",
+  "cover": "/blogs/git-use/cover.webp",
+  "hidden": false,
+  "category": "教程"
+}

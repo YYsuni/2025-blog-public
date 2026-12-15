@@ -1,0 +1,11 @@
+{
+  "title": "🚀 数据挖掘（DataMing）",
+  "tags": [
+    "数据挖掘"
+  ],
+  "date": "2025-06-19",
+  "summary": "数据挖掘是从大量数据中提取有价值信息的过程，广泛应用于商业、科学和社会研究等领域。本文将介绍数据挖掘的基本概念、常用技术和应用场景。",
+  "cover": "/blogs/data-mining/cover.jpg",
+  "hidden": false,
+  "category": "总结"
+}

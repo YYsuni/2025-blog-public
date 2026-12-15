@@ -1,0 +1,15 @@
+{
+  "title": "🚀 Umami 官方CSV数据导入自建Umami后端MySQL/PostgreSQL数据库",
+  "tags": [
+    "Umami",
+    "MySQL",
+    "PostgreSQL",
+    "Python",
+    "数据导入"
+  ],
+  "date": "2025-08-14",
+  "summary": "将Umami云服务的CSV数据导入到自建MySQL或PostgreSQL数据库的完整解决方案，支持批量处理和自动去重。",
+  "cover": "/blogs/umami-migration/cover.webp",
+  "hidden": false,
+  "category": "教程"
+}

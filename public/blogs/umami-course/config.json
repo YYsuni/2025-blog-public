@@ -1,0 +1,15 @@
+{
+  "title": "🚀 Umami + Neon + Vercel：免费搭建隐私友好的自己的Umami后端网站分析系统",
+  "tags": [
+    "Umami",
+    "Vercel",
+    "Neon",
+    "PostgreSQL",
+    "网站分析"
+  ],
+  "date": "2025-08-08",
+  "summary": "详细教程：使用 Neon PostgreSQL 数据库和 Vercel 部署 Umami 网站分析工具，实现隐私优先的访问统计",
+  "cover": "/blogs/umami-course/cover.webp",
+  "hidden": false,
+  "category": "教程"
+}

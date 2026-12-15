@@ -1,0 +1,13 @@
+{
+  "title": "🚀 Hadoop & Hive 数据仓库",
+  "tags": [
+    "Hadoop",
+    "Hive",
+    "Warehouse"
+  ],
+  "date": "2025-06-14",
+  "summary": "Hadoop与Hive的基本概念、安装配置及使用方法。",
+  "cover": "/blogs/hadoop-hive-warehouse/cover.jpg",
+  "hidden": false,
+  "category": "总结"
+}

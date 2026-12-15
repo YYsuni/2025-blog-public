@@ -191,5 +191,164 @@
     "summary": "很简单就能实现这个液态玻璃效果，真棒",
     "cover": "/blogs/liquid-grass/0e7190ecaedc4930.png",
     "category": "代码实现"
+  },
+  {
+    "slug": "umami-migration",
+    "title": "🚀 Umami 官方CSV数据导入自建Umami后端MySQL/PostgreSQL数据库",
+    "tags": [
+      "Umami",
+      "MySQL",
+      "PostgreSQL",
+      "Python",
+      "数据导入"
+    ],
+    "date": "2025-08-14",
+    "summary": "将Umami云服务的CSV数据导入到自建MySQL或PostgreSQL数据库的完整解决方案，支持批量处理和自动去重。",
+    "cover": "/blogs/umami-migration/cover.webp",
+    "hidden": false,
+    "category": "教程"
+  },
+  {
+    "slug": "umami-course",
+    "title": "🚀 Umami + Neon + Vercel：免费搭建隐私友好的自己的Umami后端网站分析系统",
+    "tags": [
+      "Umami",
+      "Vercel",
+      "Neon",
+      "PostgreSQL",
+      "网站分析"
+    ],
+    "date": "2025-08-08",
+    "summary": "详细教程：使用 Neon PostgreSQL 数据库和 Vercel 部署 Umami 网站分析工具，实现隐私优先的访问统计",
+    "cover": "/blogs/umami-course/cover.webp",
+    "hidden": false,
+    "category": "教程"
+  },
+  {
+    "slug": "infinityfree",
+    "title": "WordPress动态网站托管在InfinityFree平台",
+    "tags": [
+      "WordPress",
+      "InfinityFree",
+      "EdgeOne",
+      "CDN",
+      "免费主机"
+    ],
+    "date": "2025-08-04",
+    "summary": "详细介绍如何在InfinityFree免费主机平台部署WordPress网站，并使用EdgeOne CDN进行加速优化的完整教程",
+    "cover": "/blogs/infinityfree/cover.webp",
+    "hidden": false,
+    "category": "教程"
+  },
+  {
+    "slug": "growth-log",
+    "title": "🛠️ 少年游未尽，我在折腾中成长",
+    "tags": [
+      "博客",
+      "网盘",
+      "评论组件",
+      "SMB",
+      "Astro",
+      "Cloudflare",
+      "Git",
+      "WordPress",
+      "Umami"
+    ],
+    "date": "2025-07-27T08:00",
+    "summary": "从零开始捣鼓博客与建站：搭博客、部署评论、配置 Cloudflare 和图床、用 Git 管理项目……这是我从小白到站长的完整技术成长记录。",
+    "cover": "/blogs/growth-log/cover.webp",
+    "hidden": false,
+    "category": "总结"
+  },
+  {
+    "slug": "sort",
+    "title": "🚀 Data Struct Sort",
+    "tags": [
+      "Data Struct",
+      "Sort"
+    ],
+    "date": "2025-07-25",
+    "summary": "数据结构中的排序算法介绍，包括快速排序、堆排序和归并排序的实现方法。",
+    "cover": "/blogs/sort/cover.jpg",
+    "hidden": false,
+    "category": "总结"
+  },
+  {
+    "slug": "picgo-github-imgbed",
+    "title": "📦 PicGo + GitHub 图床搭建指南",
+    "tags": [
+      "GitHub",
+      "ImgBed",
+      "PicGo"
+    ],
+    "date": "2025-07-22",
+    "summary": "PicGO 配合Github仓库：实现免费图床！！！",
+    "cover": "/blogs/picgo-github-imgbed/cover.webp",
+    "hidden": false,
+    "category": "教程"
+  },
+  {
+    "slug": "openlist-local",
+    "title": "🌟 OpenList本地部署（Windows）！",
+    "tags": [
+      "OpenList",
+      "网盘"
+    ],
+    "date": "2025-07-21",
+    "summary": "在本地电脑部署一个超级网盘集结器，当然也包含本机存储！",
+    "cover": "/blogs/openlist-local/cover.webp",
+    "hidden": false,
+    "category": "教程"
+  },
+  {
+    "slug": "data-mining",
+    "title": "🚀 数据挖掘（DataMing）",
+    "tags": [
+      "数据挖掘"
+    ],
+    "date": "2025-06-19",
+    "summary": "数据挖掘是从大量数据中提取有价值信息的过程，广泛应用于商业、科学和社会研究等领域。本文将介绍数据挖掘的基本概念、常用技术和应用场景。",
+    "cover": "/blogs/data-mining/cover.jpg",
+    "hidden": false,
+    "category": "总结"
+  },
+  {
+    "slug": "git-use",
+    "title": "Git使用教程",
+    "tags": [
+      "Git",
+      "GitHub"
+    ],
+    "date": "2025-06-17",
+    "summary": "git是一个分布式版本控制系统，广泛用于软件开发和其他版本控制任务。本文将介绍git的基本使用方法，包括安装、配置、常用命令等。",
+    "cover": "/blogs/git-use/cover.webp",
+    "hidden": false,
+    "category": "教程"
+  },
+  {
+    "slug": "sqoop",
+    "title": "🚀 Sqoop的导入导出",
+    "tags": [
+      "Sqoop"
+    ],
+    "date": "2025-06-15",
+    "summary": "Sqoop的导入导出命令的基本使用方法",
+    "cover": "/blogs/sqoop/cover.png",
+    "hidden": false,
+    "category": "总结"
+  },
+  {
+    "slug": "hadoop-hive-warehouse",
+    "title": "🚀 Hadoop & Hive 数据仓库",
+    "tags": [
+      "Hadoop",
+      "Hive",
+      "Warehouse"
+    ],
+    "date": "2025-06-14",
+    "summary": "Hadoop与Hive的基本概念、安装配置及使用方法。",
+    "cover": "/blogs/hadoop-hive-warehouse/cover.jpg",
+    "hidden": false,
+    "category": "总结"
   }
 ]
