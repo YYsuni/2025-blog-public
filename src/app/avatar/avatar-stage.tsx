@@ -106,58 +106,22 @@ const INTERACTIONS: Interaction[] = [
 const IDLE_LINE = '咕咕嘎嘎，我是凑企鹅，点点我或者摸摸头吧 🐧'
 const HEARTS = ['♡', '♥', '♡', '♥', '♡']
 
-/* ---------------- 咕咕嘎嘎音效（WebAudio 合成，无音频文件） ---------------- */
+/* ---------------- 咕咕嘎嘎音效（凑企鹅情绪叫声原声片段） ---------------- */
 
-let audioCtx: AudioContext | null = null
-
-function chirp(from: number, to: number, duration: number, delay: number, type: OscillatorType = 'sine', volume = 0.12) {
-	if (!audioCtx) audioCtx = new window.AudioContext()
-	const ctx = audioCtx
-	if (ctx.state === 'suspended') void ctx.resume()
-	const start = ctx.currentTime + delay
-	const osc = ctx.createOscillator()
-	const gain = ctx.createGain()
-	osc.type = type
-	osc.frequency.setValueAtTime(from, start)
-	osc.frequency.exponentialRampToValueAtTime(Math.max(to, 1), start + duration)
-	gain.gain.setValueAtTime(0, start)
-	gain.gain.linearRampToValueAtTime(volume, start + 0.015)
-	gain.gain.exponentialRampToValueAtTime(0.0001, start + duration)
-	osc.connect(gain).connect(ctx.destination)
-	osc.start(start)
-	osc.stop(start + duration + 0.02)
+/** 播放凑企鹅情绪叫声片段（开心/生气/忍无可忍/委屈/难过至极） */
+function playClip(name: string) {
+	const audio = new window.Audio(`/avatar/sounds/${name}.mp3`)
+	audio.volume = 0.9
+	void audio.play().catch(() => {})
 }
 
-/** 每个动作对应的叫声：咕咕（上扬短音）/ 嘎嘎（高音连叫）/ 咕噜（低柔连音） */
-const SOUNDS: Record<string, () => void> = {
-	greet: () => {
-		// 网上流行的咕咕嘎嘎原声（cute gugu gaga）
-		const audio = new window.Audio('/avatar/gugugaga.mp3')
-		audio.volume = 0.9
-		audio.play().catch(() => {
-			chirp(880, 1320, 0.14, 0)
-			chirp(1568, 2093, 0.18, 0.2, 'triangle', 0.14)
-		})
-	},
-	pet: () => {
-		chirp(523, 784, 0.22, 0, 'triangle', 0.09)
-		chirp(587, 880, 0.22, 0.24, 'triangle', 0.09)
-		chirp(659, 988, 0.3, 0.48, 'triangle', 0.09)
-	},
-	blink: () => {
-		chirp(1318, 1975, 0.1, 0)
-		chirp(2637, 2637, 0.08, 0.12, 'sine', 0.06)
-		chirp(1318, 1975, 0.1, 0.55)
-	},
-	shake: () => {
-		chirp(988, 587, 0.16, 0, 'triangle', 0.1)
-		chirp(988, 587, 0.16, 0.22, 'triangle', 0.1)
-		chirp(880, 523, 0.2, 0.44, 'triangle', 0.1)
-	},
-	poke: () => {
-		chirp(1975, 988, 0.12, 0, 'sine', 0.14)
-		chirp(1760, 880, 0.16, 0.18, 'sine', 0.12)
-	}
+/** 每个动作对应的叫声；戳得越多越生气：委屈 → 生气 → 忍无可忍 */
+const SOUNDS: Record<string, (count: number) => void> = {
+	greet: () => playClip('happy'),
+	pet: () => playClip('happy'),
+	blink: () => playClip('blink'),
+	shake: () => playClip('angry'),
+	poke: count => playClip(count % 3 === 0 ? 'wronged' : count % 3 === 1 ? 'angry' : 'furious')
 }
 
 export default function AvatarStage() {
@@ -220,7 +184,7 @@ export default function AvatarStage() {
 		setActiveId(item.id)
 		setAction({ item, key: Date.now() })
 		setShowHearts(Boolean(item.hearts))
-		if (soundOn) SOUNDS[item.id]?.()
+		if (soundOn) SOUNDS[item.id]?.(idx)
 
 		// 按节奏切换表情 / 三视图，最后回到正面待机
 		let elapsed = 0
