@@ -185,7 +185,7 @@ export default function SakuraSkyCanvas() {
 			className='theme-bg-kenburns pointer-events-none fixed inset-0 z-0 overflow-hidden'
 			style={{
 				backgroundImage:
-					'linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,240,246,0.32)), url(/themes/sakura-sky-bg.webp)',
+					'linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,240,246,0.14)), url(/themes/sakura-sky-bg.webp)',
 				backgroundSize: 'cover',
 				backgroundPosition: 'center'
 			}}>
