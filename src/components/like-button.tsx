@@ -5,7 +5,6 @@ import { Heart } from 'lucide-react'
 import clsx from 'clsx'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
-import { BLOG_SLUG_KEY } from '@/consts'
 
 type LikeButtonProps = {
 	slug?: string
@@ -13,10 +12,10 @@ type LikeButtonProps = {
 	delay?: number
 }
 
-const ENDPOINT = 'https://blog-liker.yysuni1001.workers.dev/api/like'
+// 自建点赞 Worker，代码在 workers/blog-liker/
+const ENDPOINT = 'https://blog-liker.xzzya03-7f9.workers.dev/api/like'
 
-export default function LikeButton({ slug = 'yysuni', delay, className }: LikeButtonProps) {
-	slug = BLOG_SLUG_KEY + slug
+export default function LikeButton({ slug = 'kobari', delay, className }: LikeButtonProps) {
 	const [liked, setLiked] = useState(false)
 	const [show, setShow] = useState(false)
 	const [justLiked, setJustLiked] = useState(false)

@@ -3,11 +3,10 @@ main = "src/index.js"
 compatibility_date = "2025-03-25"
 workers_dev = true
 
-# KV namespace 部署时创建后填入 id：
-#   wrangler kv namespace create LIKES
+# KV namespace: blog-liker-LIKES（已创建）
 [[kv_namespaces]]
 binding = "LIKES"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "cc4e7176e73141cf854f081b317bbfc2"
 
 [observability]
 enabled = true
