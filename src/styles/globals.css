@@ -1,9 +1,28 @@
 @import 'tailwindcss';
 @import 'katex/dist/katex.min.css';
-@import './theme.css';
+@import './themes/lotus-moonlight.css';
+@import './themes/monochrome-grid.css';
+@import './themes/bamboo-ink.css';
 @import './article.css';
 
 @plugin 'tailwindcss-animate';
+
+@theme {
+	--color-primary: #334f52;
+	--color-secondary: #7b888e;
+	--color-brand-secondary: #1fc9e7;
+	--color-bg: #eeeeee;
+	--color-border: #fff;
+	--color-brand: #35bfab;
+	--color-card: #ffffff66;
+	--color-article: #ffffffcc;
+
+	--font-averia: 'Averia Gruesa Libre', sans-serif;
+	--font-sans:
+		'PingFang SC', -apple-system, system-ui, 'Segoe UI', Roboto, Ubuntu, Cantarell, 'Noto Sans', sans-serif, BlinkMacSystemFont, 'Helvetica Neue',
+		'Hiragino Sans GB', 'Microsoft YaHei', Arial;
+}
+
 
 @utility scrollbar-none {
 	scrollbar-width: none;
@@ -175,4 +194,39 @@
 	.heartbeat {
 		animation: heartbeat-frame 0.8s ease-in-out;
 	}
+}
+
+/* Tiptap editor */
+.tiptap-editor {
+	outline: none;
+}
+
+.tiptap-editor:focus {
+	outline: none;
+}
+
+.tiptap-editor .ProseMirror-selectednode {
+	outline: none;
+}
+
+.tiptap-editor.prose h1 {
+	text-align: center;
+}
+
+.tiptap-editor.prose pre {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.tiptap-editor.prose pre code {
+	display: block;
+	white-space: inherit;
+}
+
+.tiptap-editor p.is-editor-empty:first-child::before {
+	color: var(--color-secondary, #a3a3a3);
+	content: attr(data-placeholder);
+	float: left;
+	height: 0;
+	pointer-events: none;
 }

@@ -1,7 +1,7 @@
 import { useCenterStore } from '@/hooks/use-center'
 import GithubSVG from '@/svgs/github.svg'
 import { ANIMATION_DELAY, CARD_SPACING } from '@/consts'
-import { useConfigStore } from './stores/config-store'
+import { useConfigStore } from '@/stores/config-store'
 import JuejinSVG from '@/svgs/juejin.svg'
 import EmailSVG from '@/svgs/email.svg'
 import XSVG from '@/svgs/x.svg'
@@ -11,9 +11,9 @@ import FacebookSVG from '@/svgs/facebook.svg'
 import TiktokSVG from '@/svgs/tiktok.svg'
 import InstagramSVG from '@/svgs/instagram.svg'
 import WeiboSVG from '@/svgs/weibo.svg'
-import XiaohongshuSVG from '@/svgs/小红书.svg'
-import ZhihuSVG from '@/svgs/知乎.svg'
-import BilibiliSVG from '@/svgs/哔哩哔哩.svg'
+import XiaohongshuSVG from '@/svgs/xiaohongshu.svg'
+import ZhihuSVG from '@/svgs/zhihu.svg'
+import BilibiliSVG from '@/svgs/bilibili.svg'
 import QqSVG from '@/svgs/qq.svg'
 import { motion, AnimatePresence } from 'motion/react'
 import { useEffect, useState, useMemo, useRef } from 'react'
@@ -150,7 +150,7 @@ export default function SocialButtons() {
 					{...commonProps}
 					className={`font-averia flex items-center gap-2 rounded-xl border bg-[#070707] text-xl text-white ${!hasLabel ? 'p-1.5' : 'px-3 py-1.5'}`}
 					style={{ boxShadow: ' inset 0 0 12px rgba(255, 255, 255, 0.4)' }}>
-					<Icon className={'size-8'} />
+					<Icon className='home-github size-8' />
 					{hasLabel && button.label}
 				</motion.a>
 			)
@@ -261,7 +261,7 @@ export default function SocialButtons() {
 	return (
 		<HomeDraggableLayer cardKey='socialButtons' x={x} y={y} width={styles.width} height={styles.height}>
 			<motion.div className='absolute max-sm:static' animate={{ left: x, top: y }} initial={{ left: x, top: y }}>
-				<div className='absolute top-0 left-0 flex flex-row-reverse items-center gap-3 max-sm:static' style={{ width: styles.width }}>
+				<div className='home-social absolute top-0 left-0 flex flex-row-reverse items-center gap-3 max-sm:static' style={{ width: styles.width }}>
 					{sortedButtons.map(button => renderButton(button))}
 				</div>
 			</motion.div>

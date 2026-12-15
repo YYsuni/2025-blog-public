@@ -4,7 +4,7 @@ import { useState, useRef, useEffect, useMemo } from 'react'
 import { createPortal } from 'react-dom'
 import Card from '@/components/card'
 import { useCenterStore } from '@/hooks/use-center'
-import { useConfigStore } from '../app/(home)/stores/config-store'
+import { useConfigStore } from '@/stores/config-store'
 import { CARD_SPACING } from '@/consts'
 import MusicSVG from '@/svgs/music.svg'
 import PlaySVG from '@/svgs/play.svg'
@@ -21,7 +21,7 @@ export default function MusicCard() {
 	const { maxSM } = useSize()
 	const pathname = usePathname()
 	const center = useCenterStore()
-	const { cardStyles, siteContent } = useConfigStore()
+	const { cardStyles } = useConfigStore()
 	const styles = cardStyles.musicCard
 	const hiCardStyles = cardStyles.hiCard
 	const clockCardStyles = cardStyles.clockCard
@@ -168,34 +168,18 @@ export default function MusicCard() {
 				x={x}
 				y={y}
 				className={clsx('flex items-center gap-3', !isHomePage || (maxSM && !portalNode) ? 'fixed z-50' : 'max-sm:static')}>
-				{siteContent.enableChristmas && (
-					<>
-						<img
-							src='/images/christmas/snow-10.webp'
-							alt='Christmas decoration'
-							className='pointer-events-none absolute'
-							style={{ width: 120, left: -8, top: -12, opacity: 0.8 }}
-						/>
-						<img
-							src='/images/christmas/snow-11.webp'
-							alt='Christmas decoration'
-							className='pointer-events-none absolute'
-							style={{ width: 80, right: -10, top: -12, opacity: 0.8 }}
-						/>
-					</>
-				)}
 
 				<MusicSVG className='h-8 w-8' />
 
 				<div className='flex-1'>
 					<div className='text-secondary text-sm'>Jane Doe</div>
 
-					<div className='mt-1 h-2 rounded-full bg-white/60'>
+					<div className='music-progress-track mt-1 h-2 rounded-full bg-white/60'>
 						<div className='bg-linear h-full rounded-full transition-all duration-300' style={{ width: `${progress}%` }} />
 					</div>
 				</div>
 
-				<button onClick={togglePlayPause} className='flex h-10 w-10 items-center justify-center rounded-full bg-white transition-opacity hover:opacity-80'>
+				<button onClick={togglePlayPause} className='music-play-btn flex h-10 w-10 items-center justify-center rounded-full bg-white transition-all hover:opacity-85'>
 					{isPlaying ? <Pause className='text-brand h-4 w-4' /> : <PlaySVG className='text-brand ml-1 h-4 w-4' />}
 				</button>
 			</Card>

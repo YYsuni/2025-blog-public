@@ -1,0 +1,53 @@
+html[data-theme='bamboo-ink'] :is(.article-like.heartbeat-container, .ink-scroll-top) {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	padding: 0;
+	border: none !important;
+	border-radius: 50%;
+	color: #214c3b;
+	background: #fcfaf0 url('/images/ink-ring.svg') center / contain no-repeat !important;
+	box-shadow: 0 2px 8px #1d382726 !important;
+	backdrop-filter: none;
+	cursor: pointer;
+	transition:
+		color 180ms,
+		background-color 180ms;
+
+	&:hover {
+		color: #133929;
+		background-color: #e4eddf !important;
+	}
+
+	&:focus-visible {
+		outline: 2px solid #285d49;
+		outline-offset: 4px;
+	}
+
+	& .heartbeat {
+		width: 22px;
+		height: 22px;
+		color: #ad4939;
+		fill: #f5e2d6;
+	}
+
+	& .heartbeat.fill-rose-400 {
+		fill: currentColor;
+	}
+}
+
+@media (width < 640px) {
+	.ink-scroll-top {
+		position: fixed;
+		z-index: 50;
+		right: 20px;
+		bottom: calc(28px + env(safe-area-inset-bottom));
+	}
+}
+
+@media (width >= 640px) and (height <= 740px) {
+	.ink-scroll-top {
+		margin-top: -8px;
+	}
+}

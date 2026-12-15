@@ -1,0 +1,135 @@
+/* ==========================================================================
+   绱犲ⅷ (Monochrome Grid) 鈥?Grayscale Precision Linework & Double Hairline Frame
+   ========================================================================== */
+html[data-theme='monochrome-grid'] .card:not(.heartbeat-container) {
+	border-radius: 6px !important;
+	border: 1px solid rgba(20, 22, 26, 0.24);
+	background: var(--color-card);
+	backdrop-filter: none;
+	box-shadow:
+		inset 0 0 0 4px #f6f7f9,
+		inset 0 0 0 5px rgba(20, 22, 26, 0.07),
+		0 2px 0 rgba(20, 22, 26, 0.08),
+		0 14px 28px -18px rgba(20, 22, 26, 0.16);
+	transition:
+		border-color 0.2s ease,
+		box-shadow 0.2s ease;
+}
+
+html[data-theme='monochrome-grid'] .card.squircle:not(.heartbeat-container) {
+	corner-shape: initial;
+	border-radius: 6px !important;
+}
+
+html[data-theme='monochrome-grid'] .card.static {
+	position: relative !important;
+}
+
+/* 4 precision 3x3px corner registration rivets inside the hairline frame */
+html[data-theme='monochrome-grid'] .card:not(.heartbeat-container)::before {
+	content: '';
+	position: absolute;
+	inset: 6px;
+	pointer-events: none;
+	background:
+		linear-gradient(rgba(20, 22, 26, 0.35), rgba(20, 22, 26, 0.35)) 0 0 / 3px 3px no-repeat,
+		linear-gradient(rgba(20, 22, 26, 0.35), rgba(20, 22, 26, 0.35)) 100% 0 / 3px 3px no-repeat,
+		linear-gradient(rgba(20, 22, 26, 0.35), rgba(20, 22, 26, 0.35)) 0 100% / 3px 3px no-repeat,
+		linear-gradient(rgba(20, 22, 26, 0.35), rgba(20, 22, 26, 0.35)) 100% 100% / 3px 3px no-repeat;
+	transition: opacity 0.2s ease;
+}
+
+html[data-theme='monochrome-grid'] .card:not(.heartbeat-container):hover {
+	border-color: rgba(20, 22, 26, 0.52);
+	box-shadow:
+		inset 0 0 0 4px #f6f7f9,
+		inset 0 0 0 5px rgba(20, 22, 26, 0.12),
+		0 3px 0 rgba(20, 22, 26, 0.12),
+		0 16px 32px -16px rgba(20, 22, 26, 0.22);
+}
+
+/* Monochrome circular like button & badge */
+html[data-theme='monochrome-grid'] .heartbeat-container {
+	border-radius: 9999px !important;
+	background: #f6f7f9 !important;
+	border: 1px solid rgba(20, 22, 26, 0.26) !important;
+	box-shadow:
+		inset 0 0 0 3px #f6f7f9,
+		inset 0 0 0 4px rgba(20, 22, 26, 0.08),
+		0 2px 0 rgba(20, 22, 26, 0.08) !important;
+}
+
+html[data-theme='monochrome-grid'] .like-count-badge {
+	background-color: #181b20 !important;
+	color: #f8f9fb !important;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Monochrome music card controls */
+html[data-theme='monochrome-grid'] .music-progress-track {
+	background-color: rgba(20, 22, 26, 0.1) !important;
+}
+
+html[data-theme='monochrome-grid'] .music-play-btn {
+	background-color: #ffffff !important;
+	border: 1px solid rgba(20, 22, 26, 0.24);
+	box-shadow: 0 1px 0 rgba(20, 22, 26, 0.1);
+}
+
+html[data-theme='monochrome-grid'] .music-play-btn:hover {
+	border-color: rgba(20, 22, 26, 0.5);
+	background-color: #f1f3f6 !important;
+}
+
+/* Monochrome Share & Bloggers filter pills */
+html[data-theme='monochrome-grid'] .filter-pill {
+	border-radius: 6px !important;
+	background-color: #f6f7f9;
+	border-color: rgba(20, 22, 26, 0.18);
+	color: #525b6b;
+}
+
+html[data-theme='monochrome-grid'] .filter-pill:hover {
+	border-color: rgba(20, 22, 26, 0.45);
+	color: #14161a;
+}
+
+html[data-theme='monochrome-grid'] .filter-pill-active {
+	background-color: #181b20 !important;
+	border-color: #181b20 !important;
+	color: #f8f9fb !important;
+}
+
+/* Monochrome brand button */
+html[data-theme='monochrome-grid'] .brand-btn {
+	border-radius: 6px;
+	background: #181b20;
+	color: #f8f9fb;
+	border: 1px solid #181b20;
+	box-shadow: 0 2px 0 rgba(20, 22, 26, 0.16);
+}
+
+html[data-theme='monochrome-grid'] .brand-btn:hover {
+	background: #2b303a;
+	border-color: #2b303a;
+}
+
+html[data-theme='monochrome-grid'] .art-card-img {
+	border-radius: 4px !important;
+}
+
+html[data-theme='monochrome-grid'] .hi-card-avatar {
+	border: 1px solid rgba(20, 22, 26, 0.18);
+	box-shadow: none !important;
+}
+
+html[data-theme='monochrome-grid'] .nav-card-avatar {
+	border: 1px solid rgba(20, 22, 26, 0.18);
+	box-shadow: none !important;
+}
+
+html[data-theme='monochrome-grid'] .nav-hover-pill {
+	border-radius: 5px !important;
+	background: rgba(20, 22, 26, 0.06) !important;
+	border: 1px solid rgba(20, 22, 26, 0.18) !important;
+}

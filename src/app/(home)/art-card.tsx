@@ -1,6 +1,6 @@
 import Card from '@/components/card'
 import { useCenterStore } from '@/hooks/use-center'
-import { useConfigStore } from './stores/config-store'
+import { useConfigStore } from '@/stores/config-store'
 import { CARD_SPACING } from '@/consts'
 import { useRouter } from 'next/navigation'
 import { HomeDraggableLayer } from './home-draggable-layer'
@@ -22,19 +22,9 @@ export default function ArtCard() {
 
 	return (
 		<HomeDraggableLayer cardKey='artCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card className='p-2 max-sm:static max-sm:translate-0' order={styles.order} width={styles.width} height={styles.height} x={x} y={y}>
-				{siteContent.enableChristmas && (
-					<>
-						<img
-							src='/images/christmas/snow-3.webp'
-							alt='Christmas decoration'
-							className='pointer-events-none absolute'
-							style={{ width: 160, right: -8, top: -16, opacity: 0.9 }}
-						/>
-					</>
-				)}
+			<Card className='home-art p-2 max-sm:static max-sm:translate-0' order={styles.order} width={styles.width} height={styles.height} x={x} y={y}>
 
-				<img onClick={() => router.push('/pictures')} src={artUrl} alt='wall art' className='h-full w-full rounded-[32px] object-cover' />
+				<img onClick={() => router.push('/pictures')} src={artUrl} alt='wall art' className='art-card-img h-full w-full rounded-[32px] object-cover' />
 			</Card>
 		</HomeDraggableLayer>
 	)

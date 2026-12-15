@@ -1,0 +1,245 @@
+/* ==========================================================================
+   澧ㄧ (Bamboo & Ink) 鈥?Embedded Xuan-Paper Frame, Bamboo Node Accent & Cinnabar Seal
+   Paired with the swaying bamboo grove & sumi-e drooping branch canvas.
+   ========================================================================== */
+@keyframes bamboo-sway {
+	0%,
+	100% {
+		transform: skewX(-0.55deg);
+	}
+	45% {
+		transform: skewX(0.7deg);
+	}
+	72% {
+		transform: skewX(0.12deg);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.bamboo-edge {
+		transform-origin: center bottom;
+		animation: bamboo-sway 11s ease-in-out infinite;
+	}
+	.bamboo-canopy {
+		transform-origin: right top;
+		animation: bamboo-sway 8s ease-in-out -3s infinite reverse;
+	}
+}
+
+html[data-theme='bamboo-ink'] main :is(h1, h2, .article-title) {
+	font-family: 'Songti SC', 'STSong', 'Noto Serif CJK SC', SimSun, serif;
+	letter-spacing: 0.05em;
+}
+
+html[data-theme='bamboo-ink'] ::selection {
+	background: #c5daca;
+	color: #17352a;
+}
+
+html[data-theme='bamboo-ink'] .card.bg-article:not(.heartbeat-container) {
+	background: var(--color-article);
+}
+
+html[data-theme='bamboo-ink'] .article-title::after {
+	content: '';
+	display: block;
+	width: 96px;
+	height: 6px;
+	margin: 16px auto 0;
+	background:
+		linear-gradient(#a74732 0 0) center / 6px 6px no-repeat,
+		linear-gradient(90deg, transparent, #658473 38%, transparent 38% 62%, #658473 62%, transparent) center / 100% 1px no-repeat;
+}
+
+html[data-theme='bamboo-ink'] .prose blockquote {
+	border-inline-start: 2px solid var(--color-brand);
+	background: rgba(79, 116, 88, 0.06);
+	padding: 0.5em 1em;
+}
+
+html[data-theme='bamboo-ink'] .card:not(.heartbeat-container) {
+	border-radius: 3px !important;
+	border: 1px solid rgba(31, 40, 35, 0.18);
+	background: linear-gradient(115deg, #fffef84d, transparent 60%, #92ac9014), var(--color-card);
+	backdrop-filter: none;
+	box-shadow:
+		0 5px 18px #273e3010,
+		inset 0 0 0 3px #fffdf64d !important;
+	transition:
+		border-color 0.25s ease,
+		background-color 0.25s ease;
+}
+
+html[data-theme='bamboo-ink'] .card.squircle:not(.heartbeat-container) {
+	corner-shape: initial;
+	border-radius: 3px !important;
+}
+
+html[data-theme='bamboo-ink'] .card.static {
+	position: relative !important;
+}
+
+/* Delicate Chinese double-line corner ticks + cinnabar seal mark at top-right */
+html[data-theme='bamboo-ink'] .card:not(.heartbeat-container)::before {
+	content: '';
+	position: absolute;
+	inset: 4px;
+	pointer-events: none;
+	background:
+		/* Subtle cinnabar red seal dot at top-right */
+		linear-gradient(rgba(184, 74, 57, 0.72), rgba(184, 74, 57, 0.72)) calc(100% - 2px) 2px / 4px 4px no-repeat,
+		/* Delicate ink corner ticks */ linear-gradient(to right, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 0 0 / 100% 1px no-repeat,
+		linear-gradient(to bottom, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 0 0 / 1px 100% no-repeat,
+		linear-gradient(to left, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 100% 100% / 100% 1px no-repeat,
+		linear-gradient(to top, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 100% 100% / 1px 100% no-repeat;
+	opacity: 0.8;
+	transition: opacity 0.25s ease;
+}
+
+/* Left bamboo-joint hairline ornament */
+html[data-theme='bamboo-ink'] .card:not(.heartbeat-container)::after {
+	content: '';
+	position: absolute;
+	left: -1px;
+	top: 18px;
+	bottom: 18px;
+	width: 2px;
+	pointer-events: none;
+	background: linear-gradient(
+		to bottom,
+		rgba(62, 123, 94, 0.5) 0%,
+		rgba(62, 123, 94, 0.5) 46%,
+		transparent 46%,
+		transparent 54%,
+		rgba(62, 123, 94, 0.5) 54%,
+		rgba(62, 123, 94, 0.5) 100%
+	);
+	opacity: 0.6;
+	transition: opacity 0.25s ease;
+}
+
+html[data-theme='bamboo-ink'] .card:not(.heartbeat-container):not(article):not(.bg-article):hover {
+	border-color: rgba(55, 107, 82, 0.36);
+}
+
+html[data-theme='bamboo-ink'] .card:not(.heartbeat-container):not(article):not(.bg-article):hover::before,
+html[data-theme='bamboo-ink'] .card:not(.heartbeat-container):not(article):not(.bg-article):hover::after {
+	opacity: 0.95;
+}
+
+/* Quiet celadon circular like button */
+html[data-theme='bamboo-ink'] .heartbeat-container {
+	border-radius: 9999px !important;
+	background: rgba(252, 253, 251, 0.85) !important;
+	border: 1px solid rgba(62, 123, 94, 0.28) !important;
+	box-shadow: none !important;
+}
+
+html[data-theme='bamboo-ink'] .like-count-badge {
+	background-color: #3e7b5e !important;
+	color: #fafbf9 !important;
+	box-shadow: none !important;
+}
+
+/* Bamboo-ink music controls */
+html[data-theme='bamboo-ink'] .music-progress-track {
+	background-color: rgba(62, 123, 94, 0.12) !important;
+}
+
+html[data-theme='bamboo-ink'] .music-play-btn {
+	background-color: rgba(252, 253, 251, 0.9) !important;
+	border: 1px solid rgba(62, 123, 94, 0.32);
+	box-shadow: none;
+}
+
+html[data-theme='bamboo-ink'] .music-play-btn:hover {
+	background-color: rgba(136, 196, 168, 0.16) !important;
+	border-color: #3e7b5e;
+}
+
+/* Share & Bloggers filter pills */
+html[data-theme='bamboo-ink'] .filter-pill {
+	border-radius: 2px !important;
+	background-color: rgba(252, 253, 251, 0.78);
+	border-color: rgba(62, 123, 94, 0.22);
+	color: var(--color-secondary);
+}
+
+html[data-theme='bamboo-ink'] .filter-pill:hover {
+	border-color: rgba(62, 123, 94, 0.55);
+	color: #1e2924;
+}
+
+html[data-theme='bamboo-ink'] .filter-pill-active {
+	background-color: #3e7b5e !important;
+	border-color: #3e7b5e !important;
+	color: #fafbf9 !important;
+	box-shadow: none !important;
+}
+
+/* Bamboo-ink brand button */
+html[data-theme='bamboo-ink'] .brand-btn {
+	border-radius: 3px;
+	background: #3e7b5e;
+	color: #fafbf9;
+	border: 1px solid #3e7b5e;
+	box-shadow: none;
+}
+
+html[data-theme='bamboo-ink'] .brand-btn:hover {
+	background: #2f634a;
+	border-color: #2f634a;
+}
+
+html[data-theme='bamboo-ink'] .art-card-img {
+	border-radius: 6px !important;
+}
+
+/* Chinese matted album-leaf (鏂楁柟鍐岄〉) framing for HiCard avatar in bamboo-ink */
+html[data-theme='bamboo-ink'] .hi-card-avatar-frame {
+	padding: 6px;
+	border-radius: 10px;
+	background: #f0f1ea;
+	border: 1px solid rgba(55, 107, 82, 0.32);
+	box-shadow:
+		inset 0 0 0 1px rgba(255, 255, 255, 0.65),
+		0 1px 0 rgba(30, 39, 34, 0.06);
+	transition: border-color 0.25s ease;
+}
+
+html[data-theme='bamboo-ink'] .hi-card-avatar-frame::after {
+	content: '';
+	position: absolute;
+	right: 3px;
+	bottom: 3px;
+	width: 7px;
+	height: 7px;
+	border-radius: 1px;
+	background: rgba(184, 74, 57, 0.85);
+	box-shadow: 0 0 0 1.5px #f0f1ea;
+	pointer-events: none;
+}
+
+html[data-theme='bamboo-ink'] .hi-card-avatar-frame:hover {
+	border-color: rgba(55, 107, 82, 0.58);
+}
+
+html[data-theme='bamboo-ink'] .hi-card-avatar {
+	border-radius: 6px !important;
+	border: 1px solid rgba(55, 107, 82, 0.18);
+	box-shadow: none !important;
+}
+
+html[data-theme='bamboo-ink'] .nav-card-avatar {
+	border-radius: 8px !important;
+	padding: 2px;
+	background: #f0f1ea;
+	border: 1px solid rgba(55, 107, 82, 0.3);
+	box-shadow: none !important;
+}
+
+html[data-theme='bamboo-ink'] .nav-hover-pill {
+	border-radius: 3px !important;
+	background: rgba(55, 107, 82, 0.1) !important;
+	border: 1px solid rgba(55, 107, 82, 0.28) !important;
+}

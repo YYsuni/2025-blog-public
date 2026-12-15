@@ -1,6 +1,6 @@
 import { useCenterStore } from '@/hooks/use-center'
 import Card from '@/components/card'
-import { useConfigStore } from './stores/config-store'
+import { getAvatarUrl, useConfigStore } from '@/stores/config-store'
 import { HomeDraggableLayer } from './home-draggable-layer'
 import Link from 'next/link'
 
@@ -30,25 +30,9 @@ export default function HiCard() {
 
 	return (
 		<HomeDraggableLayer cardKey='hiCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='relative text-center max-sm:static max-sm:translate-0'>
-				{siteContent.enableChristmas && (
-					<>
-						<img
-							src='/images/christmas/snow-1.webp'
-							alt='Christmas decoration'
-							className='pointer-events-none absolute'
-							style={{ width: 180, left: -20, top: -25, opacity: 0.9 }}
-						/>
-						<img
-							src='/images/christmas/snow-2.webp'
-							alt='Christmas decoration'
-							className='pointer-events-none absolute'
-							style={{ width: 160, bottom: -12, right: -8, opacity: 0.9 }}
-						/>
-					</>
-				)}
-				<Link href='/live2d'>
-					<img src='/images/avatar.png' className='mx-auto rounded-full' style={{ width: 120, height: 120, boxShadow: ' 0 16px 32px -5px #E2D9CE' }} />
+			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-profile relative text-center max-sm:static max-sm:translate-0'>
+				<Link href='/avatar' className='hi-card-avatar-frame relative mx-auto inline-block'>
+					<img src={getAvatarUrl(siteContent)} alt='avatar' className='hi-card-avatar mx-auto rounded-full object-cover' style={{ width: 120, height: 120, boxShadow: ' 0 16px 32px -5px #E2D9CE' }} />
 				</Link>
 				<h1 className='font-averia mt-3 text-2xl'>
 					{greeting} <br /> I'm <span className='text-linear text-[32px]'>{username}</span> , Nice to <br /> meet you!

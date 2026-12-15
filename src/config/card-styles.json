@@ -89,14 +89,6 @@
 		"offsetY": null,
 		"enabled": true
 	},
-	"hatCard": {
-		"width": 70,
-		"height": 88,
-		"order": 10,
-		"offsetX": -43,
-		"offsetY": -146,
-		"enabled": true
-	},
 	"beianCard": {
 		"width": 200,
 		"height": 60,

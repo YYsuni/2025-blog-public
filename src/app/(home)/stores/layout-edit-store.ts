@@ -1,7 +1,7 @@
 'use client'
 
 import { create } from 'zustand'
-import { useConfigStore, type CardStyles } from './config-store'
+import { useConfigStore, type CardStyles } from '@/stores/config-store'
 
 type CardKey = keyof CardStyles
 

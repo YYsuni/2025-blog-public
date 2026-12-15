@@ -62,6 +62,10 @@
 		{
 			"id": "ab0178df6c6fcb10",
 			"url": "/images/art/ab0178df6c6fcb10.jpg"
+		},
+		{
+			"id": "bamboo-ink",
+			"url": "/images/art/bamboo-ink.jpg"
 		}
 	],
 	"currentArtImageId": "2df44155a1a8a5ab",
@@ -115,11 +119,9 @@
 	"isCachePem": false,
 	"hideEditButton": false,
 	"enableCategories": true,
-	"currentHatIndex": 12,
-	"hatFlipped": true,
-	"enableChristmas": true,
 	"beian": {
 		"text": "",
 		"link": ""
-	}
+	},
+	"themeId": "bamboo-ink"
 }

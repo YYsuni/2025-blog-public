@@ -73,7 +73,8 @@
 		"url": "https://enpitsulin.xyz/",
 		"avatar": "https://enpitsulin.dev/images/avatar.webp",
 		"description": "很简洁的blog网站，像 nanda。只不过很久没内容了。他现在的头像一时让我想不起他是谁了，突然发现它过去可爱头像，我想起来这家伙了。",
-		"stars": 2
+		"stars": 2,
+		"status": "disconnected"
 	},
 	{
 		"name": "Innei 静かな森",
@@ -231,13 +232,6 @@
 		"stars": 3
 	},
 	{
-		"name": "ElysiumStack",
-		"avatar": "https://www.elysium-stack.cn/upload/b4136969-e1a1-44b9-833f-36e54392f018.png",
-		"url": "https://www.elysium-stack.cn/",
-		"description": "UI 设计师 blogger，少见，blog 设计的很棒。一股游戏感铺面而来，25 年开始的内容。",
-		"stars": 3
-	},
-	{
 		"name": "十玖八柒",
 		"avatar": "https://ahzoo.cn/img/avatar.webp",
 		"url": "https://blog.ahzoo.cn/",
@@ -265,5 +259,33 @@
 		"url": "https://blog.dumogu.top/",
 		"description": "前端开发，页面小巧，结构简单，寻常记录",
 		"stars": 3
+	},
+	{
+		"name": "陈梓聪",
+		"avatar": "https://avatars.githubusercontent.com/u/47730755?v=4",
+		"url": "https://leoku.dev/zh/me",
+		"description": "v2ex 发现的人，并不发blog，但是个人网站很好看，一眼过去，很难不称赞。开源的 V2EX_Polish 确实很好用。",
+		"stars": 4
+	},
+	{
+		"name": "haoqi.design",
+		"avatar": "https://haoqi.design/apple-icon.png?apple-icon.179f0bdd.png",
+		"url": "https://haoqi.design/",
+		"description": "设计的很棒的个人网站",
+		"stars": 5
+	},
+	{
+		"name": "Bakai",
+		"avatar": "https://www.bakai.me/favicon.ico",
+		"url": "https://www.bakai.me/",
+		"description": "还在就读的设计师，它的 Lab 还是值得看看的",
+		"stars": 3
+	},
+	{
+		"name": "Yu Yoshimuta",
+		"avatar": "/images/blogger/ea2c4d167f669b68.webp",
+		"url": "https://yuyoshimuta.com/",
+		"description": "几何体设计的语言艺术",
+		"stars": 4
 	}
 ]

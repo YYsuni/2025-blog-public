@@ -5,19 +5,32 @@ import { motion } from 'motion/react'
 import { toast } from 'sonner'
 import { DialogModal } from '@/components/dialog-modal'
 import { useAuthStore } from '@/hooks/use-auth'
-import { useConfigStore } from '../stores/config-store'
+import { getActiveThemeId, useConfigStore } from '@/stores/config-store'
+import { applyThemeToDocument, getThemePreset } from '@/config/themes'
 import { pushSiteContent } from '../services/push-site-content'
-import type { SiteContent, CardStyles } from '../stores/config-store'
-import { SiteSettings, type FileItem, type ArtImageUploads, type BackgroundImageUploads, type SocialButtonImageUploads } from './site-settings'
-import { ColorConfig } from './color-config'
+import type { SiteContent, CardStyles } from '@/stores/config-store'
+import {
+	ArtImagesSection,
+	BackgroundImagesSection,
+	BeianForm,
+	FaviconAvatarUpload,
+	SiteMetaForm,
+	SocialButtonsSection,
+	type ArtImageUploads,
+	type BackgroundImageUploads,
+	type FileItem,
+	type SocialButtonImageUploads
+} from './site-settings'
+import { ThemeGallery } from './theme-gallery'
 import { HomeLayout } from './home-layout'
+import { PreferencesSection } from './preferences-section'
+import { DARK_SETTINGS_VARS, LIGHT_SETTINGS_VARS, NAV_SECTIONS, revokeUploadUrls, type SectionId } from './constants'
+import { cn } from '@/lib/utils'
 
 interface ConfigDialogProps {
 	open: boolean
 	onClose: () => void
 }
-
-type TabType = 'site' | 'color' | 'layout'
 
 export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 	const { isAuth, setPrivateKey } = useAuthStore()
@@ -27,13 +40,21 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 	const [originalData, setOriginalData] = useState<SiteContent>(siteContent)
 	const [originalCardStyles, setOriginalCardStyles] = useState<CardStyles>(cardStyles)
 	const [isSaving, setIsSaving] = useState(false)
-	const [activeTab, setActiveTab] = useState<TabType>('site')
+	const [activeSection, setActiveSection] = useState<SectionId>('profile')
 	const keyInputRef = useRef<HTMLInputElement>(null)
 	const [faviconItem, setFaviconItem] = useState<FileItem | null>(null)
 	const [avatarItem, setAvatarItem] = useState<FileItem | null>(null)
 	const [artImageUploads, setArtImageUploads] = useState<ArtImageUploads>({})
 	const [backgroundImageUploads, setBackgroundImageUploads] = useState<BackgroundImageUploads>({})
 	const [socialButtonImageUploads, setSocialButtonImageUploads] = useState<SocialButtonImageUploads>({})
+
+	const resetUploadState = () => {
+		setFaviconItem(null)
+		setAvatarItem(null)
+		setArtImageUploads({})
+		setBackgroundImageUploads({})
+		setSocialButtonImageUploads({})
+	}
 
 	useEffect(() => {
 		if (open) {
@@ -43,39 +64,14 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 			setCardStylesData(currentCardStyles)
 			setOriginalData(current)
 			setOriginalCardStyles(currentCardStyles)
-			setFaviconItem(null)
-			setAvatarItem(null)
-			setArtImageUploads({})
-			setBackgroundImageUploads({})
-			setSocialButtonImageUploads({})
-			setActiveTab('site')
+			resetUploadState()
+			setActiveSection('profile')
 		}
 	}, [open, siteContent, cardStyles])
 
 	useEffect(() => {
 		return () => {
-			// Clean up preview URLs on unmount
-			if (faviconItem?.type === 'file') {
-				URL.revokeObjectURL(faviconItem.previewUrl)
-			}
-			if (avatarItem?.type === 'file') {
-				URL.revokeObjectURL(avatarItem.previewUrl)
-			}
-			Object.values(artImageUploads).forEach(item => {
-				if (item.type === 'file') {
-					URL.revokeObjectURL(item.previewUrl)
-				}
-			})
-			Object.values(backgroundImageUploads).forEach(item => {
-				if (item.type === 'file') {
-					URL.revokeObjectURL(item.previewUrl)
-				}
-			})
-			Object.values(socialButtonImageUploads).forEach(item => {
-				if (item.type === 'file') {
-					URL.revokeObjectURL(item.previewUrl)
-				}
-			})
+			revokeUploadUrls(faviconItem, avatarItem, artImageUploads, backgroundImageUploads, socialButtonImageUploads)
 		}
 	}, [faviconItem, avatarItem, artImageUploads, backgroundImageUploads, socialButtonImageUploads])
 
@@ -101,18 +97,22 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 	const handleSave = async () => {
 		setIsSaving(true)
 		try {
-			// Calculate removed art images so that we can delete files in repo
 			const originalArtImages = originalData.artImages ?? []
 			const currentArtImages = formData.artImages ?? []
 			const removedArtImages = originalArtImages.filter(orig => !currentArtImages.some(current => current.id === orig.id))
 
-			// Calculate removed background images
 			const originalBackgroundImages = originalData.backgroundImages ?? []
 			const currentBackgroundImages = formData.backgroundImages ?? []
 			const removedBackgroundImages = originalBackgroundImages.filter(orig => !currentBackgroundImages.some(current => current.id === orig.id))
 
+			const nextFormData: SiteContent = {
+				...formData,
+				...(avatarItem ? { avatarVersion: Date.now() } : {}),
+				...(faviconItem ? { faviconVersion: Date.now() } : {})
+			}
+
 			await pushSiteContent(
-				formData,
+				nextFormData,
 				cardStylesData,
 				faviconItem,
 				avatarItem,
@@ -122,14 +122,14 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				removedBackgroundImages,
 				socialButtonImageUploads
 			)
-			setSiteContent(formData)
+			setSiteContent(nextFormData)
 			setCardStyles(cardStylesData)
-			updateThemeVariables(formData.theme)
-			setFaviconItem(null)
-			setAvatarItem(null)
-			setArtImageUploads({})
-			setBackgroundImageUploads({})
-			setSocialButtonImageUploads({})
+			applyThemeToDocument(getActiveThemeId(nextFormData))
+			if (typeof document !== 'undefined' && nextFormData.faviconVersion) {
+				const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
+				if (link) link.href = `/favicon.png?v=${nextFormData.faviconVersion}`
+			}
+			resetUploadState()
 			onClose()
 		} catch (error: any) {
 			console.error('Failed to save:', error)
@@ -140,33 +140,10 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 	}
 
 	const handleCancel = () => {
-		// Clean up preview URLs
-		if (faviconItem?.type === 'file') {
-			URL.revokeObjectURL(faviconItem.previewUrl)
-		}
-		if (avatarItem?.type === 'file') {
-			URL.revokeObjectURL(avatarItem.previewUrl)
-		}
-		Object.values(artImageUploads).forEach(item => {
-			if (item.type === 'file') {
-				URL.revokeObjectURL(item.previewUrl)
-			}
-		})
-		Object.values(backgroundImageUploads).forEach(item => {
-			if (item.type === 'file') {
-				URL.revokeObjectURL(item.previewUrl)
-			}
-		})
-		Object.values(socialButtonImageUploads).forEach(item => {
-			if (item.type === 'file') {
-				URL.revokeObjectURL(item.previewUrl)
-			}
-		})
-		// Restore to the state when dialog was opened
+		revokeUploadUrls(faviconItem, avatarItem, artImageUploads, backgroundImageUploads, socialButtonImageUploads)
 		setSiteContent(originalData)
 		setCardStyles(originalCardStyles)
 		regenerateBubbles()
-		// Restore document title and meta if they were changed by preview
 		if (typeof document !== 'undefined') {
 			document.title = originalData.meta.title
 			const metaDescription = document.querySelector('meta[name="description"]')
@@ -174,39 +151,16 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				metaDescription.setAttribute('content', originalData.meta.description)
 			}
 		}
-		updateThemeVariables(originalData.theme)
-		setFaviconItem(null)
-		setAvatarItem(null)
-		setArtImageUploads({})
-		setBackgroundImageUploads({})
-		setSocialButtonImageUploads({})
+		applyThemeToDocument(getActiveThemeId(originalData))
+		resetUploadState()
 		onClose()
 	}
 
-	const updateThemeVariables = (theme?: SiteContent['theme']) => {
-		if (typeof document === 'undefined' || !theme) return
-
-		const { colorBrand, colorBrandSecondary, colorPrimary, colorSecondary, colorBg, colorBorder, colorCard, colorArticle } = theme
-
-		const root = document.documentElement
-
-		if (colorBrand) root.style.setProperty('--color-brand', colorBrand)
-		if (colorBrandSecondary) root.style.setProperty('--color-brand-secondary', colorBrandSecondary)
-		if (colorPrimary) root.style.setProperty('--color-primary', colorPrimary)
-		if (colorSecondary) root.style.setProperty('--color-secondary', colorSecondary)
-		if (colorBg) root.style.setProperty('--color-bg', colorBg)
-		if (colorBorder) root.style.setProperty('--color-border', colorBorder)
-		if (colorCard) root.style.setProperty('--color-card', colorCard)
-		if (colorArticle) root.style.setProperty('--color-article', colorArticle)
-	}
-
 	const handlePreview = () => {
-		console.log('formData', formData)
 		setSiteContent(formData)
 		setCardStyles(cardStylesData)
 		regenerateBubbles()
 
-		// Update document title
 		if (typeof document !== 'undefined') {
 			document.title = formData.meta.title
 			const metaDescription = document.querySelector('meta[name="description"]')
@@ -214,18 +168,13 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				metaDescription.setAttribute('content', formData.meta.description)
 			}
 		}
-		updateThemeVariables(formData.theme)
-
+		applyThemeToDocument(getActiveThemeId(formData))
 		onClose()
 	}
 
-	const buttonText = isAuth ? '保存' : '导入密钥'
-
-	const tabs: { id: TabType; label: string }[] = [
-		{ id: 'site', label: '网站设置' },
-		{ id: 'color', label: '色彩配置' },
-		{ id: 'layout', label: '首页布局' }
-	]
+	const currentMeta = NAV_SECTIONS.find(s => s.id === activeSection) || NAV_SECTIONS[0]
+	const isDarkSettings = Boolean(getThemePreset(getActiveThemeId(formData)).isDark)
+	const buttonText = isAuth ? '保存更改' : '导入密钥并保存'
 
 	return (
 		<>
@@ -241,62 +190,149 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				}}
 			/>
 
-			<DialogModal open={open} onClose={handleCancel} className='card scrollbar-none max-h-[90vh] min-h-[600px] w-[640px] overflow-y-auto'>
-				<div className='mb-6 flex items-center justify-between'>
-					<div className='flex gap-1'>
-						{tabs.map(tab => (
-							<button
-								key={tab.id}
-								onClick={() => setActiveTab(tab.id)}
-								className={`relative px-4 py-2 text-sm font-medium transition-colors ${
-									activeTab === tab.id ? 'text-brand' : 'text-secondary hover:text-primary'
-								}`}>
-								{tab.label}
-								{activeTab === tab.id && <div className='bg-brand absolute right-0 bottom-0 left-0 h-0.5' />}
-							</button>
-						))}
+			<DialogModal
+				open={open}
+				onClose={handleCancel}
+				style={isDarkSettings ? DARK_SETTINGS_VARS : LIGHT_SETTINGS_VARS}
+				className={cn(
+					'static! flex h-[82vh] max-h-[760px] w-[840px] max-w-[94vw] flex-col overflow-hidden rounded-[24px] border font-sans antialiased shadow-2xl md:flex-row',
+					isDarkSettings
+						? 'settings-dark border-sky-400/25 bg-[#102d39] text-[#f5f4e7]'
+						: 'border-slate-200/90 bg-[#f8fafc] text-[#0f172a]'
+				)}>
+				{/* Left sidebar rail */}
+				<aside className='flex shrink-0 flex-row gap-1 overflow-x-auto border-b border-slate-200/80 bg-[#eff3f7] p-3 md:w-[196px] md:flex-col md:border-r md:border-b-0 md:p-4'>
+					<div className='mb-3 hidden px-2.5 pt-1 md:block'>
+						<div className='text-primary text-sm font-semibold'>站点配置</div>
+						<div className='mt-0.5 text-[11px] text-slate-500'>外观与偏好设置</div>
 					</div>
-					<div className='flex gap-3'>
-						<motion.button
-							whileHover={{ scale: 1.05 }}
-							whileTap={{ scale: 0.95 }}
-							onClick={handlePreview}
-							className='bg-card rounded-xl border px-6 py-2 text-sm'>
-							预览
-						</motion.button>
-						<motion.button
-							whileHover={{ scale: 1.05 }}
-							whileTap={{ scale: 0.95 }}
-							onClick={handleCancel}
-							disabled={isSaving}
-							className='bg-card rounded-xl border px-6 py-2 text-sm'>
-							取消
-						</motion.button>
-						<motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={handleSaveClick} disabled={isSaving} className='brand-btn px-6'>
-							{isSaving ? '保存中...' : buttonText}
-						</motion.button>
-					</div>
-				</div>
 
-				<div className='min-h-[200px]'>
-					{activeTab === 'site' && (
-						<SiteSettings
-							formData={formData}
-							setFormData={setFormData}
-							faviconItem={faviconItem}
-							setFaviconItem={setFaviconItem}
-							avatarItem={avatarItem}
-							setAvatarItem={setAvatarItem}
-							artImageUploads={artImageUploads}
-							setArtImageUploads={setArtImageUploads}
-							backgroundImageUploads={backgroundImageUploads}
-							setBackgroundImageUploads={setBackgroundImageUploads}
-							socialButtonImageUploads={socialButtonImageUploads}
-							setSocialButtonImageUploads={setSocialButtonImageUploads}
-						/>
-					)}
-					{activeTab === 'color' && <ColorConfig formData={formData} setFormData={setFormData} />}
-					{activeTab === 'layout' && <HomeLayout cardStylesData={cardStylesData} setCardStylesData={setCardStylesData} onClose={onClose} />}
+					<nav className='flex flex-row gap-1 md:flex-col'>
+						{NAV_SECTIONS.map(sec => {
+							const Icon = sec.icon
+							const isActive = activeSection === sec.id
+							return (
+								<button
+									key={sec.id}
+									type='button'
+									onClick={() => setActiveSection(sec.id)}
+									className={cn(
+										'relative flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium transition-colors md:text-[13px]',
+										isActive ? 'text-primary' : 'text-slate-600 hover:bg-slate-200/55 hover:text-slate-900'
+									)}>
+									{isActive && (
+										<motion.div
+											layoutId='config-sidebar-active'
+											transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+											className='absolute inset-0 rounded-xl bg-white shadow-[0_1px_3px_rgba(15,23,42,0.08)]'
+										/>
+									)}
+									<Icon className={cn('relative z-10 h-4 w-4 shrink-0', isActive ? 'text-brand' : 'text-slate-400')} />
+									<span className='relative z-10 whitespace-nowrap'>{sec.label}</span>
+								</button>
+							)
+						})}
+					</nav>
+				</aside>
+
+				{/* Right content area */}
+				<div className='flex min-h-0 flex-1 flex-col bg-[#f8fafc]'>
+					{/* Section header */}
+					<div className='shrink-0 border-b border-slate-200/75 bg-white/70 px-6 py-4 backdrop-blur-sm'>
+						<h2 className='text-primary text-base font-semibold'>{currentMeta.title}</h2>
+						<p className='mt-0.5 text-xs text-slate-500'>{currentMeta.desc}</p>
+					</div>
+
+					{/* Scrollable canvas */}
+					<div className='scrollbar-none min-h-0 flex-1 overflow-y-auto px-6 py-5'>
+						{activeSection === 'profile' && (
+							<div className='space-y-4'>
+								<FaviconAvatarUpload
+									faviconItem={faviconItem}
+									setFaviconItem={setFaviconItem}
+									avatarItem={avatarItem}
+									setAvatarItem={setAvatarItem}
+								/>
+
+								<div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.02)]'>
+									<div className='mb-3 text-sm font-semibold text-slate-900'>站点信息</div>
+									<SiteMetaForm formData={formData} setFormData={setFormData} />
+								</div>
+
+								<div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.02)]'>
+									<div className='mb-3 text-sm font-semibold text-slate-900'>备案信息（可选）</div>
+									<BeianForm formData={formData} setFormData={setFormData} />
+								</div>
+							</div>
+						)}
+
+						{activeSection === 'media' && (
+							<div className='space-y-4'>
+								<div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.02)]'>
+									<ArtImagesSection
+										formData={formData}
+										setFormData={setFormData}
+										artImageUploads={artImageUploads}
+										setArtImageUploads={setArtImageUploads}
+									/>
+								</div>
+								<div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.02)]'>
+									<BackgroundImagesSection
+										formData={formData}
+										setFormData={setFormData}
+										backgroundImageUploads={backgroundImageUploads}
+										setBackgroundImageUploads={setBackgroundImageUploads}
+									/>
+								</div>
+							</div>
+						)}
+
+						{activeSection === 'social' && (
+							<div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.02)]'>
+								<SocialButtonsSection
+									formData={formData}
+									setFormData={setFormData}
+									socialButtonImageUploads={socialButtonImageUploads}
+									setSocialButtonImageUploads={setSocialButtonImageUploads}
+								/>
+							</div>
+						)}
+
+						{activeSection === 'color' && <ThemeGallery formData={formData} setFormData={setFormData} />}
+
+						{activeSection === 'layout' && (
+							<HomeLayout cardStylesData={cardStylesData} setCardStylesData={setCardStylesData} onClose={onClose} />
+						)}
+
+						{activeSection === 'preferences' && <PreferencesSection formData={formData} setFormData={setFormData} />}
+					</div>
+
+					{/* Sticky footer action bar */}
+					<div className='flex shrink-0 items-center justify-between gap-3 border-t border-slate-200/75 bg-white/85 px-6 py-3.5 backdrop-blur-sm'>
+						<button
+							type='button'
+							onClick={handlePreview}
+							className='rounded-xl border border-slate-200 bg-white px-4 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50'>
+							实时预览
+						</button>
+
+						<div className='flex items-center gap-2'>
+							<button
+								type='button'
+								onClick={handleCancel}
+								disabled={isSaving}
+								className='rounded-xl border border-slate-200 bg-white px-4 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 disabled:opacity-50'>
+								取消
+							</button>
+							<button
+								type='button'
+								onClick={handleSaveClick}
+								disabled={isSaving}
+								className='brand-btn px-5 py-1.5 text-xs font-medium disabled:opacity-50'>
+								{isSaving ? '保存中...' : buttonText}
+							</button>
+						</div>
+					</div>
 				</div>
 			</DialogModal>
 		</>
