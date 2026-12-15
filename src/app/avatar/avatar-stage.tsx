@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, type TargetAndTransition } from 'motion/react'
 
-type PenguinFrame = 'front' | 'happy' | 'wink' | 'pout' | 'wave' | 'side' | 'back'
+type PenguinFrame = 'front' | 'happy' | 'wink' | 'pout' | 'wave' | 'dizzy' | 'side' | 'sidePout' | 'back'
 
 const FRAMES: Record<PenguinFrame, string> = {
 	front: '/avatar/penguin-front.webp',
@@ -11,7 +11,9 @@ const FRAMES: Record<PenguinFrame, string> = {
 	wink: '/avatar/penguin-wink.webp',
 	pout: '/avatar/penguin-pout.webp',
 	wave: '/avatar/penguin-wave.webp',
+	dizzy: '/avatar/penguin-dizzy.webp',
 	side: '/avatar/penguin-side.webp',
+	sidePout: '/avatar/penguin-side-pout.webp',
 	back: '/avatar/penguin-back.webp'
 }
 
@@ -76,11 +78,10 @@ const INTERACTIONS: Interaction[] = [
 		id: 'shake',
 		label: '摇摇头',
 		frames: [
-			{ frame: 'pout', hold: 500 },
-			{ frame: 'side', hold: 420 },
-			{ frame: 'pout', hold: 420 },
-			{ frame: 'side', hold: 420 },
-			{ frame: 'pout', hold: 900 },
+			{ frame: 'sidePout', hold: 420 },
+			{ frame: 'dizzy', hold: 420 },
+			{ frame: 'sidePout', hold: 420 },
+			{ frame: 'dizzy', hold: 1200 },
 			{ frame: 'front', hold: 600 }
 		],
 		animate: { rotate: [0, -6, 6, -6, 6, 0], x: [0, -8, 8, -8, 8, 0] },
@@ -130,10 +131,13 @@ function chirp(from: number, to: number, duration: number, delay: number, type: 
 /** 每个动作对应的叫声：咕咕（上扬短音）/ 嘎嘎（高音连叫）/ 咕噜（低柔连音） */
 const SOUNDS: Record<string, () => void> = {
 	greet: () => {
-		chirp(880, 1320, 0.14, 0)
-		chirp(990, 1480, 0.14, 0.16)
-		chirp(1568, 2093, 0.18, 0.36, 'triangle', 0.14)
-		chirp(1568, 2093, 0.18, 0.56, 'triangle', 0.14)
+		// 网上流行的咕咕嘎嘎原声（cute gugu gaga）
+		const audio = new window.Audio('/avatar/gugugaga.mp3')
+		audio.volume = 0.9
+		audio.play().catch(() => {
+			chirp(880, 1320, 0.14, 0)
+			chirp(1568, 2093, 0.18, 0.2, 'triangle', 0.14)
+		})
 	},
 	pet: () => {
 		chirp(523, 784, 0.22, 0, 'triangle', 0.09)
