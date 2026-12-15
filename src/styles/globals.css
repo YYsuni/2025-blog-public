@@ -232,3 +232,20 @@
 	height: 0;
 	pointer-events: none;
 }
+
+/* 二次元主题背景缓慢推镜，插画本身也在动 */
+@keyframes theme-bg-kenburns {
+	from {
+		transform: scale(1.06) translate(0, 0);
+	}
+	to {
+		transform: scale(1.14) translate(-1.2%, -1.6%);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.theme-bg-kenburns {
+		animation: theme-bg-kenburns 42s ease-in-out infinite alternate;
+		will-change: transform;
+	}
+}

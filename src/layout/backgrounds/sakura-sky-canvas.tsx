@@ -60,10 +60,10 @@ export default function SakuraSkyCanvas() {
 		const makePetal = (anywhere: boolean): Petal => ({
 			x: Math.random() * width,
 			y: anywhere ? Math.random() * height : -20,
-			size: 5 + Math.random() * 8,
-			speedY: 0.35 + Math.random() * 0.75,
+			size: 7 + Math.random() * 11,
+			speedY: 0.55 + Math.random() * 1.05,
 			swayPhase: Math.random() * Math.PI * 2,
-			swayAmp: 18 + Math.random() * 30,
+			swayAmp: 26 + Math.random() * 44,
 			rotation: Math.random() * Math.PI * 2,
 			rotationSpeed: (Math.random() - 0.5) * 0.02,
 			color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
@@ -78,9 +78,9 @@ export default function SakuraSkyCanvas() {
 			canvas.height = Math.floor(height * dpr)
 			ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-			const petalCount = Math.min(42, Math.floor(width / 34))
+			const petalCount = Math.min(72, Math.floor(width / 20))
 			petals = Array.from({ length: petalCount }, () => makePetal(true))
-			sparkles = Array.from({ length: 26 }, () => ({
+			sparkles = Array.from({ length: 36 }, () => ({
 				x: Math.random() * width,
 				y: Math.random() * height * 0.75,
 				size: 3 + Math.random() * 6,
@@ -162,6 +162,8 @@ export default function SakuraSkyCanvas() {
 				drawPetal(petal, time)
 				if (!reducedMotion) {
 					petal.y += petal.speedY
+					petal.x += Math.sin(time * 0.00035) * 0.55 + 0.22
+					if (petal.x > width + 30) petal.x = -30
 					petal.rotation += petal.rotationSpeed
 					if (petal.y > height + 24) Object.assign(petal, makePetal(false))
 				}
@@ -180,7 +182,7 @@ export default function SakuraSkyCanvas() {
 
 	return (
 		<div
-			className='pointer-events-none fixed inset-0 z-0 overflow-hidden'
+			className='theme-bg-kenburns pointer-events-none fixed inset-0 z-0 overflow-hidden'
 			style={{
 				backgroundImage:
 					'linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,240,246,0.32)), url(/themes/sakura-sky-bg.webp)',

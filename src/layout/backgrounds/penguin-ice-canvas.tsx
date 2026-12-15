@@ -44,8 +44,8 @@ export default function PenguinIceCanvas() {
 		const makeFlake = (anywhere: boolean): Snowflake => ({
 			x: Math.random() * width,
 			y: anywhere ? Math.random() * height : -12,
-			radius: 1 + Math.random() * 2.8,
-			speedY: 0.3 + Math.random() * 0.8,
+			radius: 1.4 + Math.random() * 3.6,
+			speedY: 0.5 + Math.random() * 1.1,
 			swayPhase: Math.random() * Math.PI * 2,
 			opacity: 0.45 + Math.random() * 0.55
 		})
@@ -57,8 +57,8 @@ export default function PenguinIceCanvas() {
 			canvas.width = Math.floor(width * dpr)
 			canvas.height = Math.floor(height * dpr)
 			ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-			flakes = Array.from({ length: Math.min(110, Math.floor(width / 14)) }, () => makeFlake(true))
-			sparkles = Array.from({ length: 22 }, () => ({
+			flakes = Array.from({ length: Math.min(170, Math.floor(width / 9)) }, () => makeFlake(true))
+			sparkles = Array.from({ length: 34 }, () => ({
 				x: Math.random() * width,
 				y: Math.random() * height * 0.8,
 				size: 3 + Math.random() * 6,
@@ -98,6 +98,9 @@ export default function PenguinIceCanvas() {
 				ctx.restore()
 				if (!reducedMotion) {
 					flake.y += flake.speedY
+					flake.x += Math.sin(time * 0.0004) * 0.45
+					if (flake.x > width + 16) flake.x = -16
+					if (flake.x < -16) flake.x = width + 16
 					if (flake.y > height + 14) Object.assign(flake, makeFlake(false))
 				}
 			})
@@ -115,7 +118,7 @@ export default function PenguinIceCanvas() {
 
 	return (
 		<div
-			className='pointer-events-none fixed inset-0 z-0 overflow-hidden'
+			className='theme-bg-kenburns pointer-events-none fixed inset-0 z-0 overflow-hidden'
 			style={{
 				backgroundImage:
 					'linear-gradient(180deg, rgba(255,255,255,0.14), rgba(235,246,255,0.3)), url(/themes/penguin-ice-bg.webp)',
