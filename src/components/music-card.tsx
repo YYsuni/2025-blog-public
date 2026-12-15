@@ -153,9 +153,10 @@ export default function MusicCard() {
 		setIsPlaying(!isPlaying)
 	}
 
-	// Hide UI completely if not on home page, regardless of desktop or mobile
-	// The audio element will continue to play in the background if it was playing.
-	if (!isHomePage) {
+	// Global control (upstream behavior): while playing, the card stays
+	// visible fixed at the bottom-right on other pages so it can be paused;
+	// hide it off the home page only when not playing.
+	if (!isHomePage && !isPlaying) {
 		return null
 	}
 
@@ -163,7 +164,7 @@ export default function MusicCard() {
 		<HomeDraggableLayer cardKey='musicCard' x={x} y={y} width={styles.width} height={styles.height}>
 			<Card
 				order={styles.order}
-				width={maxSM && isHomePage ? hiCardStyles.width : styles.width}
+				width={maxSM ? hiCardStyles.width : styles.width}
 				height={styles.height}
 				x={x}
 				y={y}
