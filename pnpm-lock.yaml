@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@bot-avatar/react':
-        specifier: ^0.1.1
-        version: 0.1.1(react@19.2.1)
       '@hugeicons/core-free-icons':
         specifier: ^4.4.0
         version: 4.4.0
@@ -1051,14 +1048,6 @@ packages:
   '@babel/types@7.28.5':
     resolution: {integrity: sha512-qQ5m48eI/MFLQ5PxQj4PFaprjyCTLI37ElWMmNs0K8Lk3dVeOdNpB3ks8jc7yM5CDmVC73eMVk/trk3fgmrUpA==}
     engines: {node: '>=6.9.0'}
-
-  '@bot-avatar/core@0.1.1':
-    resolution: {integrity: sha512-52Eat+ttUQoNFjgX6Eu5p+R1SNK9Ot09yWYpesmsHKMCT8Vldhj5zSBGADDcgHb6AjROSf8SYoiZi8sU3Qq4jw==}
-
-  '@bot-avatar/react@0.1.1':
-    resolution: {integrity: sha512-JiMzlVPri3cRe3TzR1FJr5nBDq2VN03Sh8qGbosZHubhuwRpcnMGGAMStKcSs57uPMt4OoH5O86t1BK5rFy2XQ==}
-    peerDependencies:
-      react: '>=18'
 
   '@cloudflare/kv-asset-handler@0.4.1':
     resolution: {integrity: sha512-Nu8ahitGFFJztxUml9oD/DLb7Z28C8cd8F46IVQ7y5Btz575pvMY8AqZsXkX7Gds29eCKdMgIHjIvzskHgPSFg==}
@@ -6104,13 +6093,6 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.27.1
       '@babel/helper-validator-identifier': 7.28.5
-
-  '@bot-avatar/core@0.1.1': {}
-
-  '@bot-avatar/react@0.1.1(react@19.2.1)':
-    dependencies:
-      '@bot-avatar/core': 0.1.1
-      react: 19.2.1
 
   '@cloudflare/kv-asset-handler@0.4.1':
     dependencies:
