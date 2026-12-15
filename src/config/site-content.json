@@ -5,22 +5,19 @@
 		"username": "KoBari"
 	},
 	"theme": {
-		"colorBrand": "#35bfab",
-		"colorBrandSecondary": "#1fc9e7",
-		"colorPrimary": "#334f52",
-		"colorSecondary": "#7b888e",
-		"colorBg": "#eeeeee",
+		"colorBrand": "#2fcbe7",
+		"colorBrandSecondary": "#eec25e",
+		"colorPrimary": "#5B423F",
+		"colorSecondary": "#8b7667",
+		"colorBg": "#d4e8f3",
 		"colorBorder": "#ffffff",
-		"colorCard": "#ffffff66",
+		"colorCard": "#ffffff99",
 		"colorArticle": "#ffffffcc"
 	},
 	"backgroundColors": [
-		"#EDDD62",
-		"#9EE7D1",
-		"#84D68A",
-		"#EDDD62",
-		"#88E6E5",
-		"#a7f3d0"
+		"#f7da3987",
+		"#8fdbe9",
+		"#fffef8"
 	],
 	"artImages": [
 		{
@@ -68,7 +65,7 @@
 			"url": "/images/art/bamboo-ink.jpg"
 		}
 	],
-	"currentArtImageId": "2df44155a1a8a5ab",
+	"currentArtImageId": "2f203d00ed02da88",
 	"backgroundImages": [
 		{
 			"id": "",
@@ -88,7 +85,7 @@
 		{
 			"id": "juejin",
 			"type": "wechat",
-			"value": "/images/social-buttons/71d0fb7323fd67f9.png",
+			"value": "/images/social-buttons/9d36bde7650f223c.jpeg",
 			"label": "稀土掘金",
 			"order": 1
 		},
@@ -123,5 +120,5 @@
 		"text": "",
 		"link": ""
 	},
-	"themeId": "glass-spring"
+	"themeId": "glass-sky"
 }
