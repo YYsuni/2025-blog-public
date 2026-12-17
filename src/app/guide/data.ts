@@ -47,7 +47,7 @@ export const ENV_VARS = [
 	{
 		name: 'NEXT_PUBLIC_SITE_URL',
 		required: false,
-		defaultVal: 'https://www.yysuni.com',
+		defaultVal: 'https://blog.131714.xyz',
 		desc: '你的正式站点域名，用于生成 RSS 订阅地址（sitemap 可另配 SITE_URL）'
 	}
 ]
