@@ -3,15 +3,13 @@ import { listRepoFilesRecursive, type TreeItem } from '@/lib/github-client'
 import type { BlogIndexItem } from '@/lib/blog-index'
 import { toast } from 'sonner'
 
-export async function saveBlogEdits(originalItems: BlogIndexItem[], nextItems: BlogIndexItem[], categories: string[]): Promise<void> {
+export async function saveBlogEdits(originalItems: BlogIndexItem[], nextItems: BlogIndexItem[]): Promise<void> {
 	const removedSlugs = originalItems.filter(item => !nextItems.some(next => next.slug === item.slug)).map(item => item.slug)
 	const uniqueRemoved = Array.from(new Set(removedSlugs.filter(Boolean)))
-	const uniqueCategories = Array.from(new Set(categories.map(c => c.trim()).filter(Boolean)))
 
 	const actionLabels: string[] = []
 	if (uniqueRemoved.length > 0) actionLabels.push(`删除:${uniqueRemoved.join(',')}`)
 	actionLabels.push('更新索引')
-	if (uniqueCategories.length > 0) actionLabels.push('更新分类')
 
 	await commitFiles({
 		message: actionLabels.join(' | '),
@@ -30,9 +28,6 @@ export async function saveBlogEdits(originalItems: BlogIndexItem[], nextItems: B
 			toast.info('正在更新索引...')
 			const sortedItems = [...nextItems].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 			treeItems.push(fileTreeItem('public/blogs/index.json', await ctx.blobFromJson(sortedItems, 2)))
-
-			toast.info('正在更新分类...')
-			treeItems.push(fileTreeItem('public/blogs/categories.json', await ctx.blobFromJson({ categories: uniqueCategories }, 2)))
 
 			return { treeItems }
 		}

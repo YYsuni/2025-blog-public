@@ -15,7 +15,6 @@ export type PushBlogParams = {
 		date?: string
 		summary?: string
 		hidden?: boolean
-		category?: string
 	}
 	cover?: ImageItem | null
 	images?: ImageItem[]
@@ -102,7 +101,6 @@ export async function pushBlog(params: PushBlogParams): Promise<void> {
 				summary: form.summary,
 				cover: coverPath,
 				hidden: form.hidden,
-				category: form.category,
 				...(attachmentMetas.length > 0 ? { attachments: attachmentMetas } : {})
 			}
 
@@ -119,8 +117,7 @@ export async function pushBlog(params: PushBlogParams): Promise<void> {
 					date: dateStr,
 					summary: form.summary,
 					cover: coverPath,
-					hidden: form.hidden,
-					category: form.category
+					hidden: form.hidden
 				},
 				ctx.branch
 			)

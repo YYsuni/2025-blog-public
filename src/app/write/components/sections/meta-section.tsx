@@ -2,20 +2,12 @@
 
 import { useWriteStore } from '../../stores/write-store'
 import { TagInput } from '../ui/tag-input'
-import { useCategories } from '@/hooks/use-categories'
-import { useConfigStore } from '@/stores/config-store'
-import { Select } from '@/components/select'
 import { Input, Textarea } from '@/components/ui/input'
 import { Switch } from '@/components/ui/switch'
 import { DateTimePicker } from '@/components/ui/date-time-picker'
 
 export function MetaSection() {
 	const { form, updateForm, mode } = useWriteStore()
-	const { categories } = useCategories()
-	const { siteContent } = useConfigStore()
-	const enableCategories = siteContent.enableCategories ?? false
-
-	const categoryOptions = [{ value: '', label: '未分类' }, ...categories.map(cat => ({ value: cat, label: cat }))]
 
 	return (
 		<div className='space-y-3.5'>
@@ -39,13 +31,6 @@ export function MetaSection() {
 				<label className='text-secondary mb-1.5 block text-xs font-medium'>标签</label>
 				<TagInput tags={form.tags} onChange={tags => updateForm({ tags })} />
 			</div>
-
-			{enableCategories && (
-				<div>
-					<label className='text-secondary mb-1.5 block text-xs font-medium'>分类</label>
-					<Select className='w-full text-sm' value={form.category || ''} onChange={value => updateForm({ category: value })} options={categoryOptions} />
-				</div>
-			)}
 
 			<div>
 				<label className='text-secondary mb-1.5 block text-xs font-medium'>发布时间</label>

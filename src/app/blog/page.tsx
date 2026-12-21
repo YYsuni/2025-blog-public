@@ -10,7 +10,6 @@ import { INIT_DELAY } from '@/consts'
 import ShortLineSVG from '@/svgs/short-line.svg'
 import JuejinSVG from '@/svgs/juejin.svg'
 import { useBlogIndex, type BlogIndexItem } from '@/hooks/use-blog-index'
-import { useCategories } from '@/hooks/use-categories'
 import { useReadArticles } from '@/hooks/use-read-articles'
 import { useAuthStore } from '@/hooks/use-auth'
 import { useConfigStore } from '@/stores/config-store'
@@ -35,7 +34,6 @@ function groupByYear(list: BlogIndexItem[]): YearGroup[] {
 
 export default function BlogPage() {
 	const { items, loading } = useBlogIndex()
-	const { categories } = useCategories()
 	const { isRead } = useReadArticles()
 	const { isAuth, setPrivateKey } = useAuthStore()
 	const { siteContent } = useConfigStore()
@@ -84,7 +82,7 @@ export default function BlogPage() {
 		}
 		try {
 			setSaving(true)
-			await saveBlogEdits(items, editableItems, categories || [])
+			await saveBlogEdits(items, editableItems)
 			setEditMode(false)
 			setSelectedSlugs(new Set())
 		} catch (error: any) {
@@ -93,7 +91,7 @@ export default function BlogPage() {
 		} finally {
 			setSaving(false)
 		}
-	}, [items, editableItems, categories])
+	}, [items, editableItems])
 
 	const handleSaveClick = useCallback(() => {
 		if (!isAuth) {

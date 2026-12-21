@@ -103,7 +103,7 @@ export function CommandPalette() {
 				tags: item.tags || [],
 				summary: item.summary,
 				href: `/blog/${item.slug}`,
-				keywords: `${item.title || ''} ${item.slug} ${(item.tags || []).join(' ')} ${item.summary || ''} ${item.category || ''}`.toLowerCase()
+				keywords: `${item.title || ''} ${item.slug} ${(item.tags || []).join(' ')} ${item.summary || ''}`.toLowerCase()
 			}))
 	}, [blogs])
 

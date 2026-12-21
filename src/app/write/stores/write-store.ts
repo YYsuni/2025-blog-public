@@ -83,8 +83,7 @@ const initialForm: PublishForm = {
 	tags: [],
 	date: formatDateTimeLocal(),
 	summary: '',
-	hidden: false,
-	category: ''
+	hidden: false
 }
 
 export const useWriteStore = create<WriteStore>((set, get) => ({
@@ -299,8 +298,7 @@ export const useWriteStore = create<WriteStore>((set, get) => ({
 					tags: blog.config.tags || [],
 					date: blog.config.date ? formatDateTimeLocal(new Date(blog.config.date)) : formatDateTimeLocal(),
 					summary: blog.config.summary || '',
-					hidden: blog.config.hidden || false,
-					category: blog.config.category || ''
+					hidden: blog.config.hidden || false
 				},
 				images,
 				attachments,

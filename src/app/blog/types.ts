@@ -12,7 +12,6 @@ export type BlogIndexItem = {
 	summary?: string
 	cover?: string
 	hidden?: boolean
-	category?: string
 }
 
 export type BlogConfig = {
@@ -22,7 +21,6 @@ export type BlogConfig = {
 	summary?: string
 	cover?: string
 	hidden?: boolean
-	category?: string
 	attachments?: BlogAttachment[]
 }
 
