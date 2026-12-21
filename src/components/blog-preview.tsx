@@ -1,11 +1,12 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'motion/react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { INIT_DELAY } from '@/consts'
 import { useMarkdownRender } from '@/hooks/use-markdown-render'
+import { useReadingFocus } from '@/hooks/use-reading-focus'
 import { useSize } from '@/hooks/use-size'
 import { BlogSidebar } from '@/components/blog-sidebar'
 import { getActiveThemeId, useConfigStore } from '@/stores/config-store'
@@ -59,11 +60,14 @@ export function BlogPreview({
 }: BlogPreviewProps) {
 	const { maxSM: isMobile } = useSize()
 	const { content, toc, loading } = useMarkdownRender(markdown)
+	const proseRef = useRef<HTMLDivElement>(null)
 	const { siteContent } = useConfigStore()
 	const isBambooInk = getActiveThemeId(siteContent) === 'bamboo-ink'
 	const summaryInContent = siteContent.summaryInContent ?? false
 	const list = attachments?.filter(item => item?.url && item?.name) || []
 	const [progress, setProgress] = useState(0)
+
+	useReadingFocus(proseRef, isBambooInk && !loading, content)
 
 	const stats = useMemo(() => calcReadingStats(markdown), [markdown])
 
@@ -134,7 +138,9 @@ export function BlogPreview({
 
 						{summary && summaryInContent && <div className='text-secondary mt-6 cursor-text text-center text-sm'>“{summary}”</div>}
 
-						<div className='prose mt-6 max-w-none cursor-text'>{content}</div>
+						<div ref={proseRef} data-reading-focus={isBambooInk ? 'true' : undefined} className='prose mt-6 max-w-none cursor-text'>
+							{content}
+						</div>
 
 						{list.length > 0 && (
 							<div className='mt-10 border-t pt-6'>

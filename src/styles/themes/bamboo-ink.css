@@ -257,3 +257,38 @@ html[data-theme='bamboo-ink']::-webkit-scrollbar,
 html[data-theme='bamboo-ink'] *::-webkit-scrollbar {
 	display: none;
 }
+
+/* ==========================================================================
+   Bamboo-Ink Reading Focus (Ink-wash gaze concentration on article pages)
+   ========================================================================== */
+html[data-theme='bamboo-ink'] .prose[data-reading-focus='true'] > * {
+	transition: opacity 620ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html[data-theme='bamboo-ink'] .prose[data-reading-focus='true'] > *[data-focus='active'] {
+	opacity: 1;
+}
+
+html[data-theme='bamboo-ink'] .prose[data-reading-focus='true'] > *[data-focus='near'] {
+	opacity: 0.78;
+}
+
+html[data-theme='bamboo-ink'] .prose[data-reading-focus='true'] > *[data-focus='far'] {
+	opacity: 0.48;
+}
+
+/* Keep media & code blocks gently legible in peripheral vision */
+html[data-theme='bamboo-ink'] .prose[data-reading-focus='true'] > :is(pre, figure, table, .code-block-wrapper)[data-focus='far'] {
+	opacity: 0.62;
+}
+
+/* Keyboard focus inside a dimmed block restores full ink */
+html[data-theme='bamboo-ink'] .prose[data-reading-focus='true'] > *[data-focus]:focus-within {
+	opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html[data-theme='bamboo-ink'] .prose[data-reading-focus='true'] > * {
+		transition: none;
+	}
+}
