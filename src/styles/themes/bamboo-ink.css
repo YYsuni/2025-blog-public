@@ -243,3 +243,17 @@ html[data-theme='bamboo-ink'] .nav-hover-pill {
 	background: rgba(55, 107, 82, 0.1) !important;
 	border: 1px solid rgba(55, 107, 82, 0.28) !important;
 }
+
+/* ==========================================================================
+   Bamboo-Ink Scrollbar Suppression
+   Native scrollbars are replaced by the floating BambooScrollRail scrubber.
+   ========================================================================== */
+html[data-theme='bamboo-ink'],
+html[data-theme='bamboo-ink'] * {
+	scrollbar-width: none;
+}
+
+html[data-theme='bamboo-ink']::-webkit-scrollbar,
+html[data-theme='bamboo-ink'] *::-webkit-scrollbar {
+	display: none;
+}
