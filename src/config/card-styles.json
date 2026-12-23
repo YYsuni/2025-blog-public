@@ -2,99 +2,58 @@
 	"artCard": {
 		"width": 360,
 		"height": 200,
-		"order": 3,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": true
+		"order": 3
 	},
 	"hiCard": {
 		"width": 360,
 		"height": 288,
-		"order": 1,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": true
+		"order": 1
 	},
 	"clockCard": {
 		"width": 232,
 		"height": 132,
 		"offset": 92,
-		"order": 4,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": true
+		"order": 4
 	},
 	"calendarCard": {
 		"width": 350,
 		"height": 286,
-		"order": 5,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": true
+		"order": 5
 	},
 	"musicCard": {
 		"width": 293,
 		"height": 66,
 		"offset": 120,
-		"order": 6,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": true
+		"order": 6
 	},
 	"socialButtons": {
 		"width": 315,
 		"height": 48,
-		"order": 6,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": true
+		"order": 6
 	},
 	"shareCard": {
 		"width": 200,
 		"height": 180,
-		"order": 7,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": true
+		"order": 7
 	},
 	"articleCard": {
 		"width": 266,
 		"height": 160,
-		"order": 8,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": true
+		"order": 8
 	},
 	"writeButtons": {
 		"height": 42,
 		"width": 180,
-		"order": 8,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": true
+		"order": 8
 	},
 	"navCard": {
 		"width": 280,
 		"height": 434,
-		"order": 2,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": true
-	},
-	"likePosition": {
-		"width": 54,
-		"height": 54,
-		"order": 8,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": true
+		"order": 2
 	},
 	"beianCard": {
 		"width": 200,
 		"height": 60,
-		"order": 11,
-		"offsetX": null,
-		"offsetY": null,
-		"enabled": false
+		"order": 11
 	}
 }

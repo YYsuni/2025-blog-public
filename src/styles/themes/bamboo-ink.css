@@ -1,28 +1,43 @@
-/* ==========================================================================
-   澧ㄧ (Bamboo & Ink) 鈥?Embedded Xuan-Paper Frame, Bamboo Node Accent & Cinnabar Seal
-   Paired with the swaying bamboo grove & sumi-e drooping branch canvas.
-   ========================================================================== */
-@keyframes bamboo-sway {
-	0%,
-	100% {
-		transform: skewX(-0.55deg);
-	}
-	45% {
-		transform: skewX(0.7deg);
-	}
-	72% {
-		transform: skewX(0.12deg);
-	}
+/* Keep the centre clear for reading. Both margins share one painting. */
+.bamboo-landscape {
+	background:
+		url('/images/xuan-grain.svg'),
+		radial-gradient(ellipse at 46% 36%, #fafbf5 5%, #e7efe8 55%, #bfd6c9);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-	.bamboo-edge {
-		transform-origin: center bottom;
-		animation: bamboo-sway 11s ease-in-out infinite;
+.bamboo-landscape::before,
+.bamboo-landscape::after {
+	content: '';
+	position: absolute;
+	inset-block: 0;
+	background: url('/images/bamboo-blossom.webp') right center / cover no-repeat;
+	mask-image: linear-gradient(to right, transparent, black 68%);
+}
+
+.bamboo-landscape::before {
+	left: 0;
+	width: 32%;
+	transform: scaleX(-1);
+	background-position: 58% 12%;
+	opacity: 0.4;
+	mask-image: linear-gradient(120deg, transparent 25%, black 92%);
+}
+
+.bamboo-landscape::after {
+	right: 0;
+	width: max(35%, 46vh);
+	opacity: 0.9;
+}
+
+@media (max-width: 1024px) {
+	.bamboo-landscape::before {
+		display: none;
 	}
-	.bamboo-canopy {
-		transform-origin: right top;
-		animation: bamboo-sway 8s ease-in-out -3s infinite reverse;
+	.bamboo-landscape::after {
+		width: 100%;
+		background-size: auto 100%;
+		mask-image: linear-gradient(to left, black, transparent min(45vh, 100%));
+		opacity: 0.65;
 	}
 }
 
@@ -58,7 +73,8 @@ html[data-theme='bamboo-ink'] .prose blockquote {
 }
 
 html[data-theme='bamboo-ink'] .card:not(.heartbeat-container) {
-	border-radius: 3px !important;
+	--bamboo-radius: 14px;
+	border-radius: var(--bamboo-radius) !important;
 	border: 1px solid rgba(31, 40, 35, 0.18);
 	background: linear-gradient(115deg, #fffef84d, transparent 60%, #92ac9014), var(--color-card);
 	backdrop-filter: none;
@@ -72,7 +88,6 @@ html[data-theme='bamboo-ink'] .card:not(.heartbeat-container) {
 
 html[data-theme='bamboo-ink'] .card.squircle:not(.heartbeat-container) {
 	corner-shape: initial;
-	border-radius: 3px !important;
 }
 
 html[data-theme='bamboo-ink'] .card.static {
@@ -84,6 +99,7 @@ html[data-theme='bamboo-ink'] .card:not(.heartbeat-container)::before {
 	content: '';
 	position: absolute;
 	inset: 4px;
+	border-radius: calc(var(--bamboo-radius) - 5px);
 	pointer-events: none;
 	background:
 		/* Subtle cinnabar red seal dot at top-right */
@@ -159,7 +175,7 @@ html[data-theme='bamboo-ink'] .music-play-btn:hover {
 
 /* Share & Bloggers filter pills */
 html[data-theme='bamboo-ink'] .filter-pill {
-	border-radius: 2px !important;
+	border-radius: 8px !important;
 	background-color: rgba(252, 253, 251, 0.78);
 	border-color: rgba(62, 123, 94, 0.22);
 	color: var(--color-secondary);
@@ -179,7 +195,7 @@ html[data-theme='bamboo-ink'] .filter-pill-active {
 
 /* Bamboo-ink brand button */
 html[data-theme='bamboo-ink'] .brand-btn {
-	border-radius: 3px;
+	border-radius: 8px;
 	background: #3e7b5e;
 	color: #fafbf9;
 	border: 1px solid #3e7b5e;
@@ -239,7 +255,7 @@ html[data-theme='bamboo-ink'] .nav-card-avatar {
 }
 
 html[data-theme='bamboo-ink'] .nav-hover-pill {
-	border-radius: 3px !important;
+	border-radius: 8px !important;
 	background: rgba(55, 107, 82, 0.1) !important;
 	border: 1px solid rgba(55, 107, 82, 0.28) !important;
 }

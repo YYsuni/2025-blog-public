@@ -3,11 +3,10 @@
 import { useState, useRef, useEffect, useMemo } from 'react'
 import Card from '@/components/card'
 import { useCenterStore } from '@/hooks/use-center'
-import { useConfigStore } from '@/stores/config-store'
 import { CARD_SPACING } from '@/consts'
 import MusicSVG from '@/svgs/music.svg'
 import PlaySVG from '@/svgs/play.svg'
-import { HomeDraggableLayer } from '../app/(home)/home-draggable-layer'
+import cardStyles from '@/config/card-styles.json'
 import { Pause } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
@@ -17,7 +16,6 @@ const MUSIC_FILES = ['/music/close-to-you.mp3']
 export default function MusicCard() {
 	const pathname = usePathname()
 	const center = useCenterStore()
-	const { cardStyles } = useConfigStore()
 	const styles = cardStyles.musicCard
 	const hiCardStyles = cardStyles.hiCard
 	const clockCardStyles = cardStyles.clockCard
@@ -42,8 +40,8 @@ export default function MusicCard() {
 
 		// Default position on home page
 		return {
-			x: styles.offsetX !== null ? center.x + styles.offsetX : center.x + CARD_SPACING + hiCardStyles.width / 2 - styles.offset,
-			y: styles.offsetY !== null ? center.y + styles.offsetY : center.y - clockCardStyles.offset + CARD_SPACING + calendarCardStyles.height + CARD_SPACING
+			x: center.x + CARD_SPACING + hiCardStyles.width / 2 - styles.offset,
+			y: center.y - clockCardStyles.offset + CARD_SPACING + calendarCardStyles.height + CARD_SPACING
 		}
 	}, [isPlaying, isHomePage, center, styles, hiCardStyles, clockCardStyles, calendarCardStyles])
 
@@ -136,23 +134,22 @@ export default function MusicCard() {
 	}
 
 	return (
-		<HomeDraggableLayer cardKey='musicCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className={clsx('flex items-center gap-3', !isHomePage && 'fixed')}>
+		<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className={clsx('flex items-center gap-3', !isHomePage && 'fixed')}>
+			<MusicSVG className='h-8 w-8' />
 
-				<MusicSVG className='h-8 w-8' />
+			<div className='flex-1'>
+				<div className='text-secondary text-sm'>Close To You</div>
 
-				<div className='flex-1'>
-					<div className='text-secondary text-sm'>Close To You</div>
-
-					<div className='music-progress-track mt-1 h-2 rounded-full bg-white/60'>
-						<div className='bg-linear h-full rounded-full transition-all duration-300' style={{ width: `${progress}%` }} />
-					</div>
+				<div className='music-progress-track mt-1 h-2 rounded-full bg-white/60'>
+					<div className='bg-linear h-full rounded-full transition-all duration-300' style={{ width: `${progress}%` }} />
 				</div>
+			</div>
 
-				<button onClick={togglePlayPause} className='music-play-btn flex h-10 w-10 items-center justify-center rounded-full bg-white transition-all hover:opacity-85'>
-					{isPlaying ? <Pause className='text-brand h-4 w-4' /> : <PlaySVG className='text-brand ml-1 h-4 w-4' />}
-				</button>
-			</Card>
-		</HomeDraggableLayer>
+			<button
+				onClick={togglePlayPause}
+				className='music-play-btn flex h-10 w-10 items-center justify-center rounded-full bg-white transition-all hover:opacity-85'>
+				{isPlaying ? <Pause className='text-brand h-4 w-4' /> : <PlaySVG className='text-brand ml-1 h-4 w-4' />}
+			</button>
+		</Card>
 	)
 }

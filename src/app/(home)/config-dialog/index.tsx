@@ -8,7 +8,7 @@ import { useAuthStore } from '@/hooks/use-auth'
 import { getActiveThemeId, useConfigStore } from '@/stores/config-store'
 import { applyThemeToDocument, getThemePreset } from '@/config/themes'
 import { pushSiteContent } from '../services/push-site-content'
-import type { SiteContent, CardStyles } from '@/stores/config-store'
+import type { SiteContent } from '@/stores/config-store'
 import {
 	ArtImagesSection,
 	BackgroundImagesSection,
@@ -22,7 +22,6 @@ import {
 	type SocialButtonImageUploads
 } from './site-settings'
 import { ThemeGallery } from './theme-gallery'
-import { HomeLayout } from './home-layout'
 import { PreferencesSection } from './preferences-section'
 import { DARK_SETTINGS_VARS, LIGHT_SETTINGS_VARS, NAV_SECTIONS, revokeUploadUrls, type SectionId } from './constants'
 import { cn } from '@/lib/utils'
@@ -34,11 +33,9 @@ interface ConfigDialogProps {
 
 export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 	const { isAuth, setPrivateKey } = useAuthStore()
-	const { siteContent, setSiteContent, cardStyles, setCardStyles, regenerateBubbles } = useConfigStore()
+	const { siteContent, setSiteContent, regenerateBubbles } = useConfigStore()
 	const [formData, setFormData] = useState<SiteContent>(siteContent)
-	const [cardStylesData, setCardStylesData] = useState<CardStyles>(cardStyles)
 	const [originalData, setOriginalData] = useState<SiteContent>(siteContent)
-	const [originalCardStyles, setOriginalCardStyles] = useState<CardStyles>(cardStyles)
 	const [isSaving, setIsSaving] = useState(false)
 	const [activeSection, setActiveSection] = useState<SectionId>('profile')
 	const keyInputRef = useRef<HTMLInputElement>(null)
@@ -59,15 +56,12 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 	useEffect(() => {
 		if (open) {
 			const current = { ...siteContent }
-			const currentCardStyles = { ...cardStyles }
 			setFormData(current)
-			setCardStylesData(currentCardStyles)
 			setOriginalData(current)
-			setOriginalCardStyles(currentCardStyles)
 			resetUploadState()
 			setActiveSection('profile')
 		}
-	}, [open, siteContent, cardStyles])
+	}, [open, siteContent])
 
 	useEffect(() => {
 		return () => {
@@ -113,7 +107,6 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 
 			await pushSiteContent(
 				nextFormData,
-				cardStylesData,
 				faviconItem,
 				avatarItem,
 				artImageUploads,
@@ -123,7 +116,6 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				socialButtonImageUploads
 			)
 			setSiteContent(nextFormData)
-			setCardStyles(cardStylesData)
 			applyThemeToDocument(getActiveThemeId(nextFormData))
 			if (typeof document !== 'undefined' && nextFormData.faviconVersion) {
 				const link = document.querySelector<HTMLLinkElement>('link[rel="icon"]')
@@ -142,7 +134,6 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 	const handleCancel = () => {
 		revokeUploadUrls(faviconItem, avatarItem, artImageUploads, backgroundImageUploads, socialButtonImageUploads)
 		setSiteContent(originalData)
-		setCardStyles(originalCardStyles)
 		regenerateBubbles()
 		if (typeof document !== 'undefined') {
 			document.title = originalData.meta.title
@@ -158,7 +149,6 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 
 	const handlePreview = () => {
 		setSiteContent(formData)
-		setCardStyles(cardStylesData)
 		regenerateBubbles()
 
 		if (typeof document !== 'undefined') {
@@ -196,9 +186,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				style={isDarkSettings ? DARK_SETTINGS_VARS : LIGHT_SETTINGS_VARS}
 				className={cn(
 					'static! flex h-[82vh] max-h-[760px] w-[840px] max-w-[94vw] flex-col overflow-hidden rounded-[24px] border font-sans antialiased shadow-2xl md:flex-row',
-					isDarkSettings
-						? 'settings-dark border-sky-400/25 bg-[#102d39] text-[#f5f4e7]'
-						: 'border-slate-200/90 bg-[#f8fafc] text-[#0f172a]'
+					isDarkSettings ? 'settings-dark border-sky-400/25 bg-[#102d39] text-[#f5f4e7]' : 'border-slate-200/90 bg-[#f8fafc] text-[#0f172a]'
 				)}>
 				{/* Left sidebar rail */}
 				<aside className='flex shrink-0 flex-row gap-1 overflow-x-auto border-b border-slate-200/80 bg-[#eff3f7] p-3 md:w-[196px] md:flex-col md:border-r md:border-b-0 md:p-4'>
@@ -247,12 +235,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 					<div className='scrollbar-none min-h-0 flex-1 overflow-y-auto px-6 py-5'>
 						{activeSection === 'profile' && (
 							<div className='space-y-4'>
-								<FaviconAvatarUpload
-									faviconItem={faviconItem}
-									setFaviconItem={setFaviconItem}
-									avatarItem={avatarItem}
-									setAvatarItem={setAvatarItem}
-								/>
+								<FaviconAvatarUpload faviconItem={faviconItem} setFaviconItem={setFaviconItem} avatarItem={avatarItem} setAvatarItem={setAvatarItem} />
 
 								<div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.02)]'>
 									<div className='mb-3 text-sm font-semibold text-slate-900'>站点信息</div>
@@ -269,12 +252,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 						{activeSection === 'media' && (
 							<div className='space-y-4'>
 								<div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.02)]'>
-									<ArtImagesSection
-										formData={formData}
-										setFormData={setFormData}
-										artImageUploads={artImageUploads}
-										setArtImageUploads={setArtImageUploads}
-									/>
+									<ArtImagesSection formData={formData} setFormData={setFormData} artImageUploads={artImageUploads} setArtImageUploads={setArtImageUploads} />
 								</div>
 								<div className='rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.02)]'>
 									<BackgroundImagesSection
@@ -300,10 +278,6 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 
 						{activeSection === 'color' && <ThemeGallery formData={formData} setFormData={setFormData} />}
 
-						{activeSection === 'layout' && (
-							<HomeLayout cardStylesData={cardStylesData} setCardStylesData={setCardStylesData} onClose={onClose} />
-						)}
-
 						{activeSection === 'preferences' && <PreferencesSection formData={formData} setFormData={setFormData} />}
 					</div>
 
@@ -324,11 +298,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 								className='rounded-xl border border-slate-200 bg-white px-4 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50 disabled:opacity-50'>
 								取消
 							</button>
-							<button
-								type='button'
-								onClick={handleSaveClick}
-								disabled={isSaving}
-								className='brand-btn px-5 py-1.5 text-xs font-medium disabled:opacity-50'>
+							<button type='button' onClick={handleSaveClick} disabled={isSaving} className='brand-btn px-5 py-1.5 text-xs font-medium disabled:opacity-50'>
 								{isSaving ? '保存中...' : buttonText}
 							</button>
 						</div>

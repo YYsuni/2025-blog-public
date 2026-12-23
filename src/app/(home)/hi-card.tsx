@@ -1,7 +1,7 @@
 import { useCenterStore } from '@/hooks/use-center'
 import Card from '@/components/card'
 import { getAvatarUrl, useConfigStore } from '@/stores/config-store'
-import { HomeDraggableLayer } from './home-draggable-layer'
+import cardStyles from '@/config/card-styles.json'
 import Link from 'next/link'
 
 function getGreeting() {
@@ -20,24 +20,33 @@ function getGreeting() {
 
 export default function HiCard() {
 	const center = useCenterStore()
-	const { cardStyles, siteContent } = useConfigStore()
+	const { siteContent } = useConfigStore()
 	const greeting = getGreeting()
 	const styles = cardStyles.hiCard
 	const username = siteContent.meta.username || 'Suni'
 
-	const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x - styles.width / 2
-	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y - styles.height / 2
+	const x = center.x - styles.width / 2
+	const y = center.y - styles.height / 2
 
 	return (
-		<HomeDraggableLayer cardKey='hiCard' x={x} y={y} width={styles.width} height={styles.height}>
-			<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className='home-profile relative text-center max-sm:static max-sm:translate-0'>
-				<Link href='/avatar' className='hi-card-avatar-frame relative mx-auto inline-block'>
-					<img src={getAvatarUrl(siteContent)} alt='avatar' className='hi-card-avatar mx-auto rounded-full object-cover' style={{ width: 120, height: 120, boxShadow: ' 0 16px 32px -5px #E2D9CE' }} />
-				</Link>
-				<h1 className='font-averia mt-3 text-2xl'>
-					{greeting} <br /> I'm <span className='text-linear text-[32px]'>{username}</span> , Nice to <br /> meet you!
-				</h1>
-			</Card>
-		</HomeDraggableLayer>
+		<Card
+			order={styles.order}
+			width={styles.width}
+			height={styles.height}
+			x={x}
+			y={y}
+			className='home-profile relative text-center max-sm:static max-sm:translate-0'>
+			<Link href='/avatar' className='hi-card-avatar-frame relative mx-auto inline-block'>
+				<img
+					src={getAvatarUrl(siteContent)}
+					alt='avatar'
+					className='hi-card-avatar mx-auto rounded-full object-cover'
+					style={{ width: 120, height: 120, boxShadow: ' 0 16px 32px -5px #E2D9CE' }}
+				/>
+			</Link>
+			<h1 className='font-averia mt-3 text-2xl'>
+				{greeting} <br /> I'm <span className='text-linear text-[32px]'>{username}</span> , Nice to <br /> meet you!
+			</h1>
+		</Card>
 	)
 }

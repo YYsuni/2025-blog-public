@@ -21,7 +21,7 @@ import clsx from 'clsx'
 import { cn } from '@/lib/utils'
 import { useSize } from '@/hooks/use-size'
 import { getAvatarUrl, useConfigStore } from '@/stores/config-store'
-import { HomeDraggableLayer } from '@/app/(home)/home-draggable-layer'
+import cardStyles from '@/config/card-styles.json'
 
 const list = [
 	{
@@ -64,7 +64,7 @@ export default function NavCard() {
 	const [show, setShow] = useState(false)
 	const { maxSM } = useSize()
 	const [hoveredIndex, setHoveredIndex] = useState<number>(0)
-	const { siteContent, cardStyles } = useConfigStore()
+	const { siteContent } = useConfigStore()
 	const styles = cardStyles.navCard
 	const hiCardStyles = cardStyles.hiCard
 
@@ -88,8 +88,8 @@ export default function NavCard() {
 
 	let position = useMemo(() => {
 		if (form === 'full') {
-			const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x - hiCardStyles.width / 2 - styles.width - CARD_SPACING
-			const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y + hiCardStyles.height / 2 - styles.height
+			const x = center.x - hiCardStyles.width / 2 - styles.width - CARD_SPACING
+			const y = center.y + hiCardStyles.height / 2 - styles.height
 			return { x, y }
 		}
 
@@ -118,83 +118,90 @@ export default function NavCard() {
 
 	if (show)
 		return (
-			<HomeDraggableLayer cardKey='navCard' x={position.x} y={position.y} width={styles.width} height={styles.height}>
-				<Card
-					order={styles.order}
-					width={size.width}
-					height={size.height}
-					x={position.x}
-					y={position.y}
-					className={clsx('overflow-hidden', form === 'mini' && 'p-3', form === 'icons' && 'flex items-center gap-6 p-3')}>
+			<Card
+				order={styles.order}
+				width={size.width}
+				height={size.height}
+				x={position.x}
+				y={position.y}
+				className={clsx('overflow-hidden', form === 'mini' && 'p-3', form === 'icons' && 'flex items-center gap-6 p-3')}>
+				<Link className='flex items-center gap-3 whitespace-nowrap' href='/'>
+					<img
+						src={getAvatarUrl(siteContent)}
+						alt='avatar'
+						width={40}
+						height={40}
+						style={{ boxShadow: ' 0 12px 20px -5px #E2D9CE' }}
+						className='nav-card-avatar h-10 w-10 shrink-0 rounded-full object-cover'
+					/>
+					{form === 'full' && (
+						<motion.div
+							initial={{ opacity: 0 }}
+							animate={{ opacity: 1 }}
+							transition={{ duration: 0.2, delay: 0.08 }}
+							className='flex items-center gap-3 whitespace-nowrap'>
+							<span className='font-averia mt-1 text-2xl leading-none font-medium'>{siteContent.meta.title}</span>
+						</motion.div>
+					)}
+				</Link>
 
-					<Link className='flex items-center gap-3 whitespace-nowrap' href='/'>
-						<img src={getAvatarUrl(siteContent)} alt='avatar' width={40} height={40} style={{ boxShadow: ' 0 12px 20px -5px #E2D9CE' }} className='nav-card-avatar h-10 w-10 shrink-0 rounded-full object-cover' />
-						{form === 'full' && (
+				{(form === 'full' || form === 'icons') && (
+					<>
+						{form !== 'icons' && (
 							<motion.div
 								initial={{ opacity: 0 }}
 								animate={{ opacity: 1 }}
-								transition={{ duration: 0.2, delay: 0.08 }}
-								className='flex items-center gap-3 whitespace-nowrap'>
-								<span className='font-averia mt-1 text-2xl leading-none font-medium'>{siteContent.meta.title}</span>
+								transition={{ duration: 0.2, delay: 0.1 }}
+								className='text-secondary mt-6 text-sm whitespace-nowrap uppercase'>
+								General
 							</motion.div>
 						)}
-					</Link>
 
-					{(form === 'full' || form === 'icons') && (
-						<>
-							{form !== 'icons' && (
-								<motion.div
-									initial={{ opacity: 0 }}
-									animate={{ opacity: 1 }}
-									transition={{ duration: 0.2, delay: 0.1 }}
-									className='text-secondary mt-6 whitespace-nowrap text-sm uppercase'>
-									General
-								</motion.div>
-							)}
-
+						<motion.div
+							initial={form === 'full' ? { opacity: 0 } : false}
+							animate={{ opacity: 1 }}
+							transition={{ duration: 0.2, delay: 0.12 }}
+							className={cn('relative mt-2 space-y-2', form === 'icons' && 'mt-0 flex items-center gap-6 space-y-0')}>
 							<motion.div
-								initial={form === 'full' ? { opacity: 0 } : false}
-								animate={{ opacity: 1 }}
-								transition={{ duration: 0.2, delay: 0.12 }}
-								className={cn('relative mt-2 space-y-2', form === 'icons' && 'mt-0 flex items-center gap-6 space-y-0')}>
-								<motion.div
-									className='nav-hover-pill absolute max-w-[230px] rounded-full border'
-									layoutId='nav-hover'
-									initial={false}
-									animate={
-										form === 'icons'
-											? {
-													left: hoveredIndex * (itemHeight + 24) - extraSize,
-													top: -extraSize,
-													width: itemHeight + extraSize * 2,
-													height: itemHeight + extraSize * 2
-												}
-											: { top: hoveredIndex * (itemHeight + 8), left: 0, width: '100%', height: itemHeight }
-									}
-									transition={{
-										type: 'spring',
-										stiffness: 400,
-										damping: 30
-									}}
-									style={{ backgroundImage: 'linear-gradient(to right bottom, var(--color-border) 60%, var(--color-card) 100%)' }}
-								/>
+								className='nav-hover-pill absolute max-w-[230px] rounded-full border'
+								layoutId='nav-hover'
+								initial={false}
+								animate={
+									form === 'icons'
+										? {
+												left: hoveredIndex * (itemHeight + 24) - extraSize,
+												top: -extraSize,
+												width: itemHeight + extraSize * 2,
+												height: itemHeight + extraSize * 2
+											}
+										: { top: hoveredIndex * (itemHeight + 8), left: 0, width: '100%', height: itemHeight }
+								}
+								transition={{
+									type: 'spring',
+									stiffness: 400,
+									damping: 30
+								}}
+								style={{ backgroundImage: 'linear-gradient(to right bottom, var(--color-border) 60%, var(--color-card) 100%)' }}
+							/>
 
-								{list.map((item, index) => (
-									<Link
-										key={item.href}
-										href={item.href}
-										className={cn('text-secondary text-md relative z-10 flex items-center gap-3 whitespace-nowrap rounded-full px-5 py-3', form === 'icons' && 'p-0')}
-										onMouseEnter={() => setHoveredIndex(index)}>
-										<div className='flex h-7 w-7 shrink-0 items-center justify-center'>
-											{hoveredIndex == index ? <item.iconActive className='text-brand absolute h-7 w-7' /> : <item.icon className='absolute h-7 w-7' />}
-										</div>
-										{form !== 'icons' && <span className={clsx('whitespace-nowrap', index == hoveredIndex && 'text-primary font-medium')}>{item.label}</span>}
-									</Link>
-								))}
-							</motion.div>
-						</>
-					)}
-				</Card>
-			</HomeDraggableLayer>
+							{list.map((item, index) => (
+								<Link
+									key={item.href}
+									href={item.href}
+									className={cn(
+										'text-secondary text-md relative z-10 flex items-center gap-3 rounded-full px-5 py-3 whitespace-nowrap',
+										form === 'icons' && 'p-0'
+									)}
+									onMouseEnter={() => setHoveredIndex(index)}>
+									<div className='flex h-7 w-7 shrink-0 items-center justify-center'>
+										{hoveredIndex == index ? <item.iconActive className='text-brand absolute h-7 w-7' /> : <item.icon className='absolute h-7 w-7' />}
+									</div>
+									{form !== 'icons' && <span className={clsx('whitespace-nowrap', index == hoveredIndex && 'text-primary font-medium')}>{item.label}</span>}
+								</Link>
+							))}
+						</motion.div>
+					</>
+				)}
+			</Card>
 		)
 }

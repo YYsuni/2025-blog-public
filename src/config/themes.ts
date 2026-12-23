@@ -149,21 +149,21 @@ export const THEME_PRESETS: ThemePreset[] = [
 	{
 		id: 'bamboo-ink',
 		name: '墨竹',
-		subtitle: '疏竹随风，远山入雾，暖白宣纸托起正文',
-		tag: '群竹 · 宣纸',
-		backgroundColors: ['#EFEEE2', '#C3D1C4', '#FFFDF2'],
+		subtitle: '竹影入雾，白花映金，青白宣纸衬墨色',
+		tag: '青竹 · 描金',
+		backgroundColors: ['#E7EFE8', '#C3D1C4', '#FFFDF2'],
 		tokens: {
 			colorBrand: '#285D49',
 			colorBrandSecondary: '#6F9E86',
 			colorPrimary: '#1E2722',
 			colorSecondary: '#536359',
-			colorBg: '#EFEEE2',
+			colorBg: '#E7EFE8',
 			colorBorder: 'rgba(30, 39, 34, 0.2)',
-			colorCard: 'rgba(253, 251, 240, 0.8)',
-			colorArticle: 'rgba(253, 251, 242, 0.96)'
+			colorCard: 'rgba(250, 251, 244, 0.9)',
+			colorArticle: 'rgba(251, 251, 246, 0.96)'
 		},
 		preview: {
-			bg: '#EFEEE2',
+			bg: '#E7EFE8',
 			card: 'rgba(253, 251, 240, 0.88)',
 			border: 'rgba(30, 39, 34, 0.24)',
 			text: '#1E2722',

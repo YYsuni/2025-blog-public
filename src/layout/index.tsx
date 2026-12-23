@@ -16,7 +16,7 @@ import { BambooScrollRail } from '@/components/bamboo-scroll-rail'
 export default function Layout({ children }: PropsWithChildren) {
 	useCenterInit()
 	useSizeInit()
-	const { cardStyles, siteContent, regenerateKey } = useConfigStore()
+	const { siteContent, regenerateKey } = useConfigStore()
 	const { maxSM, init } = useSize()
 	const activeThemeId = getActiveThemeId(siteContent)
 
@@ -58,15 +58,13 @@ export default function Layout({ children }: PropsWithChildren) {
 					}}
 				/>
 			)}
-			{!currentBackgroundImage && (
-				<ThemeBackground themeId={activeThemeId} bubbleColors={siteContent.backgroundColors} regenerateKey={regenerateKey} />
-			)}
+			{!currentBackgroundImage && <ThemeBackground themeId={activeThemeId} bubbleColors={siteContent.backgroundColors} regenerateKey={regenerateKey} />}
 
 			<main className='relative z-10 h-full'>
 				{children}
 				<NavCard />
 
-				{!maxSM && cardStyles.musicCard?.enabled !== false && <MusicCard />}
+				{!maxSM && <MusicCard />}
 			</main>
 
 			<CommandPalette />

@@ -1,8 +1,8 @@
 import type React from 'react'
-import { Image as ImageIcon, LayoutGrid, Link2, Palette, Sliders, User } from 'lucide-react'
+import { Image as ImageIcon, Link2, Palette, Sliders, User } from 'lucide-react'
 import type { ArtImageUploads, BackgroundImageUploads, FileItem, SocialButtonImageUploads } from './site-settings'
 
-export type SectionId = 'profile' | 'media' | 'social' | 'color' | 'layout' | 'preferences'
+export type SectionId = 'profile' | 'media' | 'social' | 'color' | 'preferences'
 
 export const NAV_SECTIONS: Array<{
 	id: SectionId
@@ -15,7 +15,6 @@ export const NAV_SECTIONS: Array<{
 	{ id: 'media', label: '视觉素材', title: '视觉素材', desc: '管理首页首图插画与全站背景图片', icon: ImageIcon },
 	{ id: 'social', label: '社交外链', title: '社交外链', desc: '配置首页展示的个人主页与联系方式', icon: Link2 },
 	{ id: 'color', label: '主题风格', title: '主题风格', desc: '一键切换全局材质、线条、背景肌理与色彩氛围', icon: Palette },
-	{ id: 'layout', label: '首页布局', title: '首页布局', desc: '开关首页卡片、进入拖拽排版或微调尺寸位置', icon: LayoutGrid },
 	{ id: 'preferences', label: '功能偏好', title: '功能偏好', desc: '控制时钟、摘要展示与编辑交互', icon: Sliders }
 ]
 

@@ -1,19 +1,15 @@
 /* The home grid and the shared navigation and music cards live under the same main. */
 html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 	--paper-grain: url('/images/xuan-grain.svg');
-	--ink-rule: linear-gradient(90deg, #46685366, #46685308);
+	--ink-rule: linear-gradient(90deg, #b99752, #dfcc92 12%, #668d7744 35%, transparent);
 	--book-face: Georgia, 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
 
 	.card:not(.heartbeat-container) {
-		--paper: rgba(253, 250, 238, 0.77);
-		--illustration: none;
+		--paper: rgba(249, 251, 244, 0.88);
 		border-color: #435d482f;
-		background:
-			var(--illustration) left top / 38% auto no-repeat,
-			var(--paper-grain),
-			var(--paper);
+		background: var(--paper-grain), var(--paper);
 		box-shadow:
-			0 2px 3px #39432e09,
+			inset 0 1px #ffffffb0,
 			0 7px 16px -9px #39432e26 !important;
 		transition:
 			border-color 0.24s,
@@ -25,65 +21,56 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 		}
 	}
 
-	.card.home-profile,
 	.card.home-art {
-		--paper: rgba(255, 252, 242, 0.94);
+		--paper: rgba(253, 252, 245, 0.94);
 		&::before {
 			content: '';
 			inset: 5px;
+			border-radius: calc(var(--bamboo-radius) - 6px);
 			background: none;
-			border: 1px solid #47654c42;
+			border: 1px solid #ac894d66;
 		}
 	}
 	.card.home-profile {
-		--illustration: url('/images/ink-sprig.svg');
-		padding: 22px 14px;
+		--paper: linear-gradient(155deg, #fffef8f5 24%, #e4f0e7f5);
+		display: grid;
+		justify-items: center;
+		align-content: center;
+		gap: 12px;
+		padding: 16px;
 		& h1 {
-			font: 21px/1.28 var(--book-face);
-			margin-top: 8px;
-			letter-spacing: 0.015em;
+			margin: 0;
+			max-width: 100%;
+			overflow-wrap: anywhere;
+			font: 400 24px/1.28 var(--font-averia);
+			letter-spacing: normal;
+			color: #243d35;
 		}
 		& .text-linear {
-			font-style: italic;
-			color: var(--color-brand);
 			background: none;
+			color: var(--color-brand);
 			-webkit-text-fill-color: currentColor;
 		}
 		& .hi-card-avatar-frame {
 			padding: 4px;
-			background: #faf8ee;
+			background: #fffef8;
 			border-radius: 50%;
+			border-color: #49665026;
+			box-shadow: 0 5px 16px #25463514;
 			&::after {
 				content: none;
 			}
 		}
 		& .hi-card-avatar {
+			display: block;
 			border-radius: 50% !important;
-		}
-		&::after {
-			content: '竹';
-			inset: 22px 21px auto auto;
-			width: 24px;
-			height: 26px;
-			text-align: center;
-			font:
-				bold 17px/24px KaiTi,
-				STKaiti,
-				serif;
-			background: #a04431;
-			color: #fff8e8;
-			border: 1px solid #a04431;
-			box-shadow: inset 0 0 0 1px #fff8e8;
-			border-radius: 3px 2px 4px 2px;
-			rotate: -5deg;
-			opacity: 0.92;
 		}
 	}
 	.card.home-art {
 		padding: 12px;
 	}
 	.home-art .art-card-img {
-		border-radius: 1px !important;
+		border-radius: 6px !important;
 		outline: 1px solid #29452e36;
 	}
 	.card.home-article,
@@ -105,11 +92,11 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 			}
 		}
 		& .rounded-xl {
-			border-radius: 3px;
+			border-radius: 8px;
 		}
 	}
 	.card.home-article {
-		border-left: 3px double #53705b70;
+		border-left: 3px double #b2955e99;
 		& a > div:last-child {
 			min-width: 0;
 		}
@@ -138,39 +125,54 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 			rotate: -14deg;
 		}
 	}
-	.card.home-clock,
 	.card.home-filing {
-		background: radial-gradient(ellipse, #fffdf1a8, transparent 72%);
+		background: radial-gradient(ellipse, #f7fbf4ed, #f7fbf4a3 48%, transparent 74%);
 		border-color: transparent;
 		box-shadow: none !important;
 	}
-	.home-clock .card-rounded {
-		background: none;
-		container-type: inline-size;
-		border-radius: 0;
+	.card.home-clock {
+		padding: 0;
+		overflow: hidden;
+		background:
+			linear-gradient(115deg, #123e34ed, #215549ce),
+			url('/images/art/bamboo-lake.webp') center / cover;
+		& .card-rounded {
+			background: none;
+			color: #fffdf0;
+			gap: 12px;
+			border-radius: inherit;
+			transition: background 180ms;
+			&:hover,
+			&:focus-visible {
+				background: #ffffff0d;
+				outline-offset: -4px;
+			}
+		}
 	}
 	.home-time {
-		font: min(54px, 22cqi) / 1 var(--book-face);
+		text-align: center;
+		font: 500 30px/1.2 var(--font-sans);
+		letter-spacing: -0.045em;
 		font-variant-numeric: tabular-nums;
-		color: #223e31;
 		white-space: nowrap;
 		& small {
-			font-size: 55%;
-			color: var(--color-secondary);
+			font-size: 14px;
+			letter-spacing: 0;
 		}
-		&::after {
-			content: '';
+		& span {
 			display: block;
-			margin: 10px auto 0;
-			height: 1px;
-			background: linear-gradient(90deg, transparent, #38594288, transparent);
+			margin-top: 7px;
+			font: 14px/1.4 var(--book-face);
+			color: #f6dfac;
+			letter-spacing: 0.32em;
+			text-indent: 0.32em;
 		}
 	}
 	.home-social :is(a, button) {
 		color: #294f3d;
 		border: 1px solid #3d62484a;
 		background: var(--paper-grain), #fcf9ecb8;
-		border-radius: 3px;
+		border-radius: 8px;
 		box-shadow: none !important;
 	}
 	.home-settings {
@@ -187,65 +189,23 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 	.music-progress-track {
 		height: 3px;
 	}
-	.brand-btn {
-		font-family: var(--book-face);
-		letter-spacing: 0.06em;
-		box-shadow: none !important;
-	}
 	.home-write {
-		position: relative;
-		width: 124px;
-		height: 42px;
+		width: 116px;
+		height: 40px;
 		justify-content: center;
 		padding: 0;
-		color: #fff9e8;
-		font-size: 15px;
-		letter-spacing: 0.12em;
-		border: 1px solid #204737;
-		border-radius: 3px 6px 3px 5px;
+		color: #234f40;
+		font: 500 14px/1 var(--font-sans);
+		letter-spacing: 0.04em;
+		border: 1px solid #38624e40;
+		border-radius: 13px;
 		corner-shape: initial;
-		background: var(--paper-grain), linear-gradient(110deg, #38664e, #1d493a);
-		box-shadow: 0 3px 7px #223e3124 !important;
-
-		&::before,
-		&::after {
-			position: absolute;
-			pointer-events: none;
-		}
-		&::before {
-			content: '';
-			inset: 3px;
-			border: 1px solid #f8edcb70;
-			border-radius: 1px 4px 1px 3px;
-		}
-		&::after {
-			content: '文';
-			right: -4px;
-			bottom: -3px;
-			width: 17px;
-			text-align: center;
-			font: 12px/17px KaiTi, STKaiti, serif;
-			letter-spacing: 0;
-			color: #fff8e8;
-			background: #a04431;
-			border: 1px solid #a04431;
-			box-shadow: inset 0 0 0 1px #fff8e8;
-			border-radius: 2px;
-			rotate: -6deg;
-		}
-		& svg {
-			width: 21px;
-			height: 21px;
-		}
-		& path {
-			fill: currentColor;
-		}
+		background: #fafcf5ed;
+		box-shadow: 0 3px 10px #2441300e !important;
 		&:hover,
 		&:focus-visible {
-			background: var(--paper-grain), #194333;
-			&::before {
-				border-color: #f8edcbc9;
-			}
+			color: #fffdf4;
+			background: #285747;
 		}
 	}
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {

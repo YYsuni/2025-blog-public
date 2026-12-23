@@ -2,7 +2,7 @@ import { commitFiles, fileTreeItem } from '@/lib/github-commit'
 import type { TreeItem } from '@/lib/github-client'
 import { fileToBase64NoPrefix } from '@/lib/file-utils'
 import { toast } from 'sonner'
-import type { SiteContent, CardStyles } from '@/stores/config-store'
+import type { SiteContent } from '@/stores/config-store'
 import type { FileItem, ArtImageUploads, SocialButtonImageUploads, BackgroundImageUploads } from '../config-dialog/site-settings'
 
 type ArtImageConfig = SiteContent['artImages'][number]
@@ -15,7 +15,6 @@ function toPublicRepoPath(url: string): string {
 
 export async function pushSiteContent(
 	siteContent: SiteContent,
-	cardStyles: CardStyles,
 	faviconItem?: FileItem | null,
 	avatarItem?: FileItem | null,
 	artImageUploads?: ArtImageUploads,
@@ -97,7 +96,6 @@ export async function pushSiteContent(
 			}
 
 			treeItems.push(fileTreeItem('src/config/site-content.json', await ctx.blobFromJson(siteContent)))
-			treeItems.push(fileTreeItem('src/config/card-styles.json', await ctx.blobFromJson(cardStyles)))
 
 			return { treeItems }
 		}

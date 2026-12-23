@@ -20,7 +20,7 @@ import { useEffect, useState, useMemo, useRef } from 'react'
 import type React from 'react'
 import { toast } from 'sonner'
 import { useSize } from '@/hooks/use-size'
-import { HomeDraggableLayer } from './home-draggable-layer'
+import cardStyles from '@/config/card-styles.json'
 import { createPortal } from 'react-dom'
 
 type SocialButtonType =
@@ -50,7 +50,7 @@ interface SocialButtonConfig {
 
 export default function SocialButtons() {
 	const center = useCenterStore()
-	const { cardStyles, siteContent } = useConfigStore()
+	const { siteContent } = useConfigStore()
 	const { maxSM, init } = useSize()
 	const styles = cardStyles.socialButtons
 	const hiCardStyles = cardStyles.hiCard
@@ -104,8 +104,8 @@ export default function SocialButtons() {
 		}
 	}, [openDropdowns])
 
-	const x = styles.offsetX !== null ? center.x + styles.offsetX : center.x + hiCardStyles.width / 2 - styles.width
-	const y = styles.offsetY !== null ? center.y + styles.offsetY : center.y + hiCardStyles.height / 2 + CARD_SPACING
+	const x = center.x + hiCardStyles.width / 2 - styles.width
+	const y = center.y + hiCardStyles.height / 2 + CARD_SPACING
 
 	if (!showStates.container) return null
 
@@ -259,12 +259,10 @@ export default function SocialButtons() {
 	}
 
 	return (
-		<HomeDraggableLayer cardKey='socialButtons' x={x} y={y} width={styles.width} height={styles.height}>
-			<motion.div className='absolute max-sm:static' animate={{ left: x, top: y }} initial={{ left: x, top: y }}>
-				<div className='home-social absolute top-0 left-0 flex flex-row-reverse items-center gap-3 max-sm:static' style={{ width: styles.width }}>
-					{sortedButtons.map(button => renderButton(button))}
-				</div>
-			</motion.div>
-		</HomeDraggableLayer>
+		<motion.div className='absolute max-sm:static' animate={{ left: x, top: y }} initial={{ left: x, top: y }}>
+			<div className='home-social absolute top-0 left-0 flex flex-row-reverse items-center gap-3 max-sm:static' style={{ width: styles.width }}>
+				{sortedButtons.map(button => renderButton(button))}
+			</div>
+		</motion.div>
 	)
 }

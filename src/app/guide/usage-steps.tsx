@@ -44,7 +44,7 @@ export function UsageSteps({ expandedIds, onToggleExpand }: UsageStepsProps) {
 						</div>
 						<h3 className='text-primary text-sm font-semibold'>2. 六大可视化配置</h3>
 						<p className='text-secondary mt-1.5 text-xs leading-relaxed'>
-							首页按 <code className='rounded bg-black/5 px-1 font-mono'>Ctrl/⌘ + ,</code> 或点击配置按钮，即可在线修改基本资料、视觉素材、社交外链、5 套主题风格、首页卡片开关与拖拽排版、功能偏好。
+							首页按 <code className='rounded bg-black/5 px-1 font-mono'>Ctrl/⌘ + ,</code> 或点击配置按钮，即可在线修改基本资料、视觉素材、社交外链、5 套主题风格、功能偏好。
 						</p>
 					</div>
 
@@ -100,9 +100,9 @@ export function UsageSteps({ expandedIds, onToggleExpand }: UsageStepsProps) {
 				</div>
 
 				<div className='space-y-3'>
-					<AccordionItem title='首页卡片与布局文件位置' subtitle='src/app/(home)/ 目录（大部分卡片已支持网页端开关与拖拽）'>
+					<AccordionItem title='首页卡片与布局文件位置' subtitle='src/app/(home)/ 目录'>
 						<p className='text-secondary mb-2'>
-							现在首页的大部分卡片开关、位置拖拽、主题配色和头像资料都可以直接在网页端配置面板完成。如果你想改某张卡片的文案或结构，代码都在{' '}
+							首页卡片的尺寸和入场顺序由 <code>src/config/card-styles.json</code> 定义。要调整卡片的显示、位置或内容，请修改{' '}
 							<code className='rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs'>src/app/(home)</code> 目录（入口为{' '}
 							<code className='rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs'>src/app/(home)/page.tsx</code>），例如中间的问候卡片是{' '}
 							<code className='rounded bg-black/5 px-1.5 py-0.5 font-mono text-xs'>hi-card.tsx</code>。

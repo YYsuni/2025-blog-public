@@ -34,7 +34,7 @@
 		},
 		{
 			"id": "bamboo-ink",
-			"url": "/images/art/bamboo-ink.jpg"
+			"url": "/images/art/bamboo-lake.webp"
 		}
 	],
 	"currentArtImageId": "bamboo-ink",
@@ -73,7 +73,7 @@
 	"isCachePem": false,
 	"hideEditButton": false,
 	"themeId": "bamboo-ink",
-	"avatarVersion": 1797943393251,
+	"avatarVersion": 1798031264415,
 	"beian": {
 		"text": "",
 		"link": ""
