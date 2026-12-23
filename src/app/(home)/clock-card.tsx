@@ -74,7 +74,7 @@ const ticks = Array.from({ length: 60 }, (_, index) => {
 			transform={`rotate(${index * 6})`}
 			y1='-46'
 			y2={major ? -40 : -44}
-			stroke={major ? '#efd59a' : 'currentColor'}
+			stroke={major ? 'var(--clock-gold)' : 'currentColor'}
 			strokeWidth={major ? 1.8 : 1}
 			opacity={major ? 1 : 0.52}
 		/>
@@ -88,14 +88,21 @@ function BambooClock({ time, display, seconds }: { time: Date; display: string; 
 	return (
 		<>
 			<svg aria-hidden='true' width='94' height='94' viewBox='-50 -50 100 100' strokeLinecap='round'>
-				<circle r='49' stroke='#f5e0b060' fill='#143e3470' />
+				<defs>
+					<linearGradient id='jade-dial' x2='0.8' y2='1'>
+						<stop stopColor='#649a84' />
+						<stop offset='0.6' stopColor='#407864' />
+						<stop offset='1' stopColor='#305f53' />
+					</linearGradient>
+				</defs>
+				<circle r='49' stroke='#f2e1b4' fill='url(#jade-dial)' />
 				{ticks}
 				<g stroke='currentColor'>
 					<line y1='4' y2='-23' strokeWidth='4' transform={`rotate(${hour * 30 + minute / 2})`} />
 					<line y1='5' y2='-35' strokeWidth='2.4' transform={`rotate(${minute * 6})`} />
 				</g>
-				{seconds && <line y1='9' y2='-38' stroke='#f2c97b' transform={`rotate(${time.getSeconds() * 6})`} />}
-				<circle r='3.2' fill='#efcf89' />
+				{seconds && <line y1='9' y2='-38' stroke='var(--clock-gold)' transform={`rotate(${time.getSeconds() * 6})`} />}
+				<circle r='3.2' fill='var(--clock-gold)' />
 			</svg>
 			<time className='home-time' dateTime={seconds ? display + ':' + seconds : display}>
 				{display}

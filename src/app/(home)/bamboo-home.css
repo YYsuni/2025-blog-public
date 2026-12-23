@@ -38,41 +38,6 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 			}
 		}
 	}
-	.card.home-profile {
-		--paper: linear-gradient(155deg, #fffef8dc 24%, #e4f0e7a6);
-		display: grid;
-		justify-items: center;
-		align-content: center;
-		gap: 12px;
-		padding: 16px;
-		& h1 {
-			margin: 0;
-			max-width: 100%;
-			overflow-wrap: anywhere;
-			font: 400 24px/1.28 var(--font-averia);
-			letter-spacing: normal;
-			color: #243d35;
-		}
-		& .text-linear {
-			background: none;
-			color: var(--color-brand);
-			-webkit-text-fill-color: currentColor;
-		}
-		& .hi-card-avatar-frame {
-			padding: 4px;
-			background: #fffef8;
-			border-radius: 50%;
-			border-color: #49665026;
-			box-shadow: 0 5px 16px #25463514;
-			&::after {
-				content: none;
-			}
-		}
-		& .hi-card-avatar {
-			display: block;
-			border-radius: 50% !important;
-		}
-	}
 	.card.home-article,
 	.card.home-share,
 	.card.home-calendar {
@@ -132,20 +97,24 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 		box-shadow: none !important;
 	}
 	.card.home-clock {
+		--clock-gold: #ffe1a0;
+		--paper: linear-gradient(115deg, #a5cbbbc9, #edf5ebed 62%, #c1ddcebf);
+		border-color: #3c715734;
 		padding: 0;
 		overflow: hidden;
-		background:
-			linear-gradient(115deg, #123e34ed, #215549ce),
-			url('/images/art/bamboo-lake.webp') center / cover;
+		& svg {
+			color: #f4faf0;
+			filter: drop-shadow(0 3px 4px #204f3e29);
+		}
 		& .card-rounded {
 			background: none;
-			color: #fffdf0;
+			color: #264e41;
 			gap: 12px;
 			border-radius: inherit;
 			transition: background 180ms;
 			&:hover,
 			&:focus-visible {
-				background: #ffffff0d;
+				background: #ffffff1f;
 				outline-offset: -4px;
 			}
 		}
@@ -164,7 +133,7 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 			display: block;
 			margin-top: 7px;
 			font: 14px/1.4 var(--book-face);
-			color: #f6dfac;
+			color: #526c60;
 			letter-spacing: 0.32em;
 			text-indent: 0.32em;
 		}
@@ -254,7 +223,7 @@ html[data-theme='bamboo-ink'] main:has(> .home-cards) {
 	.card:is(.home-article, .home-share, .home-calendar):is(:hover, :focus-within) > :is(h2, h3)::after {
 		transform: scaleX(1);
 	}
-	.card.squircle:not(.home-filing):is(:hover, :focus-within) {
+	.card.squircle:not(.home-filing, .home-profile):is(:hover, :focus-within) {
 		border-color: #45644f42;
 		box-shadow:
 			inset 0 1px #ffffff75,

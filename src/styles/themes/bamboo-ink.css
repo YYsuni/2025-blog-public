@@ -205,41 +205,6 @@ html[data-theme='bamboo-ink'] .brand-btn:hover {
 	border-color: #2f634a;
 }
 
-/* Chinese matted album-leaf (鏂楁柟鍐岄〉) framing for HiCard avatar in bamboo-ink */
-html[data-theme='bamboo-ink'] .hi-card-avatar-frame {
-	padding: 6px;
-	border-radius: 10px;
-	background: #f0f1ea;
-	border: 1px solid rgba(55, 107, 82, 0.32);
-	box-shadow:
-		inset 0 0 0 1px rgba(255, 255, 255, 0.65),
-		0 1px 0 rgba(30, 39, 34, 0.06);
-	transition: border-color 0.25s ease;
-}
-
-html[data-theme='bamboo-ink'] .hi-card-avatar-frame::after {
-	content: '';
-	position: absolute;
-	right: 3px;
-	bottom: 3px;
-	width: 7px;
-	height: 7px;
-	border-radius: 1px;
-	background: rgba(184, 74, 57, 0.85);
-	box-shadow: 0 0 0 1.5px #f0f1ea;
-	pointer-events: none;
-}
-
-html[data-theme='bamboo-ink'] .hi-card-avatar-frame:hover {
-	border-color: rgba(55, 107, 82, 0.58);
-}
-
-html[data-theme='bamboo-ink'] .hi-card-avatar {
-	border-radius: 6px !important;
-	border: 1px solid rgba(55, 107, 82, 0.18);
-	box-shadow: none !important;
-}
-
 html[data-theme='bamboo-ink'] .nav-card-avatar {
 	border-radius: 8px !important;
 	padding: 2px;

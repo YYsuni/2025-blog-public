@@ -1,0 +1,70 @@
+html[data-theme='bamboo-ink'] main:has(> .home-cards) .card.squircle.home-profile {
+	padding: 0;
+	overflow: visible;
+	z-index: 1;
+	--paper: linear-gradient(135deg, #f9fcf7ea, #ebf5efc9 62%, #d8eae0ce);
+}
+
+.jade-portrait {
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	place-items: center;
+	align-content: center;
+	height: 100%;
+	gap: 14px;
+	padding: 12px;
+	border-radius: inherit;
+
+	/* 与页面共用竹影，向头像和文字所在的中心逐渐淡出。 */
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		background: url('/images/bamboo-blossom.webp') center 7% / cover no-repeat;
+		mask-image: radial-gradient(ellipse at 46% 57%, transparent 24%, #0002 48%, #000 83%);
+		opacity: 0.7;
+		pointer-events: none;
+	}
+
+	& canvas {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: min(100vw, calc(100% + 64px));
+		height: calc(100% + 64px);
+		translate: -50% -50%;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	& .hi-card-avatar-frame {
+		display: block;
+		padding: 5px;
+		background: #fffdf4;
+		border-radius: 50%;
+		box-shadow:
+			inset 0 0 0 1px #c5ac7659,
+			0 3px 4px #174a3112,
+			0 12px 20px -9px #214b3854;
+		outline-offset: 6px;
+	}
+	& .hi-card-avatar {
+		display: block;
+		box-shadow: none !important;
+	}
+	& h1.font-averia {
+		margin: 0;
+		max-width: 100%;
+		overflow-wrap: anywhere;
+		font: 600 clamp(19px, 6vw, 24px) / 1.22 var(--font-averia);
+		letter-spacing: normal;
+		color: #233f35;
+	}
+	& .text-linear {
+		background: linear-gradient(120deg, #21684f, #408b69, #154939);
+		background-clip: text;
+	}
+}
