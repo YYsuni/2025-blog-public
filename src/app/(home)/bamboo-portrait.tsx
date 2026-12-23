@@ -3,6 +3,11 @@ import { useReducedMotion } from 'motion/react'
 import { paintPortrait } from './portrait-canvas'
 import './bamboo-profile.css'
 
+// 两道金线共用头像外围的 276° 圆弧，在左下方沿切线飞出。
+const orbit = '197.89 157.51 A73 73 0 1 0 110.85 113.16'
+const flight = `M-225 172 C-125 4 72 191.24 ${orbit} C141.36 192.65 293 172 427 42 Q494 -23 570 5`
+const trail = `M-220 179 C-110 5 80 189.1 ${orbit} C140.96 191.59 293 183 427 49 Q494 -18 570 9`
+
 export default function BambooPortrait({ children }: PropsWithChildren) {
 	const ref = useRef<HTMLCanvasElement>(null)
 	const reduced = useReducedMotion()
@@ -82,6 +87,15 @@ export default function BambooPortrait({ children }: PropsWithChildren) {
 	return (
 		<div className='jade-portrait'>
 			{children}
+			<svg className='opening-brush' viewBox='0 0 358 286' fill='none' aria-hidden='true'>
+				<path pathLength='1' d={flight} />
+				<path pathLength='1' d={trail} />
+				<g style={{ offsetPath: `path('${flight}')` }} stroke='none'>
+					<path d='M-25 5Q-7 -10 15 0Q-2 9 -25 5' fill='#468468' />
+					<path d='M-25 5Q-7 -10 15 0Q-2 -2 -25 5' fill='#91b799' />
+					<path d='M-27 6Q-5 -2 13 0' stroke='#f4d994' strokeWidth='.9' />
+				</g>
+			</svg>
 			<canvas ref={ref} aria-hidden='true' />
 		</div>
 	)

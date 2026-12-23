@@ -1,7 +1,7 @@
 import { useCenterStore } from '@/hooks/use-center'
 import GithubSVG from '@/svgs/github.svg'
 import { ANIMATION_DELAY, CARD_SPACING } from '@/consts'
-import { useConfigStore } from '@/stores/config-store'
+import { getActiveThemeId, useConfigStore } from '@/stores/config-store'
 import JuejinSVG from '@/svgs/juejin.svg'
 import EmailSVG from '@/svgs/email.svg'
 import XSVG from '@/svgs/x.svg'
@@ -51,6 +51,7 @@ interface SocialButtonConfig {
 export default function SocialButtons() {
 	const center = useCenterStore()
 	const { siteContent } = useConfigStore()
+	const bamboo = getActiveThemeId(siteContent) === 'bamboo-ink'
 	const { maxSM, init } = useSize()
 	const styles = cardStyles.socialButtons
 	const hiCardStyles = cardStyles.hiCard
@@ -68,6 +69,7 @@ export default function SocialButtons() {
 	const buttonRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
 	useEffect(() => {
+		if (bamboo) return
 		const baseDelay = order * ANIMATION_DELAY * 1000
 
 		sortedButtons.forEach((button, index) => {
@@ -80,7 +82,7 @@ export default function SocialButtons() {
 		setTimeout(() => {
 			setShowStates(prev => ({ ...prev, container: true }))
 		}, baseDelay)
-	}, [order, delay, sortedButtons])
+	}, [order, delay, sortedButtons, bamboo])
 
 	useEffect(() => {
 		const handleClickOutside = (e: MouseEvent) => {
@@ -107,7 +109,7 @@ export default function SocialButtons() {
 	const x = center.x + hiCardStyles.width / 2 - styles.width
 	const y = center.y + hiCardStyles.height / 2 + CARD_SPACING
 
-	if (!showStates.container) return null
+	if (bamboo ? !init : !showStates.container) return null
 
 	const iconMap: Record<SocialButtonType, React.ComponentType<{ className?: string }>> = {
 		github: GithubSVG,
@@ -128,10 +130,10 @@ export default function SocialButtons() {
 	}
 
 	const renderButton = (button: SocialButtonConfig) => {
-		if (!showStates[button.id]) return null
+		if (!bamboo && !showStates[button.id]) return null
 
 		const commonProps = {
-			initial: { opacity: 0, scale: 0.6 } as const,
+			initial: bamboo ? (false as const) : { opacity: 0, scale: 0.6 },
 			animate: { opacity: 1, scale: 1 } as const,
 			whileHover: { scale: 1.05 } as const,
 			whileTap: { scale: 0.95 } as const

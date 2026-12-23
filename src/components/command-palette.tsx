@@ -72,7 +72,7 @@ export function CommandPalette() {
 		const onKeyDown = (e: KeyboardEvent) => {
 			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
 				e.preventDefault()
-				setOpen(prev => !prev)
+				if (!document.body.inert) setOpen(prev => !prev)
 			} else if (e.key === 'Escape' && open) {
 				e.preventDefault()
 				setOpen(false)

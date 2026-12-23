@@ -124,7 +124,7 @@ export default function NavCard() {
 				height={size.height}
 				x={position.x}
 				y={position.y}
-				className={clsx('overflow-hidden', form === 'mini' && 'p-3', form === 'icons' && 'flex items-center gap-6 p-3')}>
+				className={clsx('home-nav overflow-hidden', form === 'mini' && 'p-3', form === 'icons' && 'flex items-center gap-6 p-3')}>
 				<Link className='flex items-center gap-3 whitespace-nowrap' href='/'>
 					<img
 						src={getAvatarUrl(siteContent)}

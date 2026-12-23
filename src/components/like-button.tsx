@@ -23,10 +23,10 @@ export default function LikeButton({ slug = 'yysuni', delay, className }: LikeBu
 	const [particles, setParticles] = useState<Array<{ id: number; x: number; y: number }>>([])
 
 	useEffect(() => {
-		setTimeout(() => {
-			setShow(true)
-		}, delay || 1000)
-	}, [])
+		if (delay === 0) return
+		const timer = setTimeout(() => setShow(true), delay ?? 1000)
+		return () => clearTimeout(timer)
+	}, [delay])
 
 	useEffect(() => {
 		if (justLiked) {
@@ -77,10 +77,10 @@ export default function LikeButton({ slug = 'yysuni', delay, className }: LikeBu
 
 	const count = typeof fetchedCount === 'number' ? fetchedCount : null
 
-	if (show)
+	if (show || delay === 0)
 		return (
 			<motion.button
-				initial={{ opacity: 0, scale: 0.6 }}
+				initial={delay === 0 ? false : { opacity: 0, scale: 0.6 }}
 				animate={{ opacity: 1, scale: 1 }}
 				whileHover={{ scale: 1.05 }}
 				whileTap={{ scale: 0.95 }}

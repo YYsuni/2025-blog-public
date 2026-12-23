@@ -134,7 +134,13 @@ export default function MusicCard() {
 	}
 
 	return (
-		<Card order={styles.order} width={styles.width} height={styles.height} x={x} y={y} className={clsx('flex items-center gap-3', !isHomePage && 'fixed')}>
+		<Card
+			order={styles.order}
+			width={styles.width}
+			height={styles.height}
+			x={x}
+			y={y}
+			className={clsx('home-music flex items-center gap-3', !isHomePage && 'fixed')}>
 			<MusicSVG className='h-8 w-8' />
 
 			<div className='flex-1'>

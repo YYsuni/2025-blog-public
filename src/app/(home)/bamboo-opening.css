@@ -1,0 +1,196 @@
+/* 所有卡片先占好最终位置，整段开场结束后再开放交互。 */
+.opening-brush {
+	display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html[data-theme='bamboo-ink']:has(.home-cards[data-opening]) {
+		--arrive: cubic-bezier(0.19, 0.78, 0.24, 1);
+		overflow: hidden;
+
+		/* 竹影显现，金线从头像旁掠过。 */
+		.bamboo-landscape {
+			animation: bamboo-dawn 1550ms var(--arrive) backwards;
+		}
+		.home-profile {
+			animation: bamboo-arrive 800ms var(--arrive) 90ms backwards;
+		}
+		.opening-brush {
+			position: absolute;
+			inset: 0;
+			display: block;
+			width: 100%;
+			height: 100%;
+			overflow: visible;
+			pointer-events: none;
+			stroke: #b78b40;
+			stroke-width: 1.5;
+			stroke-linecap: round;
+			& > path {
+				stroke-dasharray: 0.19 1;
+				animation: bamboo-trace 1450ms ease-in-out both;
+			}
+			& > path + path {
+				stroke: #fff1b9;
+				stroke-width: 2;
+				animation-delay: 45ms;
+			}
+			& g {
+				offset-anchor: 0 0;
+				animation: bamboo-flight 1450ms ease-in-out both;
+			}
+		}
+		.hi-card-avatar-frame {
+			animation: bamboo-portrait 720ms var(--arrive) 340ms backwards;
+		}
+		.jade-portrait canvas {
+			animation: bamboo-bloom 860ms var(--arrive) 460ms backwards;
+		}
+		.jade-portrait h1 {
+			animation: bamboo-arrive 600ms var(--arrive) 560ms backwards;
+		}
+
+		/* 画卷展开，两侧向外舒展。 */
+		.home-art {
+			animation: bamboo-unfold 850ms var(--arrive) 680ms backwards;
+		}
+		:is(.home-nav, .home-clock, .home-calendar, .home-article, .home-share, .home-music, .home-actions, .home-like, .home-filing, .home-social > *) {
+			animation: bamboo-arrive 620ms var(--arrive) var(--cue) backwards;
+		}
+		.home-nav {
+			--cue: 820ms;
+			--from: 42px 0;
+		}
+		.home-clock {
+			--cue: 900ms;
+			--from: -36px 0;
+		}
+		.home-calendar {
+			--cue: 1020ms;
+			--from: -26px -12px;
+		}
+		.home-article {
+			--cue: 1100ms;
+			--from: 20px -18px;
+		}
+		.home-share {
+			--cue: 1220ms;
+		}
+		.home-music {
+			--cue: 1320ms;
+		}
+		.home-actions,
+		.home-filing {
+			--cue: 1430ms;
+		}
+		.home-social > * {
+			--cue: 1450ms;
+		}
+		.home-social > :nth-child(2) {
+			--cue: 1520ms;
+		}
+		.home-social > :nth-child(n + 3) {
+			--cue: 1590ms;
+		}
+		.home-like {
+			--cue: 1710ms;
+		}
+
+		@media (max-width: 859px) {
+			.opening-brush {
+				display: none;
+			}
+		}
+		/* 手机按纵向阅读顺序呈现。 */
+		@media (max-width: 639px) {
+			.home-art {
+				animation-delay: 80ms;
+			}
+			.home-nav {
+				--cue: 0ms;
+				--from: 0 -12px;
+			}
+			.home-profile {
+				animation-delay: 230ms;
+			}
+			.home-social > :nth-child(n),
+			.home-article,
+			.home-like,
+			.home-filing {
+				--cue: 820ms;
+				--from: 0 12px;
+			}
+		}
+	}
+}
+
+@keyframes bamboo-dawn {
+	from {
+		opacity: 0.16;
+		scale: 1.035;
+	}
+}
+@keyframes bamboo-arrive {
+	from {
+		visibility: hidden;
+		opacity: 0;
+		translate: var(--from, 0 22px);
+	}
+}
+@keyframes bamboo-unfold {
+	from {
+		visibility: hidden;
+		opacity: 0;
+		clip-path: inset(0 49% round 14px);
+	}
+	to {
+		opacity: 1;
+		clip-path: inset(0 round 14px);
+	}
+}
+@keyframes bamboo-portrait {
+	from {
+		opacity: 0;
+		scale: 0.74;
+		rotate: -6deg;
+	}
+	65% {
+		opacity: 1;
+		scale: 1.025;
+	}
+}
+@keyframes bamboo-bloom {
+	from {
+		opacity: 0;
+		scale: 0.88;
+		rotate: -4deg;
+	}
+}
+@keyframes bamboo-trace {
+	from {
+		stroke-dashoffset: 0.2;
+		opacity: 0;
+	}
+	20%,
+	72% {
+		opacity: 0.88;
+	}
+	to {
+		stroke-dashoffset: -0.81;
+		opacity: 0;
+	}
+}
+@keyframes bamboo-flight {
+	from {
+		offset-distance: 0%;
+		opacity: 0;
+	}
+	16%,
+	76% {
+		opacity: 1;
+	}
+	to {
+		offset-distance: 100%;
+		opacity: 0;
+	}
+}

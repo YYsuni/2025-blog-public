@@ -14,7 +14,7 @@ export default function WriteButton() {
 	const center = useCenterStore()
 	const { setConfigDialogOpen, siteContent } = useConfigStore()
 	const bamboo = getActiveThemeId(siteContent) === 'bamboo-ink'
-	const { maxSM } = useSize()
+	const { maxSM, init } = useSize()
 	const router = useRouter()
 	const styles = cardStyles.writeButtons
 	const hiCardStyles = cardStyles.hiCard
@@ -23,25 +23,26 @@ export default function WriteButton() {
 	const [show, setShow] = useState(false)
 
 	useEffect(() => {
+		if (bamboo) return
 		const timer = setTimeout(() => setShow(true), styles.order * ANIMATION_DELAY * 1000)
 		return () => clearTimeout(timer)
-	}, [styles.order])
+	}, [styles.order, bamboo])
 
 	if (maxSM) return null
 
-	if (!show) return null
+	if (bamboo ? !init : !show) return null
 
 	const x = center.x + CARD_SPACING + hiCardStyles.width / 2
 	const y = center.y - clockCardStyles.offset - styles.height - CARD_SPACING / 2 - clockCardStyles.height
 	const buttonMotion = {
-		initial: { opacity: 0, scale: bamboo ? 1 : 0.6 },
+		initial: bamboo ? (false as const) : { opacity: 0, scale: 0.6 },
 		animate: { opacity: 1, scale: 1 },
 		whileHover: bamboo ? undefined : { scale: 1.05 },
 		whileTap: bamboo ? undefined : { scale: 0.95 }
 	}
 
 	return (
-		<motion.div initial={{ left: x, top: y }} animate={{ left: x, top: y }} className='absolute flex items-center gap-4'>
+		<motion.div initial={{ left: x, top: y }} animate={{ left: x, top: y }} className='home-actions absolute flex items-center gap-4'>
 			<motion.button
 				onClick={() => router.push('/write')}
 				{...buttonMotion}
