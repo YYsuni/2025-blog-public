@@ -94,7 +94,7 @@ html[data-theme='bamboo-ink'] .card.static {
 	position: relative !important;
 }
 
-/* Delicate Chinese double-line corner ticks + cinnabar seal mark at top-right */
+/* Ink corner ticks */
 html[data-theme='bamboo-ink'] .card:not(.heartbeat-container)::before {
 	content: '';
 	position: absolute;
@@ -102,9 +102,7 @@ html[data-theme='bamboo-ink'] .card:not(.heartbeat-container)::before {
 	border-radius: calc(var(--bamboo-radius) - 5px);
 	pointer-events: none;
 	background:
-		/* Subtle cinnabar red seal dot at top-right */
-		linear-gradient(rgba(184, 74, 57, 0.72), rgba(184, 74, 57, 0.72)) calc(100% - 2px) 2px / 4px 4px no-repeat,
-		/* Delicate ink corner ticks */ linear-gradient(to right, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 0 0 / 100% 1px no-repeat,
+		linear-gradient(to right, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 0 0 / 100% 1px no-repeat,
 		linear-gradient(to bottom, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 0 0 / 1px 100% no-repeat,
 		linear-gradient(to left, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 100% 100% / 100% 1px no-repeat,
 		linear-gradient(to top, rgba(31, 40, 35, 0.34) 8px, transparent 8px) 100% 100% / 1px 100% no-repeat;
@@ -205,10 +203,6 @@ html[data-theme='bamboo-ink'] .brand-btn {
 html[data-theme='bamboo-ink'] .brand-btn:hover {
 	background: #2f634a;
 	border-color: #2f634a;
-}
-
-html[data-theme='bamboo-ink'] .art-card-img {
-	border-radius: 6px !important;
 }
 
 /* Chinese matted album-leaf (鏂楁柟鍐岄〉) framing for HiCard avatar in bamboo-ink */

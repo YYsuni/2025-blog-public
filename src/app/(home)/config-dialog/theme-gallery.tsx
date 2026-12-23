@@ -86,7 +86,6 @@ function ThemeMiniature({ preset }: { preset: ThemePreset }) {
 					<div
 						className='relative col-span-5 flex flex-col justify-between rounded-lg border p-2.5 backdrop-blur-[2px]'
 						style={{ backgroundColor: preview.card, borderColor: 'rgba(31,40,35,0.2)' }}>
-						<span className='pointer-events-none absolute top-1.5 right-1.5 h-1.5 w-1.5 bg-[#B84A39]/80' />
 						<span className='h-1.5 w-8' style={{ backgroundColor: preview.accent }} />
 						<div className='space-y-1'>
 							<div className='h-1 w-full bg-[#1e2924]/22' />
@@ -96,7 +95,6 @@ function ThemeMiniature({ preset }: { preset: ThemePreset }) {
 					<div
 						className='relative col-span-7 flex flex-col justify-center gap-1.5 rounded-lg border p-2.5 backdrop-blur-[2px]'
 						style={{ backgroundColor: preview.card, borderColor: 'rgba(31,40,35,0.2)' }}>
-						<span className='pointer-events-none absolute top-1.5 right-1.5 h-1.5 w-1.5 bg-[#B84A39]/80' />
 						<span className='pointer-events-none absolute top-2 bottom-2 left-0 w-[1.5px] bg-[#3E7B5E]/45' />
 						<div className='h-2 w-16 bg-[#1e2924]/70' />
 						<div className='h-1 w-24 bg-[#1e2924]/25' />

@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { motion } from 'motion/react'
 import { toast } from 'sonner'
 import { DialogModal } from '@/components/dialog-modal'
 import { useAuthStore } from '@/hooks/use-auth'
@@ -25,6 +24,7 @@ import { ThemeGallery } from './theme-gallery'
 import { PreferencesSection } from './preferences-section'
 import { DARK_SETTINGS_VARS, LIGHT_SETTINGS_VARS, NAV_SECTIONS, revokeUploadUrls, type SectionId } from './constants'
 import { cn } from '@/lib/utils'
+import './bamboo-settings.css'
 
 interface ConfigDialogProps {
 	open: boolean
@@ -163,7 +163,8 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 	}
 
 	const currentMeta = NAV_SECTIONS.find(s => s.id === activeSection) || NAV_SECTIONS[0]
-	const isDarkSettings = Boolean(getThemePreset(getActiveThemeId(formData)).isDark)
+	const theme = getThemePreset(getActiveThemeId(formData))
+	const isBamboo = theme.id === 'bamboo-ink'
 	const buttonText = isAuth ? '保存更改' : '导入密钥并保存'
 
 	return (
@@ -183,15 +184,19 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 			<DialogModal
 				open={open}
 				onClose={handleCancel}
-				style={isDarkSettings ? DARK_SETTINGS_VARS : LIGHT_SETTINGS_VARS}
+				style={isBamboo ? undefined : theme.isDark ? DARK_SETTINGS_VARS : LIGHT_SETTINGS_VARS}
 				className={cn(
 					'static! flex h-[82vh] max-h-[760px] w-[840px] max-w-[94vw] flex-col overflow-hidden rounded-[24px] border font-sans antialiased shadow-2xl md:flex-row',
-					isDarkSettings ? 'settings-dark border-sky-400/25 bg-[#102d39] text-[#f5f4e7]' : 'border-slate-200/90 bg-[#f8fafc] text-[#0f172a]'
+					isBamboo
+						? 'settings-bamboo'
+						: theme.isDark
+							? 'settings-dark border-sky-400/25 bg-[#102d39] text-[#f5f4e7]'
+							: 'border-slate-200/90 bg-[#f8fafc] text-[#0f172a]'
 				)}>
 				{/* Left sidebar rail */}
 				<aside className='flex shrink-0 flex-row gap-1 overflow-x-auto border-b border-slate-200/80 bg-[#eff3f7] p-3 md:w-[196px] md:flex-col md:border-r md:border-b-0 md:p-4'>
 					<div className='mb-3 hidden px-2.5 pt-1 md:block'>
-						<div className='text-primary text-sm font-semibold'>站点配置</div>
+						<div className='settings-title text-primary text-sm font-semibold'>站点配置</div>
 						<div className='mt-0.5 text-[11px] text-slate-500'>外观与偏好设置</div>
 					</div>
 
@@ -202,21 +207,15 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 							return (
 								<button
 									key={sec.id}
+									aria-current={isActive ? 'page' : undefined}
 									type='button'
 									onClick={() => setActiveSection(sec.id)}
 									className={cn(
 										'relative flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2 text-left text-xs font-medium transition-colors md:text-[13px]',
-										isActive ? 'text-primary' : 'text-slate-600 hover:bg-slate-200/55 hover:text-slate-900'
+										isActive ? 'text-primary bg-white shadow-xs' : 'text-slate-600 hover:bg-slate-200/55 hover:text-slate-900'
 									)}>
-									{isActive && (
-										<motion.div
-											layoutId='config-sidebar-active'
-											transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-											className='absolute inset-0 rounded-xl bg-white shadow-[0_1px_3px_rgba(15,23,42,0.08)]'
-										/>
-									)}
-									<Icon className={cn('relative z-10 h-4 w-4 shrink-0', isActive ? 'text-brand' : 'text-slate-400')} />
-									<span className='relative z-10 whitespace-nowrap'>{sec.label}</span>
+									<Icon className={cn('h-4 w-4 shrink-0', isActive ? 'text-brand' : 'text-slate-400')} />
+									<span className='whitespace-nowrap'>{sec.label}</span>
 								</button>
 							)
 						})}
@@ -224,12 +223,12 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 				</aside>
 
 				{/* Right content area */}
-				<div className='flex min-h-0 flex-1 flex-col bg-[#f8fafc]'>
+				<div className='settings-body flex min-h-0 flex-1 flex-col bg-[#f8fafc]'>
 					{/* Section header */}
-					<div className='shrink-0 border-b border-slate-200/75 bg-white/70 px-6 py-4 backdrop-blur-sm'>
+					<header className='shrink-0 border-b border-slate-200/75 bg-white/70 px-6 py-4 backdrop-blur-sm'>
 						<h2 className='text-primary text-base font-semibold'>{currentMeta.title}</h2>
 						<p className='mt-0.5 text-xs text-slate-500'>{currentMeta.desc}</p>
-					</div>
+					</header>
 
 					{/* Scrollable canvas */}
 					<div className='scrollbar-none min-h-0 flex-1 overflow-y-auto px-6 py-5'>
@@ -282,7 +281,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 					</div>
 
 					{/* Sticky footer action bar */}
-					<div className='flex shrink-0 items-center justify-between gap-3 border-t border-slate-200/75 bg-white/85 px-6 py-3.5 backdrop-blur-sm'>
+					<footer className='flex shrink-0 items-center justify-between gap-3 border-t border-slate-200/75 bg-white/85 px-6 py-3.5 backdrop-blur-sm'>
 						<button
 							type='button'
 							onClick={handlePreview}
@@ -302,7 +301,7 @@ export default function ConfigDialog({ open, onClose }: ConfigDialogProps) {
 								{isSaving ? '保存中...' : buttonText}
 							</button>
 						</div>
-					</div>
+					</footer>
 				</div>
 			</DialogModal>
 		</>

@@ -1,0 +1,76 @@
+/* The dialog follows its draft theme, independently of the page behind it. */
+.settings-bamboo {
+	--color-primary: #203e34;
+	--color-secondary: #52695e;
+	--color-border: #cbd9ce;
+	--color-card: #fffef9;
+	--color-bg: #eff4ee;
+	--color-brand: #255e49;
+	--color-brand-secondary: #80aa90;
+	--color-slate-50: #f3f7f1;
+	--color-slate-100: #e5eee5;
+	--color-slate-200: var(--color-border);
+	--color-slate-300: #a0b6a6;
+	--color-slate-400: #738a7b;
+	--color-slate-500: var(--color-secondary);
+	--color-slate-600: #425f51;
+	--color-slate-700: #314f42;
+	--color-slate-900: var(--color-primary);
+	--color-sky-50: #e7f2e9;
+	--color-sky-400: #63997d;
+	--color-sky-500: var(--color-brand);
+	--color-sky-600: #204f3d;
+	color: var(--color-primary);
+	background: var(--color-bg);
+	border-color: #f8faf1;
+	box-shadow: 0 24px 80px #163c2e38;
+
+	& > aside {
+		background: #e1ede2;
+	}
+	& nav [aria-current] {
+		color: var(--color-brand);
+		background: #ffffffb8;
+		box-shadow: none;
+	}
+	& .settings-body {
+		background: url('/images/xuan-grain.svg'), var(--color-bg);
+	}
+	& .rounded-2xl.bg-white,
+	& .settings-body > :is(header, footer) {
+		background: var(--color-card);
+	}
+	& h2,
+	& .settings-title {
+		font-family: 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
+		font-size: 18px;
+		letter-spacing: 0.08em;
+	}
+	& .settings-body > footer .brand-btn {
+		background: var(--color-brand);
+		color: #fffef5;
+		border: 1px solid transparent;
+		border-radius: 12px;
+		box-shadow: none;
+		&:hover {
+			background: #194635;
+		}
+	}
+	@media (min-width: 768px) {
+		& > aside {
+			background:
+				linear-gradient(#e1ede2 44%, #e1ede2dc 55%, #e1ede22b),
+				url('/images/bamboo-blossom.webp') right bottom / 100% auto no-repeat,
+				#e1ede2;
+		}
+	}
+	@media (max-width: 480px) {
+		& .settings-body > footer {
+			padding-inline: 12px;
+			gap: 4px;
+			& button {
+				padding-inline: 9px;
+			}
+		}
+	}
+}

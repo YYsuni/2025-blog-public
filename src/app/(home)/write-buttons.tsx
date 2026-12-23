@@ -1,5 +1,5 @@
 import { ANIMATION_DELAY, CARD_SPACING } from '@/consts'
-import { Feather } from 'lucide-react'
+import { Pen } from 'lucide-react'
 import PenSVG from '@/svgs/pen.svg'
 import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
@@ -23,7 +23,8 @@ export default function WriteButton() {
 	const [show, setShow] = useState(false)
 
 	useEffect(() => {
-		setTimeout(() => setShow(true), styles.order * ANIMATION_DELAY * 1000)
+		const timer = setTimeout(() => setShow(true), styles.order * ANIMATION_DELAY * 1000)
+		return () => clearTimeout(timer)
 	}, [styles.order])
 
 	if (maxSM) return null
@@ -32,28 +33,24 @@ export default function WriteButton() {
 
 	const x = center.x + CARD_SPACING + hiCardStyles.width / 2
 	const y = center.y - clockCardStyles.offset - styles.height - CARD_SPACING / 2 - clockCardStyles.height
+	const buttonMotion = {
+		initial: { opacity: 0, scale: bamboo ? 1 : 0.6 },
+		animate: { opacity: 1, scale: 1 },
+		whileHover: bamboo ? undefined : { scale: 1.05 },
+		whileTap: bamboo ? undefined : { scale: 0.95 }
+	}
 
 	return (
 		<motion.div initial={{ left: x, top: y }} animate={{ left: x, top: y }} className='absolute flex items-center gap-4'>
 			<motion.button
 				onClick={() => router.push('/write')}
-				initial={{ opacity: 0, scale: 0.6 }}
-				animate={{ opacity: 1, scale: 1 }}
-				whileHover={{ scale: 1.05 }}
-				whileTap={{ scale: 0.95 }}
-				style={{ boxShadow: 'inset 0 0 12px rgba(255, 255, 255, 0.4)' }}
-				className='home-write brand-btn whitespace-nowrap'>
-				{bamboo ? <Feather size={17} strokeWidth={1.65} aria-hidden /> : <PenSVG />}
+				{...buttonMotion}
+				style={bamboo ? undefined : { boxShadow: 'inset 0 0 12px rgba(255, 255, 255, 0.4)' }}
+				className={bamboo ? 'home-write' : 'home-write brand-btn whitespace-nowrap'}>
+				{bamboo ? <Pen size={16} strokeWidth={1.65} aria-hidden /> : <PenSVG />}
 				<span>写文章</span>
 			</motion.button>
-			<motion.button
-				initial={{ opacity: 0, scale: 0.6 }}
-				animate={{ opacity: 1, scale: 1 }}
-				whileHover={{ scale: 1.05 }}
-				whileTap={{ scale: 0.95 }}
-				onClick={() => setConfigDialogOpen(true)}
-				aria-label='打开站点设置'
-				className='home-settings p-2'>
+			<motion.button {...buttonMotion} onClick={() => setConfigDialogOpen(true)} aria-label='打开站点设置' className='home-settings p-2'>
 				<DotsSVG className='h-6 w-6' />
 			</motion.button>
 		</motion.div>
