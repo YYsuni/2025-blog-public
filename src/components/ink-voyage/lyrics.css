@@ -1,0 +1,142 @@
+.ink-line {
+	position: fixed;
+	pointer-events: none;
+	left: 0;
+	width: 100%;
+	--ink: #163f39;
+	--accent: #913e27;
+	--halo: #fffaeab3;
+	--unit: min(4.6vw, 7vh);
+	z-index: 21;
+	top: 10vh;
+	height: fit-content;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	color: var(--ink);
+	font:
+		500 var(--unit) / 1.13 'STKaiti',
+		'KaiTi',
+		'FangSong',
+		serif;
+	text-shadow: 0 1px 12px var(--halo);
+	white-space: nowrap;
+	translate: 0 calc(var(--out) * -0.2em);
+	&.ink-night {
+		--ink: #fff9e8;
+		--accent: #ffce87;
+		--halo: #0a243a9c;
+	}
+}
+.ink-phrase {
+	--elapsed: calc(var(--age) - var(--offset));
+	--sweep: clamp(0, calc((var(--elapsed) - 0.1) * 1.65), 1);
+	display: block;
+	font-size: 0.57em;
+	letter-spacing: 0.15em;
+	&:first-child {
+		translate: -2.7em 0;
+	}
+	&:last-child {
+		translate: 2.7em 0.15em;
+	}
+	& > span {
+		display: inline-block;
+		white-space: pre;
+		--p: clamp(0, calc((var(--elapsed) - var(--delay)) * 3.85), 1);
+		--rest: calc((1 - var(--p)) * (1 - var(--p)));
+		opacity: var(--p);
+		transform: translate(calc(var(--rest) * 0.42em), calc(var(--rest) * 0.35em));
+	}
+}
+.ink-accent {
+	position: relative;
+	font:
+		1.24em/1.22 'STXingkai',
+		'STKaiti',
+		'KaiTi',
+		serif;
+	letter-spacing: 0.05em;
+	rotate: -3deg;
+	padding: 0 0.18em;
+	margin: 0.045em 0;
+	& > span {
+		transform: translateY(calc(var(--rest) * -0.19em)) scale(calc(1 + var(--rest) * 0.42));
+	}
+	&::after {
+		content: '';
+		position: absolute;
+		bottom: 0.02em;
+		left: 0;
+		width: 100%;
+		height: 0.095em;
+		background: var(--accent);
+		opacity: 0.7;
+		transform-origin: left center;
+		transform: scaleX(var(--sweep));
+		clip-path: polygon(0 60%, 4% 27%, 32% 5%, 60% 11%, 100% 37%, 73% 38%, 92% 67%, 48% 46%, 23% 64%, 4% 100%);
+	}
+}
+.ink-chorus,
+.ink-finale {
+	.ink-phrase:first-child {
+		font-size: 0.72em;
+		translate: -2em 0;
+	}
+	.ink-accent {
+		font-size: 1.68em;
+		color: var(--accent);
+	}
+	.ink-accent > span {
+		transform: scale(calc(1 + var(--rest) * 0.83)) rotate(calc(var(--rest) * -9deg));
+	}
+}
+.ink-finale .ink-accent {
+	translate: 0 0;
+}
+.ink-chorus:not(.ink-quiet) .ink-phrase:first-child {
+	--hold: clamp(0, calc((0.68 - var(--age)) * 3.5), 1);
+	translate: calc((var(--hold) - 1) * 2em) calc(var(--hold) * 1.32em);
+	scale: calc(1 + var(--hold) * 1.9);
+	rotate: calc(var(--hold) * -5deg);
+	font-family: 'STXingkai', 'KaiTi', serif;
+}
+.ink-line[data-text*='雾散了'] .ink-accent {
+	letter-spacing: calc(0.05em + var(--sweep) * 0.32em);
+	filter: blur(calc((1 - var(--sweep)) * 5px));
+}
+.ink-line[data-text*='徘徊'] .ink-phrase:last-child {
+	translate: calc(2.7em - var(--sweep) * 1.5em) 0.2em;
+}
+.ink-quiet {
+	--unit: min(3.8vw, 5.3vh);
+	top: 17vh;
+	.ink-accent {
+		color: var(--ink);
+	}
+	.ink-accent::after {
+		display: none;
+	}
+}
+.ink-title {
+	top: 23vh;
+	.ink-accent {
+		translate: 0 0;
+		font-size: 1.5em;
+	}
+	.ink-phrase:last-child {
+		translate: 0 1em;
+		font-size: 0.33em;
+	}
+}
+.ink-break .ink-phrase > span {
+	translate: calc(var(--out) * var(--drift) * 0.38em) calc(var(--out) * var(--out) * 1em);
+	rotate: calc(var(--drift) * var(--out) * 12deg);
+}
+.ink-glimmer {
+	color: #fff3b9;
+	text-shadow:
+		0 0 0.24em #ffb435,
+		0 0 0.55em #f59338,
+		0 1px 5px #725137;
+}

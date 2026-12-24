@@ -1,0 +1,59 @@
+main.voyage-active {
+	overflow: clip;
+	.home-cards,
+	.home-nav,
+	&:not(.ink-docked) .home-music {
+		opacity: calc(1 - var(--ink-scene)) !important;
+	}
+	&:not(.ink-docked) .home-music {
+		transition: none !important;
+	}
+	&.ink-idle {
+		cursor: none;
+		.home-music:not(:has(:focus-visible)) {
+			opacity: 0 !important;
+			pointer-events: none;
+		}
+	}
+	&.ink-docked .home-music {
+		.voyage-close {
+			display: block;
+		}
+		transition: opacity 0.35s !important;
+		position: fixed;
+		top: auto !important;
+		left: 50% !important;
+		bottom: clamp(12px, 3vh, 36px);
+		translate: -50%;
+		z-index: 31;
+		padding: 10px 16px;
+		width: 342px !important;
+	}
+}
+.ink-stage {
+	pointer-events: none;
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: var(--ink-scene);
+}
+.ink-stage {
+	z-index: 18;
+}
+main.voyage-active::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 19;
+	background: var(--paper-grain);
+	opacity: var(--ink-scene);
+	pointer-events: none;
+}
+
+@media (max-height: 700px) {
+	main.voyage-active.ink-docked .home-music {
+		scale: 0.82;
+		bottom: 2px;
+	}
+}
