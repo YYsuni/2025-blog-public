@@ -18,7 +18,7 @@ export default function LikePosition() {
 
 	return (
 		<motion.div className='absolute max-sm:static' initial={{ left: x, top: y }} animate={{ left: x, top: y }}>
-			<LikeButton className='home-like' delay={bamboo ? 0 : cardStyles.shareCard.order * ANIMATION_DELAY * 1000} />
+			<LikeButton effect='ripple' className='home-like' delay={bamboo ? 0 : cardStyles.shareCard.order * ANIMATION_DELAY * 1000} />
 		</motion.div>
 	)
 }
