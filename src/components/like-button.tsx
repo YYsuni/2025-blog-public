@@ -85,6 +85,7 @@ export default function LikeButton({ slug = 'yysuni', delay, className }: LikeBu
 				whileHover={{ scale: 1.05 }}
 				whileTap={{ scale: 0.95 }}
 				aria-label='Like this post'
+				data-liked={liked}
 				onClick={handleLike}
 				className={clsx('card heartbeat-container relative overflow-visible rounded-full p-3', className)}>
 				<AnimatePresence>

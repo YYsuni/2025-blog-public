@@ -142,14 +142,14 @@ html[data-theme='bamboo-ink'] .card:not(.heartbeat-container):not(article):not(.
 }
 
 /* Quiet celadon circular like button */
-html[data-theme='bamboo-ink'] .heartbeat-container {
+html[data-theme='bamboo-ink'] .heartbeat-container:not(.article-like) {
 	border-radius: 9999px !important;
 	background: rgba(252, 253, 251, 0.85) !important;
 	border: 1px solid rgba(62, 123, 94, 0.28) !important;
 	box-shadow: none !important;
 }
 
-html[data-theme='bamboo-ink'] .like-count-badge {
+html[data-theme='bamboo-ink'] .heartbeat-container:not(.article-like) .like-count-badge {
 	background-color: #3e7b5e !important;
 	color: #fafbf9 !important;
 	box-shadow: none !important;

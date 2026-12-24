@@ -1,39 +1,62 @@
-html[data-theme='bamboo-ink'] :is(.article-like.heartbeat-container, .ink-scroll-top) {
-	display: grid;
-	place-items: center;
-	width: 48px;
-	height: 48px;
+html[data-theme='bamboo-ink'] .article-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+html[data-theme='bamboo-ink'] :is(.article-like, .ink-scroll-top) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
 	padding: 0;
-	border: none !important;
-	border-radius: 50%;
-	color: #214c3b;
-	background: #fcfaf0 url('/images/ink-ring.svg') center / contain no-repeat !important;
-	box-shadow: 0 2px 8px #1d382726 !important;
-	backdrop-filter: none;
+	border: 1px solid #285d4940;
+	border-radius: 12px;
+	color: #285d49;
+	background: url('/images/xuan-grain.svg') #fafbf4;
+	box-shadow:
+		inset 0 0 0 3px #ffffff80,
+		0 3px 10px #19382a10;
 	cursor: pointer;
 	transition:
-		color 180ms,
-		background-color 180ms;
+		background-color 180ms,
+		border-color 180ms;
 
 	&:hover {
-		color: #133929;
-		background-color: #e4eddf !important;
+		border-color: #285d4980;
+		background-color: #e3efe5;
 	}
 
 	&:focus-visible {
 		outline: 2px solid #285d49;
-		outline-offset: 4px;
+		outline-offset: 3px;
+	}
+}
+
+html[data-theme='bamboo-ink'] .article-like {
+	& .like-count-badge {
+		display: none;
+	}
+
+	& svg {
+		color: #ac493b;
+		fill: currentColor;
 	}
 
 	& .heartbeat {
-		width: 22px;
-		height: 22px;
-		color: #ad4939;
-		fill: #f5e2d6;
+		width: 20px;
+		height: 20px;
+		stroke-width: 1.75;
 	}
 
-	& .heartbeat.fill-rose-400 {
-		fill: currentColor;
+	&[data-liked='false'] .heartbeat {
+		fill: #ac493b12;
+	}
+
+	&[data-liked='true'] {
+		border-color: #ac493b59;
+		background-color: #fff3ea;
 	}
 }
 
@@ -43,11 +66,5 @@ html[data-theme='bamboo-ink'] :is(.article-like.heartbeat-container, .ink-scroll
 		z-index: 50;
 		right: 20px;
 		bottom: calc(28px + env(safe-area-inset-bottom));
-	}
-}
-
-@media (width >= 640px) and (height <= 740px) {
-	.ink-scroll-top {
-		margin-top: -8px;
 	}
 }

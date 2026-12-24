@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { motion } from 'motion/react'
+import { ArrowUpToLine } from 'lucide-react'
 import TopSVG from '@/svgs/top.svg'
 import { getActiveThemeId, useConfigStore } from '@/stores/config-store'
 import { cn } from '@/lib/utils'
@@ -47,13 +48,7 @@ export function ScrollTopButton({ className, delay }: ScrollTopButtonProps) {
 			aria-label='回到顶部'
 			title='回到顶部'
 			className={bamboo ? 'ink-scroll-top' : cn('card text-secondary static gap-2 rounded-full p-3 text-sm', className)}>
-			{bamboo ? (
-				<svg aria-hidden='true' viewBox='0 0 48 48' width='48' height='48' fill='currentColor'>
-					<path d='M14 24L24 14L34 24M24 15V34' fill='none' stroke='currentColor' strokeWidth='2.6' strokeLinecap='round' strokeLinejoin='round' />
-				</svg>
-			) : (
-				<TopSVG className='w-7' />
-			)}
+			{bamboo ? <ArrowUpToLine aria-hidden='true' size={20} strokeWidth={1.75} /> : <TopSVG className='w-7' />}
 		</motion.button>
 	)
 }
