@@ -56,7 +56,7 @@ export function ease(t: number, a: number, b: number) {
 export function score(t: number) {
 	const window = (a: number, b: number, c: number, d: number) => ease(t, a, b) * (1 - ease(t, c, d))
 	const storm = window(126, 142, 155, 160)
-	const dawn = ease(t, 176, 194)
+	const dawn = ease(t, 176, openSea + 2)
 	const solitude = window(156, 161, 175, 190)
 	const dusk = window(83, 94, 108, 118)
 	const dark = window(31, 39, 48, 59) * 0.69 + storm
@@ -66,11 +66,16 @@ export function score(t: number) {
 		active,
 		dark,
 		storm,
+		// Accumulate the extra travel instead of multiplying time by a fading speed.
+		wavePhase: t * 0.46 + 19 * ease(t, 126, 160),
 		dawn,
+		sunrise: ease(t, openSea - 10, openSea + 7),
 		solitude,
 		dusk,
 		fog: window(31, 35, 46, 52) + window(107, 112, 120, 126),
-		dust: window(57, 61, 77, 82) + window(134, 138, 151, 157) + window(184, 186, 189, 192),
+		dust: window(57, 61, departure, departure + 1.6) + window(134, 138, 151, 157) + window(184, 186, 189, 192),
+		release: ease(t, departure - 0.15, departure + 1.6) * (1 - ease(t, 86, 90)),
+		crest: window(tempest - 1.2, tempest, tempest + 0.2, tempest + 1.8),
 		winter: window(112, 117, 121, 125),
 		orbit: window(70, 73, 77, 80),
 		spark:

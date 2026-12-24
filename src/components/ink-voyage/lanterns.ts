@@ -77,7 +77,7 @@ export function wake(c: Context, h: number, s: Scene, x: number, y: number, size
 	for (let i = 0; i < 34; i++) {
 		const u = (seed(i) + t * 0.42) % 1
 		const side = i % 2 ? 1 : -1
-		c.globalAlpha = (1 - u) * (0.32 + 0.44 * speed)
+		c.globalAlpha = (1 - u) * Math.min(1, 0.32 + 0.44 * speed) * (1 - 0.86 * s.solitude)
 		c.strokeStyle = '#fff8df'
 		c.lineWidth = 1 + seed(i + 7) * 1.5
 		const dx = side * (24 + u * speed * 146) - u * speed * 62
@@ -88,14 +88,14 @@ export function wake(c: Context, h: number, s: Scene, x: number, y: number, size
 		c.stroke()
 	}
 	c.restore()
-	if (!storm && !surge) return
+	if (!storm && !surge && !s.crest) return
 	c.save()
 	for (let i = 0; i < 55; i++) {
 		const u = (seed(i + 31) + t * (0.7 + seed(i) * 0.55)) % 1
 		const side = i % 2 ? 1 : -1
 		const dx = x + side * size * (38 + u * (18 + seed(i) * 69))
-		const dy = y - h * (storm + surge) * 0.14 * u * (1 - u) * seed(i) + 12 * u
-		c.globalAlpha = (1 - u) * Math.min(1, storm + surge)
+		const dy = y - h * (storm + surge + s.crest * 2.4) * 0.14 * u * (1 - u) * seed(i) + 12 * u
+		c.globalAlpha = (1 - u) * Math.min(1, storm + surge + s.crest)
 		c.fillStyle = '#f6ffed'
 		c.beginPath()
 		c.arc(dx, dy, seed(i) * 2.1 + 0.4, 0, PI * 2)

@@ -5,16 +5,8 @@ import { ease, type Scene } from './score'
 type Context = CanvasRenderingContext2D
 const { sin, cos, PI } = Math
 
-function boat(c: Context, x: number, y: number, size: number, angle: number, sail: number, light: number) {
+function boat(c: Context, angle: number, sail: number, light: number) {
 	c.save()
-	c.translate(x, y)
-	c.scale(size, size)
-	c.strokeStyle = '#fffbe2ab'
-	for (let i = 0; i < 4; i++) {
-		c.beginPath()
-		c.ellipse(0, 5 + i * 3, 48 + i * 6, 3 + i, 0, 0.15, PI - 0.3)
-		c.stroke()
-	}
 	c.rotate(angle)
 	function fold(color: string, ...points: number[]) {
 		c.fillStyle = color
@@ -63,10 +55,31 @@ function boat(c: Context, x: number, y: number, size: number, angle: number, sai
 	c.fillRect(22, -24, 8, 9)
 	if (light > 0) {
 		glow(c, 26, -19, 64 * light, '#ffaf36dc')
-		c.globalAlpha = Math.min(1, light * 1.6)
+		c.globalAlpha *= Math.min(1, light * 1.6)
 		c.fillStyle = '#fffbca'
 		c.fillRect(23, -23, 6, 8)
 	}
+	c.restore()
+}
+
+function reflection(c: Context, angle: number, s: Scene) {
+	c.save()
+	c.fillStyle = '#173d4052'
+	c.beginPath()
+	c.ellipse(0, 5, 38, 4, 0, 0, 2 * PI)
+	c.fill()
+	// One mirrored hull, seen only through changing bands between ripples.
+	c.beginPath()
+	for (let i = 0; i < 22; i++) {
+		const v = i / 22
+		const shift = sin(i * 3 + s.t * 2.6)
+		c.rect(-45 + shift * 9, 6 + i * 3 + shift, 92, 2.4 - v * 1.8)
+	}
+	c.clip()
+	c.globalAlpha = 0.36 * (1 - s.storm * 0.82)
+	c.translate(0, 9)
+	c.scale(1, -0.68)
+	boat(c, angle, s.sail, 0)
 	c.restore()
 }
 
@@ -166,42 +179,41 @@ export function voyage(c: Context, w: number, h: number, s: Scene) {
 	}
 	const turn = ((t - 72) * PI) / 3
 	const x =
-		w *
-		(0.344 +
-			0.17 * ease(t, 3, 24) +
-			0.08 * orbit * (cos(turn) - 1) +
-			0.18 * ease(t, 79, 87) -
-			0.24 * ease(t, 94, 124) +
-			0.115 * dawn +
-			0.018 * returning +
-			0.035 * s.surge)
+		w * (0.344 + 0.17 * ease(t, 3, 24) + 0.08 * orbit * (cos(turn) - 1) + 0.18 * ease(t, 79, 87) - 0.24 * ease(t, 94, 124) + 0.115 * dawn + 0.011 * returning)
 	const wave = swell(x, h, 5, s)
 	const y = h * (0.785 + 0.065 * orbit * sin(turn) - 0.1 * solitude - 0.105 * dawn - 0.083 * returning) + wave
 	const size = Math.min(1.65, h / 570, w / 800) * (1 - 0.62 * solitude - 0.3 * dawn - 0.43 * returning)
-	const angle = Math.atan((swell(x + 40, h, 5, s) - swell(x - 40, h, 5, s)) / 80)
+	const half = 40 * size
+	const pitch = Math.atan((swell(x + half, h, 5, s) - swell(x - half, h, 5, s)) / (2 * half))
+	const angle = pitch + 0.54 * sin((t - 55) * 3) * ease(t, 54, 55) * (1 - ease(t, 55, 57))
 	const light = ease(t, 9.5, 10.2) * (1 - 0.98 * s.hush) * (0.62 + 0.14 * sin(t * 5.92) + fog * 0.45 + s.spark * 1.25)
-	carryFlame(c, w, h, s, x + 26 * size, y - 19 * size)
+	const lampX = 26 * cos(angle) + 19 * sin(angle)
+	const lampY = 26 * sin(angle) - 19 * cos(angle)
+	carryFlame(c, w, h, s, x + lampX * size, y + lampY * size)
 	wake(c, h, s, x, y, size)
 	c.save()
 	c.translate(x, y)
 	c.scale(size, size)
+	reflection(c, angle, s)
 	for (let i = 0; i < 17; i++) {
 		const u = i / 17
 		c.globalAlpha = (1 - u) * Math.min(0.94, light * 0.62)
 		c.fillStyle = '#ffda82'
-		c.fillRect(21 + sin(i * 4 + t * 2) * u * 16, 8 + i * 3.6, 7 + seed(i) * u * 34, 1.6)
+		const length = 7 + seed(i) * u * 34
+		c.fillRect(lampX - length / 2 + sin(i * 4 + t * 2) * u * 16, 8 + i * 3.6, length, 1.6)
 	}
+	c.globalAlpha = 1
+	boat(c, angle, s.sail, light)
 	c.restore()
-	boat(c, x, y, size, angle + 0.54 * sin((t - 55) * 3) * ease(t, 54, 55) * (1 - ease(t, 55, 57)), s.sail, light)
 	if (dust) {
 		c.font = '16px KaiTi, serif'
 		c.fillStyle = s.dark > 0.45 ? '#fff6d7' : '#344839'
 		const words = '旁观者千千万万笑着我的独白看客们三三两两谈论我的成败'
 		for (let i = 0; i < 150; i++) {
 			const a = i * 2.4 + t * (0.3 + seed(i) * 0.4)
-			const radius = (0.15 + 0.4 * seed(i + 17)) * (1 - 0.64 * orbit)
+			const radius = (0.15 + 0.4 * seed(i + 17)) * (1 - 0.64 * orbit) + s.release * (0.42 + 0.33 * seed(i))
 			c.globalAlpha = dust * (0.15 + seed(i) * 0.56)
-			const dx = x + w * cos(a) * radius,
+			const dx = x + w * (cos(a) * radius - s.release * 0.3),
 				dy = y - h * (0.18 * (1 - orbit) - sin(a) * radius)
 			if (i % 4) c.fillRect(dx, dy, 2, 2)
 			else c.fillText(words[i % words.length], dx, dy)

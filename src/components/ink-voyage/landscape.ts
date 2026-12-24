@@ -82,9 +82,39 @@ function flock(c: Context, w: number, h: number, s: Scene) {
 }
 
 // Shared swell for the boat and the crest just beneath the hull.
-export function swell(x: number, h: number, layer: number, { t, storm }: Scene) {
-	const phase = x * 0.009 + t * 0.46 + storm * (t - 145) + layer * 3
+export function swell(x: number, h: number, layer: number, { wavePhase, storm }: Scene) {
+	const phase = x * 0.009 + wavePhase + layer * 3
 	return (3 + storm * h * 0.057) * (sin(phase) + 0.35 * cos(phase * 2.7))
+}
+
+function sunlight(c: Context, w: number, h: number, x: number, r: number, s: Scene) {
+	if (!s.sunrise) return
+	const horizon = h * 0.58
+	c.save()
+	c.globalAlpha = s.sunrise * 0.54
+	const gold = c.createLinearGradient(0, horizon, 0, h)
+	gold.addColorStop(0, '#fff9d1')
+	gold.addColorStop(0.42, '#ffcd76aa')
+	gold.addColorStop(1, '#ffcc6700')
+	c.fillStyle = gold
+	c.beginPath()
+	c.moveTo(x - r * 0.26, horizon)
+	c.lineTo(x + r * 0.26, horizon)
+	c.lineTo(x + r * 2, h)
+	c.lineTo(x - r * 2, h)
+	c.fill()
+	// Stagger the glints so the path of light breaks up toward the viewer.
+	for (let i = 0; i < 110; i++) {
+		const depth = seed(i + 624)
+		const span = r * (0.35 + depth * 2.3)
+		const shimmer = sin(i * 4 + s.t * (1 + depth))
+		c.globalAlpha = s.sunrise * (0.48 + 0.38 * shimmer) * (1 - depth * 0.62)
+		c.fillStyle = i % 3 ? '#fffddd' : '#ffbc63'
+		c.beginPath()
+		c.ellipse(x + span * (seed(i + 82) - 0.5), horizon + depth * (h - horizon) + shimmer * 2, 2 + span * seed(i) * 0.29, 0.6 + depth, 0, 0, 2 * PI)
+		c.fill()
+	}
+	c.restore()
 }
 export function landscape(c: Context, w: number, h: number, s: Scene) {
 	const { t, dusk, dark, storm, dawn, solitude, winter } = s
@@ -105,15 +135,21 @@ export function landscape(c: Context, w: number, h: number, s: Scene) {
 	wash('#122735', '#64848a', '#0c2b36', dark)
 	wash('#e3e9e5', '#fffdf6', '#d2dfdb', solitude)
 	wash('#f0bf95', '#fff3c9', '#578383', dawn)
-	const sunX = w * (0.76 - 0.18 * dawn),
-		sunY = horizon - h * (0.24 * (1 - dawn) + 0.145 * dawn) + h * 0.27 * solitude
+	// Change the framing while the sky is completely veiled.
+	const sunX = w * (t < 168 ? 0.76 : 0.58)
+	const sunY = horizon - h * (t < 168 ? 0.24 : 0.21 * s.sunrise - 0.065)
 	const r = Math.min(w, h) * (0.04 + 0.027 * dawn)
+	c.save()
+	c.beginPath()
+	c.rect(0, 0, w, horizon)
+	c.clip()
 	c.globalAlpha = (1 - dark) * (1 - solitude)
 	glow(c, sunX, sunY, r * 4, '#fff2bbbd')
 	c.fillStyle = '#fff9d9'
 	c.beginPath()
 	c.arc(sunX, sunY, r, 0, 2 * PI)
 	c.fill()
+	c.restore()
 	for (let i = 0; i < 3; i++) ridge(c, w, h, i, s)
 
 	flock(c, w, h, s)
@@ -149,5 +185,6 @@ export function landscape(c: Context, w: number, h: number, s: Scene) {
 		c.globalAlpha = (0.1 + 0.6 * dawn + 0.2 * dusk) * (1 - dark) * (1 - solitude) * (0.7 + 0.3 * sin(i + 3 * t))
 		c.fillRect(sunX + (seed(i) - 0.5) * r * (1 + depth * 4) + sin(i + t) * 7, horizon + h * 0.42 * depth, 4 + seed(i + 1) * 26, 1.4)
 	}
+	sunlight(c, w, h, sunX, r, s)
 	c.globalAlpha = 1
 }
