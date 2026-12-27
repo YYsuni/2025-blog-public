@@ -328,16 +328,15 @@
   },
   {
     "slug": "openlist-local",
-    "title": "🌟 OpenList本地部署（Windows）！",
+    "title": "🎉 OpenList 本地部署指南（Windows）",
     "tags": [
       "OpenList",
       "网盘"
     ],
-    "date": "2025-07-21",
+    "date": "2025-07-21T08:00",
     "summary": "在本地电脑部署一个超级网盘集结器，当然也包含本机存储！",
     "cover": "/blogs/openlist-local/cover.webp",
-    "hidden": false,
-    "category": "教程"
+    "hidden": false
   },
   {
     "slug": "data-mining",

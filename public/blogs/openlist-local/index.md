@@ -1,5 +1,3 @@
-# 🎉 OpenList 本地部署指南（Windows）
-
 ## 📁 1. 文件准备
 
 > ⚠️ 注意：原 Alist 项目已被出售，存在数据安全隐患，推荐使用 **OpenList** 替代。
@@ -16,20 +14,15 @@
 ## 🚀 2. 启动本地服务
 
 1. 解压下载的 ZIP 文件，**默认仅包含 `openlist.exe` 文件**。
-   启动后会自动生成 `data` 目录，其他脚本为后续设置自启动使用。
-
+ 启动后会自动生成 `data` 目录，其他脚本为后续设置自启动使用。
    ![解压目录结构](https://img.131714.xyz/file/blog/Article/openlist/p2.webp)
-
 2. 进入该目录，在地址栏输入 `cmd` 回车，打开命令行窗口，执行以下命令启动服务：
-
    ```bash
-   openlist.exe server
-   # 或者
-   openlist server
+    openlist.exe server
+    # 或者
+    openlist server
    ```
-
 3. 启动成功后，命令行窗口将输出如下内容：
-
    ![服务启动效果](https://img.131714.xyz/file/blog/Article/openlist/p3.webp)
 
 ---
@@ -45,8 +38,8 @@ http://127.0.0.1:5244
 
 📌 **默认账号密码如下：**
 
-* **用户名：** `admin`
-* **密码：** 启动服务时生成（可后续修改）
+- **用户名：** `admin`
+- **密码：** 启动服务时生成（可后续修改）
 
 ![登录页面](https://img.131714.xyz/file/blog/Article/openlist/p4.webp)
 
@@ -65,8 +58,18 @@ http://127.0.0.1:5244
 
 ## 🔄 4. 设置开机自启动
 
-📦 **自启动脚本下载地址：**
-[📥 点击下载（run.vbs 脚本）](https://openlist.131714.xyz/software/OpenList%E8%87%AA%E5%90%AF%E5%8A%A8)
+1. 创建Windows批处理文件`run.bat`
+
+```bash
+.\openlist.exe server
+```
+
+2. 创建`VBScript`文件`run.vbs`来实现无窗口化运行`run.bat`
+
+```vbs
+set ws=WScript.CreateObject("WScript.Shell")
+ws.Run "run.bat",0
+```
 
 📌 步骤如下：
 
@@ -74,7 +77,6 @@ http://127.0.0.1:5244
 2. 为 `run.vbs` 创建快捷方式。
 3. 按下 `Win + R`，输入 `shell:startup` 并回车。
 4. 将快捷方式拖入打开的启动目录中：
-
    ![自启动设置步骤图](https://img.131714.xyz/file/blog/Article/openlist/p7.webp)
 
 ---
@@ -84,3 +86,4 @@ http://127.0.0.1:5244
 🎉 至此，OpenList 本地部署已经全部完成，快去享受属于自己的私有网盘服务吧！
 
 ![结尾图](https://img.131714.xyz/file/blog/Article/openlist/p8.webp)
+
