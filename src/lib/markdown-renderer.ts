@@ -162,6 +162,14 @@ export async function renderMarkdown(markdown: string): Promise<MarkdownRenderRe
 
 	marked.use({
 		renderer: {
+			link({ href, title, tokens }: Tokens.Link) {
+				const inner = this.parser.parseInline(tokens)
+				const titleAttr = title ? ` title="${escapeAttr(title)}"` : ''
+				// 外部链接新标签打开，站内/锚点/mailto 保持当前页
+				const external = /^(?:https?:)?\/\//i.test(href)
+				const target = external ? ' target="_blank" rel="noopener noreferrer"' : ''
+				return `<a href="${escapeAttr(href)}"${titleAttr}${target}>${inner}</a>`
+			},
 			heading({ tokens, depth }: Tokens.Heading) {
 				const plain = this.parser.parseInline(tokens, plainTextRenderer)
 				const id = slugify(plain)
@@ -303,7 +311,11 @@ export async function renderMarkdown(markdown: string): Promise<MarkdownRenderRe
 	})
 	await Promise.all(highlightJobs)
 
-	const html = (marked.parser(tokens) as string) || ''
+	// 原始 HTML 里的外链同样新标签打开（renderer 只管 Markdown 链接）
+	const html = ((marked.parser(tokens) as string) || '').replace(
+		/<a\s+([^>]*?href=(?:"(?:https?:)?\/\/[^"]*"|'(?:https?:)?\/\/[^']*')[^>]*?)>/gi,
+		(match, attrs: string) => (/\btarget\s*=/i.test(attrs) ? match : `<a ${attrs} target="_blank" rel="noopener noreferrer">`)
+	)
 	const result: MarkdownRenderResult = { html, toc }
 	setCachedRender(markdown, result)
 
