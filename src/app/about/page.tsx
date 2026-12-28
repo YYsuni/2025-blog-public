@@ -135,23 +135,8 @@ export default function Page() {
 								initial={{ opacity: 0, y: 14 }}
 								animate={{ opacity: 1, y: 0 }}
 								transition={{ duration: 0.3 }}
-								className='card relative overflow-hidden p-0'>
-								<img src={README_BANNER} alt='KoBariDev' className='block w-full' />
-								<div className='px-8 pt-2 text-center max-sm:px-6'>
-									<p className='text-primary text-[15px] italic'>🚀 Open Source Enthusiast ♥ | DevOps | Full Stack Learner 🚀</p>
-									<p className='mt-3 flex items-center justify-center gap-1.5'>
-										{README_BADGES.map(badge =>
-											badge.href ? (
-												<a key={badge.alt} href={badge.href} target='_blank' rel='noreferrer'>
-													<img src={badge.src} alt={badge.alt} className='h-5' />
-												</a>
-											) : (
-												<img key={badge.alt} src={badge.src} alt={badge.alt} className='h-5' />
-											)
-										)}
-									</p>
-								</div>
-								<div className='flex flex-col gap-6 p-8 pt-5 max-sm:p-6 sm:flex-row sm:items-center sm:justify-between'>
+								className='card relative p-8 max-sm:p-6'>
+								<div className='flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between'>
 									<div className='flex items-start gap-5 max-sm:flex-col max-sm:gap-4'>
 										<Link href='/avatar' className='shrink-0'>
 											<img
@@ -189,17 +174,33 @@ export default function Page() {
 							</motion.section>
 
 							{/* Two-column Bento Body */}
-							<div className='space-y-5'>
+							<div className='grid grid-cols-1 items-start gap-5 md:grid-cols-12'>
 								{/* Left: Markdown Story */}
 								<motion.article
 									initial={{ opacity: 0, y: 16 }}
 									animate={{ opacity: 1, y: 0 }}
 									transition={{ duration: 0.32, delay: 0.05 }}
-									className='card relative p-8 max-sm:p-6'>
+									className='card relative overflow-hidden p-0 md:col-span-8'>
+									{/* 左下主卡照抄 README：横幅+标语+徽章 */}
+									<img src={README_BANNER} alt='KoBariDev' className='block w-full' />
+									<div className='px-8 pt-2 text-center max-sm:px-6'>
+										<p className='text-primary text-[15px] italic'>🚀 Open Source Enthusiast ♥ | DevOps | Full Stack Learner 🚀</p>
+										<p className='mt-3 flex items-center justify-center gap-1.5'>
+											{README_BADGES.map(badge =>
+												badge.href ? (
+													<a key={badge.alt} href={badge.href} target='_blank' rel='noreferrer'>
+														<img src={badge.src} alt={badge.alt} className='h-5' />
+													</a>
+												) : (
+													<img key={badge.alt} src={badge.src} alt={badge.alt} className='h-5' />
+												)
+											)}
+										</p>
+									</div>
 									{loading ? (
-										<div className='text-secondary py-12 text-center text-sm'>加载中...</div>
+										<div className='text-secondary px-8 py-12 text-center text-sm'>加载中...</div>
 									) : (
-										<>
+										<div className='p-8 pt-5 max-sm:p-6'>
 											<div className='prose prose-sm about-readme max-w-none leading-7'>{content}</div>
 											<p className='mt-2 flex flex-wrap items-end gap-2'>
 												{README_TOOLS.map(tool => (
@@ -210,12 +211,12 @@ export default function Page() {
 											<h3 className='text-primary text-xl font-bold'>🎉贡献</h3>
 											<img src={README_SNAKE} alt='github-snake' loading='lazy' className='mt-3 w-full' />
 											<img src={README_FOOTER} alt='' loading='lazy' className='mt-6 block w-full' />
-										</>
+										</div>
 									)}
 								</motion.article>
 
 								{/* Right: Companion Sidebar Cards */}
-								<div className='grid grid-cols-1 items-start gap-5 md:grid-cols-3'>
+								<div className='space-y-5 md:col-span-4'>
 									{/* Guide / Self-hosting Card */}
 									<motion.div
 										initial={{ opacity: 0, y: 16 }}
