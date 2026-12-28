@@ -34,17 +34,6 @@ const README_BADGES = [
 	},
 	{ src: 'https://img.shields.io/badge/Status-Active-success?style=flat-square', alt: 'Status Active' }
 ]
-const README_TOOLS = [
-	{ src: 'https://media.giphy.com/media/3rCcV6sC1o2GY/giphy.gif', alt: 'C++', width: 50 },
-	{ src: 'https://media3.giphy.com/media/ln7z2eWriiQAllfVcn/200w.webp', alt: 'Python', width: 50 },
-	{ src: 'https://i.giphy.com/media/LMt9638dO8dftAjtco/200.webp', alt: 'JavaScript', width: 50 },
-	{ src: 'https://i.giphy.com/media/eNAsjO55tPbgaor7ma/200w.webp', alt: 'React', width: 50 },
-	{ src: 'https://i.giphy.com/media/IdyAQJVN2kVPNUrojM/200.webp', alt: 'Node.js', width: 50 },
-	{ src: 'https://media3.giphy.com/media/kdFc8fubgS31b8DsVu/giphy.webp', alt: 'Git', width: 50 },
-	{ src: 'https://media.giphy.com/media/SU2ic3wTfuC6JhD1lA/giphy.gif', alt: 'Linux', width: 50 },
-	{ src: 'https://media.giphy.com/media/kH1DBkPNyZPOk0BxrM/giphy.gif', alt: 'Docker', width: 100 },
-	{ src: 'https://media.giphy.com/media/SsCYf6DRFJrOpP0IoM/giphy.gif', alt: 'VSCode', width: 70 }
-]
 const README_SNAKE = 'https://raw.githubusercontent.com/kobaridev/kobaridev/output/github-contribution-grid-snake.svg'
 
 export default function Page() {
@@ -202,11 +191,6 @@ export default function Page() {
 									) : (
 										<div className='p-8 pt-5 max-sm:p-6'>
 											<div className='prose prose-sm about-readme max-w-none leading-7'>{content}</div>
-											<p className='mt-2 flex flex-wrap items-end gap-2'>
-												{README_TOOLS.map(tool => (
-													<img key={tool.alt} src={tool.src} alt={tool.alt} width={tool.width} loading='lazy' />
-												))}
-											</p>
 											<hr className='my-6 border-black/8' />
 											<h3 className='text-primary text-xl font-bold'>🎉贡献</h3>
 											<img src={README_SNAKE} alt='github-snake' loading='lazy' className='mt-3 w-full' />
