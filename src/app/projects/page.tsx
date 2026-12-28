@@ -8,6 +8,7 @@ import initialList from './list.json'
 import type { ImageItem } from './components/image-upload-dialog'
 import { useEditPage } from '@/hooks/use-edit-page'
 import { EditToolbar, EditToolbarAddButton } from '@/components/edit-toolbar'
+import { useLongPressDragSort } from '@/hooks/use-long-press-drag-sort'
 
 export default function Page() {
 	const [projects, setProjects] = useState<Project[]>(initialList as Project[])
@@ -61,16 +62,32 @@ export default function Page() {
 		setIsEditMode(false)
 	}
 
+	const { drag, orderedVisibleItems: visibleProjects, draggedItem: draggedProject, containerProps, itemProps } = useLongPressDragSort({
+		items: projects,
+		visibleItems: projects,
+		getId: project => project.url,
+		enabled: isEditMode,
+		onReorder: setProjects
+	})
+
 	return (
 		<>
 			<input ref={keyInputRef} type='file' accept='.pem' className='hidden' onChange={handlePemChange} />
 
 			<div className='flex flex-col items-center justify-center px-6 pt-32 pb-12'>
-				<div className='grid w-full max-w-[1200px] grid-cols-2 gap-6 max-md:grid-cols-1'>
-					{projects.map(project => (
-						<ProjectCard key={project.url} project={project} isEditMode={isEditMode} onUpdate={handleUpdate} onDelete={() => handleDelete(project)} />
+				<div className='grid w-full max-w-[1200px] grid-cols-2 gap-6 max-md:grid-cols-1' {...containerProps}>
+					{visibleProjects.map(project => (
+						<div key={project.url} {...itemProps(project)}>
+							<ProjectCard project={project} isEditMode={isEditMode} onUpdate={handleUpdate} onDelete={() => handleDelete(project)} />
+						</div>
 					))}
 				</div>
+
+				{drag && draggedProject && (
+					<div className='pointer-events-none fixed z-50 rotate-1 shadow-2xl' style={{ left: drag.x, top: drag.y, width: drag.width, height: drag.height }}>
+						<ProjectCard project={draggedProject} isEditMode={isEditMode} />
+					</div>
+				)}
 			</div>
 
 			<EditToolbar

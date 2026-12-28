@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { type AvatarItem } from './components/avatar-upload-dialog'
 import { BloggerCard } from './components/blogger-card'
 import { Input } from '@/components/ui'
+import { useLongPressDragSort } from '@/hooks/use-long-press-drag-sort'
 
 export type BloggerStatus = 'recent' | 'disconnected'
 
@@ -22,9 +23,10 @@ interface GridViewProps {
 	isEditMode?: boolean
 	onUpdate?: (blogger: Blogger, oldBlogger: Blogger, avatarItem?: AvatarItem) => void
 	onDelete?: (blogger: Blogger) => void
+	onReorder?: (bloggers: Blogger[]) => void
 }
 
-export default function GridView({ bloggers, isEditMode = false, onUpdate, onDelete }: GridViewProps) {
+export default function GridView({ bloggers, isEditMode = false, onUpdate, onDelete, onReorder }: GridViewProps) {
 	const [searchTerm, setSearchTerm] = useState('')
 	const [selectedCategory, setSelectedCategory] = useState<BloggerStatus>('recent')
 
@@ -36,6 +38,13 @@ export default function GridView({ bloggers, isEditMode = false, onUpdate, onDel
 		return matchesCategory && matchesSearch
 	})
 
+	const { drag, orderedVisibleItems: visibleBloggers, draggedItem: draggedBlogger, containerProps, itemProps } = useLongPressDragSort({
+		items: bloggers,
+		visibleItems: filteredBloggers,
+		getId: b => b.url,
+		enabled: isEditMode && !searchTerm,
+		onReorder
+	})
 	return (
 		<div className='mx-auto w-full max-w-7xl px-6 pt-24 pb-12'>
 			<div className='mb-8 space-y-4'>
@@ -71,11 +80,22 @@ export default function GridView({ bloggers, isEditMode = false, onUpdate, onDel
 				</div>
 			</div>
 
-			<div className='grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3'>
-				{filteredBloggers.map(blogger => (
-					<BloggerCard key={blogger.url} blogger={blogger} isEditMode={isEditMode} onUpdate={onUpdate} onDelete={() => onDelete?.(blogger)} />
+			<div className='grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3' {...containerProps}>
+				{visibleBloggers.map(blogger => (
+					<div key={blogger.url} {...itemProps(blogger)}>
+						<BloggerCard blogger={blogger} isEditMode={isEditMode} onUpdate={onUpdate} onDelete={() => onDelete?.(blogger)} />
+					</div>
 				))}
 			</div>
+
+			{/* 拖动浮层：跟随指针的卡片副本 */}
+			{drag && draggedBlogger && (
+				<div
+					className='pointer-events-none fixed z-50 rotate-1 shadow-2xl'
+					style={{ left: drag.x, top: drag.y, width: drag.width, height: drag.height }}>
+					<BloggerCard blogger={draggedBlogger} isEditMode={isEditMode} />
+				</div>
+			)}
 
 			{filteredBloggers.length === 0 && (
 				<div className='mt-12 text-center text-gray-500'>

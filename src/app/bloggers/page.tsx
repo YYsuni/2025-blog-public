@@ -73,7 +73,7 @@ export default function Page() {
 		<>
 			<input ref={keyInputRef} type='file' accept='.pem' className='hidden' onChange={handlePemChange} />
 
-			<GridView bloggers={bloggers} isEditMode={isEditMode} onUpdate={handleUpdate} onDelete={handleDelete} />
+			<GridView bloggers={bloggers} isEditMode={isEditMode} onUpdate={handleUpdate} onDelete={handleDelete} onReorder={setBloggers} />
 
 			<EditToolbar
 				isEditMode={isEditMode}
