@@ -21,6 +21,21 @@ const COLOPHON = [
 	{ label: '开源协议', value: 'MIT License' }
 ]
 
+/* 照抄 GitHub 个人主页 KoBariDev/kobaridev README 的排版素材 */
+const README_BANNER =
+	'https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=10,18,24,30&height=180&section=header&text=KoBariDev&fontSize=50&fontColor=fff&animation=fadeIn&fontY=35'
+const README_FOOTER =
+	'https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=10,18,24,30&height=120&section=footer'
+const README_BADGES = [
+	{
+		src: 'https://img.shields.io/badge/GitHub-KoBariDev-181717?style=flat-square&logo=github',
+		alt: 'GitHub KoBariDev',
+		href: 'https://github.com/kobaridev'
+	},
+	{ src: 'https://img.shields.io/badge/Status-Active-success?style=flat-square', alt: 'Status Active' }
+]
+const README_SNAKE = 'https://raw.githubusercontent.com/kobaridev/kobaridev/output/github-contribution-grid-snake.svg'
+
 export default function Page() {
 	const [data, setData] = useState<AboutData>(initialData as AboutData)
 	const [originalData, setOriginalData] = useState<AboutData>(initialData as AboutData)
@@ -154,11 +169,33 @@ export default function Page() {
 									initial={{ opacity: 0, y: 16 }}
 									animate={{ opacity: 1, y: 0 }}
 									transition={{ duration: 0.32, delay: 0.05 }}
-									className='card relative p-8 max-sm:p-6 md:col-span-8'>
+									className='card relative overflow-hidden p-0 md:col-span-8'>
+									{/* 左下主卡照抄 README：横幅+标语+徽章 */}
+									<img src={README_BANNER} alt='KoBariDev' className='block w-full' />
+									<div className='px-8 pt-2 text-center max-sm:px-6'>
+										<p className='text-primary text-[15px] italic'>🚀 Open Source Enthusiast ♥ | DevOps | Full Stack Learner 🚀</p>
+										<p className='mt-3 flex items-center justify-center gap-1.5'>
+											{README_BADGES.map(badge =>
+												badge.href ? (
+													<a key={badge.alt} href={badge.href} target='_blank' rel='noreferrer'>
+														<img src={badge.src} alt={badge.alt} className='h-5' />
+													</a>
+												) : (
+													<img key={badge.alt} src={badge.src} alt={badge.alt} className='h-5' />
+												)
+											)}
+										</p>
+									</div>
 									{loading ? (
-										<div className='text-secondary py-12 text-center text-sm'>加载中...</div>
+										<div className='text-secondary px-8 py-12 text-center text-sm'>加载中...</div>
 									) : (
-										<div className='prose prose-sm max-w-none leading-7'>{content}</div>
+										<div className='p-8 pt-5 max-sm:p-6'>
+											<div className='prose prose-sm about-readme max-w-none leading-7'>{content}</div>
+											<hr className='my-6 border-black/8' />
+											<h3 className='text-primary text-xl font-bold'>🎉贡献</h3>
+											<img src={README_SNAKE} alt='github-snake' loading='lazy' className='mt-3 w-full' />
+											<img src={README_FOOTER} alt='' loading='lazy' className='mt-6 block w-full' />
+										</div>
 									)}
 								</motion.article>
 
@@ -222,11 +259,11 @@ export default function Page() {
 										<div className='font-averia text-secondary text-xs tracking-widest uppercase'>Elsewhere</div>
 										<div className='mt-3 flex flex-col gap-1.5 text-[13px]'>
 											<a
-												href='https://qm.qq.com/q/spdpenr4k2'
+												href='https://github.com/kobaridev'
 												target='_blank'
 												rel='noreferrer'
 												className='text-primary hover:text-brand flex items-center justify-between rounded-xl px-2.5 py-2 transition-colors hover:bg-card'>
-												<span>非程序员互助 QQ 群</span>
+												<span>KoBariDev 的 GitHub</span>
 												<ArrowUpRight className='text-secondary h-3.5 w-3.5' />
 											</a>
 											<Link
