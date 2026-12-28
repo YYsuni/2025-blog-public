@@ -74,7 +74,7 @@ export default function Page() {
 		<>
 			<input ref={keyInputRef} type='file' accept='.pem' className='hidden' onChange={handlePemChange} />
 
-			<GridView shares={shares} isEditMode={isEditMode} onUpdate={handleUpdate} onDelete={handleDelete} />
+			<GridView shares={shares} isEditMode={isEditMode} onUpdate={handleUpdate} onDelete={handleDelete} onReorder={setShares} />
 
 			<EditToolbar
 				isEditMode={isEditMode}

@@ -5,15 +5,17 @@ import { useState } from 'react'
 import { type LogoItem } from './components/logo-upload-dialog'
 import { ShareCard, type Share } from './components/share-card'
 import { Input } from '@/components/ui'
+import { useLongPressDragSort } from '@/hooks/use-long-press-drag-sort'
 
 interface GridViewProps {
 	shares: Share[]
 	isEditMode?: boolean
 	onUpdate?: (share: Share, oldShare: Share, logoItem?: LogoItem) => void
 	onDelete?: (share: Share) => void
+	onReorder?: (shares: Share[]) => void
 }
 
-export default function GridView({ shares, isEditMode = false, onUpdate, onDelete }: GridViewProps) {
+export default function GridView({ shares, isEditMode = false, onUpdate, onDelete, onReorder }: GridViewProps) {
 	const [searchTerm, setSearchTerm] = useState('')
 	const [selectedTag, setSelectedTag] = useState<string>('all')
 
@@ -23,6 +25,14 @@ export default function GridView({ shares, isEditMode = false, onUpdate, onDelet
 		const matchesSearch = share.name.toLowerCase().includes(searchTerm.toLowerCase()) || share.description.toLowerCase().includes(searchTerm.toLowerCase())
 		const matchesTag = selectedTag === 'all' || share.tags.includes(selectedTag)
 		return matchesSearch && matchesTag
+	})
+
+	const { drag, orderedVisibleItems: visibleShares, draggedItem: draggedShare, containerProps, itemProps } = useLongPressDragSort({
+		items: shares,
+		visibleItems: filteredShares,
+		getId: share => share.url,
+		enabled: isEditMode && !searchTerm,
+		onReorder
 	})
 
 	return (
@@ -63,11 +73,19 @@ export default function GridView({ shares, isEditMode = false, onUpdate, onDelet
 				</div>
 			</div>
 
-			<div className='grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3'>
-				{filteredShares.map(share => (
-					<ShareCard key={share.url} share={share} isEditMode={isEditMode} onUpdate={onUpdate} onDelete={() => onDelete?.(share)} />
+			<div className='grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3' {...containerProps}>
+				{visibleShares.map(share => (
+					<div key={share.url} {...itemProps(share)}>
+						<ShareCard share={share} isEditMode={isEditMode} onUpdate={onUpdate} onDelete={() => onDelete?.(share)} />
+					</div>
 				))}
 			</div>
+
+			{drag && draggedShare && (
+				<div className='pointer-events-none fixed z-50 rotate-1 shadow-2xl' style={{ left: drag.x, top: drag.y, width: drag.width, height: drag.height }}>
+					<ShareCard share={draggedShare} isEditMode={isEditMode} />
+				</div>
+			)}
 
 			{filteredShares.length === 0 && (
 				<div className='mt-12 text-center text-gray-500'>
