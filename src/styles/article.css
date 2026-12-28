@@ -344,3 +344,26 @@ html[data-theme='penguin-ice'] .prose .md-img {
 	border: 1px solid rgba(0, 0, 0, 0.08);
 	border-radius: 8px;
 }
+
+/* About page: copy the GitHub profile README layout (no # prefixes, disc lists) */
+.prose.about-readme h3 {
+	font-size: 1.25rem;
+	font-weight: 700;
+	margin-top: 1.5em;
+	margin-bottom: 0.75em;
+}
+.prose.about-readme h3::before {
+	content: none;
+}
+.prose.about-readme h3:first-child {
+	margin-top: 0;
+}
+.prose.about-readme ul {
+	list-style-type: disc;
+}
+.prose.about-readme strong {
+	color: inherit;
+}
+.prose.about-readme hr {
+	margin: 1.5em 0;
+}

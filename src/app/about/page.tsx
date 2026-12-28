@@ -21,6 +21,32 @@ const COLOPHON = [
 	{ label: '开源协议', value: 'MIT License' }
 ]
 
+/* 照抄 GitHub 个人主页 KoBariDev/kobaridev README 的排版素材 */
+const README_BANNER =
+	'https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=10,18,24,30&height=180&section=header&text=KoBariDev&fontSize=50&fontColor=fff&animation=fadeIn&fontY=35'
+const README_FOOTER =
+	'https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=10,18,24,30&height=100&section=footer'
+const README_BADGES = [
+	{
+		src: 'https://img.shields.io/badge/GitHub-KoBariDev-181717?style=flat-square&logo=github',
+		alt: 'GitHub KoBariDev',
+		href: 'https://github.com/kobaridev'
+	},
+	{ src: 'https://img.shields.io/badge/Status-Active-success?style=flat-square', alt: 'Status Active' }
+]
+const README_TOOLS = [
+	{ src: 'https://media.giphy.com/media/3rCcV6sC1o2GY/giphy.gif', alt: 'C++', width: 50 },
+	{ src: 'https://media3.giphy.com/media/ln7z2eWriiQAllfVcn/200w.webp', alt: 'Python', width: 50 },
+	{ src: 'https://i.giphy.com/media/LMt9638dO8dftAjtco/200.webp', alt: 'JavaScript', width: 50 },
+	{ src: 'https://i.giphy.com/media/eNAsjO55tPbgaor7ma/200w.webp', alt: 'React', width: 50 },
+	{ src: 'https://i.giphy.com/media/IdyAQJVN2kVPNUrojM/200.webp', alt: 'Node.js', width: 50 },
+	{ src: 'https://media3.giphy.com/media/kdFc8fubgS31b8DsVu/giphy.webp', alt: 'Git', width: 50 },
+	{ src: 'https://media.giphy.com/media/SU2ic3wTfuC6JhD1lA/giphy.gif', alt: 'Linux', width: 50 },
+	{ src: 'https://media.giphy.com/media/kH1DBkPNyZPOk0BxrM/giphy.gif', alt: 'Docker', width: 100 },
+	{ src: 'https://media.giphy.com/media/SsCYf6DRFJrOpP0IoM/giphy.gif', alt: 'VSCode', width: 70 }
+]
+const README_SNAKE = 'https://raw.githubusercontent.com/kobaridev/kobaridev/output/github-contribution-grid-snake.svg'
+
 export default function Page() {
 	const [data, setData] = useState<AboutData>(initialData as AboutData)
 	const [originalData, setOriginalData] = useState<AboutData>(initialData as AboutData)
@@ -109,8 +135,23 @@ export default function Page() {
 								initial={{ opacity: 0, y: 14 }}
 								animate={{ opacity: 1, y: 0 }}
 								transition={{ duration: 0.3 }}
-								className='card relative p-8 max-sm:p-6'>
-								<div className='flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between'>
+								className='card relative overflow-hidden p-0'>
+								<img src={README_BANNER} alt='KoBariDev' className='block w-full' />
+								<div className='px-8 pt-2 text-center max-sm:px-6'>
+									<p className='text-primary text-[15px] italic'>🚀 Open Source Enthusiast ♥ | DevOps | Full Stack Learner 🚀</p>
+									<p className='mt-3 flex items-center justify-center gap-1.5'>
+										{README_BADGES.map(badge =>
+											badge.href ? (
+												<a key={badge.alt} href={badge.href} target='_blank' rel='noreferrer'>
+													<img src={badge.src} alt={badge.alt} className='h-5' />
+												</a>
+											) : (
+												<img key={badge.alt} src={badge.src} alt={badge.alt} className='h-5' />
+											)
+										)}
+									</p>
+								</div>
+								<div className='flex flex-col gap-6 p-8 pt-5 max-sm:p-6 sm:flex-row sm:items-center sm:justify-between'>
 									<div className='flex items-start gap-5 max-sm:flex-col max-sm:gap-4'>
 										<Link href='/avatar' className='shrink-0'>
 											<img
@@ -148,22 +189,33 @@ export default function Page() {
 							</motion.section>
 
 							{/* Two-column Bento Body */}
-							<div className='grid grid-cols-1 items-start gap-5 md:grid-cols-12'>
+							<div className='space-y-5'>
 								{/* Left: Markdown Story */}
 								<motion.article
 									initial={{ opacity: 0, y: 16 }}
 									animate={{ opacity: 1, y: 0 }}
 									transition={{ duration: 0.32, delay: 0.05 }}
-									className='card relative p-8 max-sm:p-6 md:col-span-8'>
+									className='card relative p-8 max-sm:p-6'>
 									{loading ? (
 										<div className='text-secondary py-12 text-center text-sm'>加载中...</div>
 									) : (
-										<div className='prose prose-sm max-w-none leading-7'>{content}</div>
+										<>
+											<div className='prose prose-sm about-readme max-w-none leading-7'>{content}</div>
+											<p className='mt-2 flex flex-wrap items-end gap-2'>
+												{README_TOOLS.map(tool => (
+													<img key={tool.alt} src={tool.src} alt={tool.alt} width={tool.width} loading='lazy' />
+												))}
+											</p>
+											<hr className='my-6 border-black/8' />
+											<h3 className='text-primary text-xl font-bold'>🎉贡献</h3>
+											<img src={README_SNAKE} alt='github-snake' loading='lazy' className='mt-3 w-full' />
+											<img src={README_FOOTER} alt='' loading='lazy' className='mt-6 block w-full' />
+										</>
 									)}
 								</motion.article>
 
 								{/* Right: Companion Sidebar Cards */}
-								<div className='space-y-5 md:col-span-4'>
+								<div className='grid grid-cols-1 items-start gap-5 md:grid-cols-3'>
 									{/* Guide / Self-hosting Card */}
 									<motion.div
 										initial={{ opacity: 0, y: 16 }}
