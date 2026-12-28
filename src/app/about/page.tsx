@@ -25,7 +25,7 @@ const COLOPHON = [
 const README_BANNER =
 	'https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=10,18,24,30&height=180&section=header&text=KoBariDev&fontSize=50&fontColor=fff&animation=fadeIn&fontY=35'
 const README_FOOTER =
-	'https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=10,18,24,30&height=180&section=footer'
+	'https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=10,18,24,30&height=120&section=footer'
 const README_BADGES = [
 	{
 		src: 'https://img.shields.io/badge/GitHub-KoBariDev-181717?style=flat-square&logo=github',
