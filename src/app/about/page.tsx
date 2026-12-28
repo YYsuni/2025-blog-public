@@ -222,11 +222,11 @@ export default function Page() {
 										<div className='font-averia text-secondary text-xs tracking-widest uppercase'>Elsewhere</div>
 										<div className='mt-3 flex flex-col gap-1.5 text-[13px]'>
 											<a
-												href='https://qm.qq.com/q/spdpenr4k2'
+												href='https://github.com/kobaridev'
 												target='_blank'
 												rel='noreferrer'
 												className='text-primary hover:text-brand flex items-center justify-between rounded-xl px-2.5 py-2 transition-colors hover:bg-card'>
-												<span>非程序员互助 QQ 群</span>
+												<span>KoBariDev 的 GitHub</span>
 												<ArrowUpRight className='text-secondary h-3.5 w-3.5' />
 											</a>
 											<Link

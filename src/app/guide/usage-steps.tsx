@@ -184,7 +184,7 @@ export function UsageSteps({ expandedIds, onToggleExpand }: UsageStepsProps) {
 								逛逛优秀博客
 							</Link>
 							<a
-								href='https://github.com/YYsuni/2025-blog-public/pulls'
+								href='https://github.com/kobaridev/2025-blog-public/pulls'
 								target='_blank'
 								rel='noreferrer'
 								className='text-primary inline-flex items-center gap-1.5 rounded-xl border bg-card px-3.5 py-2 text-xs font-medium transition-colors hover:bg-card hover:brightness-105'>

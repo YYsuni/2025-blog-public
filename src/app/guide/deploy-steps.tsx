@@ -29,11 +29,11 @@ export function DeploySteps({ expandedIds, completed, onToggleExpand, onToggleCo
 				<p className='text-secondary text-sm leading-relaxed'>
 					前往{' '}
 					<a
-						href='https://github.com/YYsuni/2025-blog-public'
+						href='https://github.com/kobaridev/2025-blog-public'
 						target='_blank'
 						rel='noreferrer'
 						className='text-brand font-medium underline-offset-4 hover:underline'>
-						YYsuni/2025-blog-public
+						KoBariDev/2025-blog-public
 					</a>
 					，点击右上角的 <strong className='text-primary'>Fork</strong> 按钮，将项目复刻到你自己的 GitHub 仓库中。
 				</p>
