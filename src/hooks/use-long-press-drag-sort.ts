@@ -1,10 +1,11 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 
 const LONG_PRESS_MS = 400
-const MOVE_CANCEL_PX = 8
+const MOVE_CANCEL_PX = 10
+const REORDER_COOLDOWN_MS = 90
 
 interface DragState {
 	id: string
@@ -18,9 +19,7 @@ interface DragState {
 }
 
 interface Options<T> {
-	/** 完整列表（顺序写回这里） */
 	items: T[]
-	/** 当前可见子集（分类/标签筛选后），拖动只在可见项之间换位 */
 	visibleItems: T[]
 	getId: (item: T) => string
 	enabled: boolean
@@ -28,9 +27,12 @@ interface Options<T> {
 }
 
 /**
- * 隐藏式长按拖动排序：平时无手柄/提示，编辑模式长按卡片 400ms 进入拖动，
- * 浮层跟随指针、落入其他卡片实时换位，松手提交。长按前移动超 8px 取消（不挡滚动），
- * 拖动后抑制 click 防误触跳转；按钮/链接/编辑文本上长按不触发。
+ * 隐藏式长按拖动排序。加固要点（Android 掉拖）：
+ * - 拖动期间监听 window 的 pointermove/up/cancel，不依赖容器/卡片的
+ *   pointer capture（换位重排、pointer-events 变化都会让 capture 丢失掉拖）
+ * - 非 passive touchmove preventDefault + body touch-action/overscroll 锁定，
+ *   阻止浏览器接管滚动触发 pointercancel
+ * - 换位要求指针进入目标卡片中心区且有冷却，避免边缘抖动反复换位
  */
 export function useLongPressDragSort<T>({ items, visibleItems, getId, enabled, onReorder }: Options<T>) {
 	const [drag, setDrag] = useState<DragState | null>(null)
@@ -38,6 +40,11 @@ export function useLongPressDragSort<T>({ items, visibleItems, getId, enabled, o
 	const pressRef = useRef<{ timer: number; startX: number; startY: number; pointerId: number } | null>(null)
 	const suppressClickRef = useRef(false)
 	const itemRefs = useRef(new Map<string, HTMLDivElement>())
+	const dragRef = useRef<DragState | null>(null)
+	const orderRef = useRef<string[] | null>(null)
+	const lastReorderRef = useRef(0)
+	const latestRef = useRef({ items, visibleItems, getId, onReorder })
+	latestRef.current = { items, visibleItems, getId, onReorder }
 
 	const orderedVisibleItems = dragOrder
 		? (dragOrder.map(id => visibleItems.find(item => getId(item) === id)).filter(Boolean) as T[])
@@ -50,8 +57,91 @@ export function useLongPressDragSort<T>({ items, visibleItems, getId, enabled, o
 		}
 	}
 
+	const endDrag = (commit: boolean) => {
+		cancelPress()
+		const d = dragRef.current
+		const order = orderRef.current
+		if (d && order && commit) {
+			const { items: cur, getId: gid, onReorder: cb } = latestRef.current
+			const visibleIds = new Set(order)
+			const queue = [...order]
+			const byId = new Map(cur.map(item => [gid(item), item]))
+			const next = cur.map(item => (visibleIds.has(gid(item)) ? byId.get(queue.shift()!)! : item))
+			if (next.some((item, i) => gid(item) !== gid(cur[i]))) cb?.(next)
+		}
+		dragRef.current = null
+		orderRef.current = null
+		setDrag(null)
+		setDragOrder(null)
+		window.setTimeout(() => (suppressClickRef.current = false), 80)
+	}
+	const endDragRef = useRef(endDrag)
+	endDragRef.current = endDrag
+
+	// 拖动期间全局监听 + 锁滚动
+	useEffect(() => {
+		if (!drag) return
+		const prevTouchAction = document.body.style.touchAction
+		const prevOverscroll = document.body.style.overscrollBehavior
+		document.body.style.touchAction = 'none'
+		document.body.style.overscrollBehavior = 'none'
+
+		const onMove = (e: PointerEvent) => {
+			const d = dragRef.current
+			const order = orderRef.current
+			if (!d || e.pointerId !== d.pointerId || !order) return
+			e.preventDefault()
+			const next = { ...d, x: e.clientX - d.offsetX, y: e.clientY - d.offsetY }
+			dragRef.current = next
+			setDrag(next)
+			if (performance.now() - lastReorderRef.current < REORDER_COOLDOWN_MS) return
+			const from = order.indexOf(d.id)
+			for (const id of order) {
+				if (id === d.id) continue
+				const el = itemRefs.current.get(id)
+				if (!el) continue
+				const r = el.getBoundingClientRect()
+				// 中心区判定（内缩 25%），边缘不换位防抖
+				const mx = r.width * 0.25
+				const my = r.height * 0.25
+				if (e.clientX >= r.left + mx && e.clientX <= r.right - mx && e.clientY >= r.top + my && e.clientY <= r.bottom - my) {
+					const to = order.indexOf(id)
+					if (to !== from) {
+						const nextOrder = [...order]
+						nextOrder.splice(from, 1)
+						nextOrder.splice(to, 0, d.id)
+						orderRef.current = nextOrder
+						setDragOrder(nextOrder)
+						lastReorderRef.current = performance.now()
+					}
+					break
+				}
+			}
+		}
+		const onUp = (e: PointerEvent) => {
+			if (dragRef.current && e.pointerId === dragRef.current.pointerId) endDragRef.current(true)
+		}
+		const onCancel = (e: PointerEvent) => {
+			// pointercancel 多为浏览器接管手势：已换位则提交当前顺序而非丢弃
+			if (dragRef.current && e.pointerId === dragRef.current.pointerId) endDragRef.current(true)
+		}
+		const onTouchMove = (e: TouchEvent) => e.preventDefault()
+		window.addEventListener('pointermove', onMove, { passive: false })
+		window.addEventListener('pointerup', onUp)
+		window.addEventListener('pointercancel', onCancel)
+		document.addEventListener('touchmove', onTouchMove, { passive: false })
+		return () => {
+			window.removeEventListener('pointermove', onMove)
+			window.removeEventListener('pointerup', onUp)
+			window.removeEventListener('pointercancel', onCancel)
+			document.removeEventListener('touchmove', onTouchMove)
+			document.body.style.touchAction = prevTouchAction
+			document.body.style.overscrollBehavior = prevOverscroll
+		}
+	}, [!!drag])
+
 	const onPointerDown = (e: React.PointerEvent, item: T) => {
-		if (!enabled || e.button !== 0) return
+		if (!enabled || e.button !== 0 || dragRef.current) return
 		if ((e.target as HTMLElement).closest('button, a, [contenteditable="true"], input, textarea')) return
 		cancelPress()
 		const id = getId(item)
@@ -60,74 +150,42 @@ export function useLongPressDragSort<T>({ items, visibleItems, getId, enabled, o
 		const rect = el.getBoundingClientRect()
 		const startX = e.clientX
 		const startY = e.clientY
+		const pointerId = e.pointerId
 		const timer = window.setTimeout(() => {
 			pressRef.current = null
 			suppressClickRef.current = true
-			try {
-				el.setPointerCapture(e.pointerId)
-			} catch {}
-			setDragOrder(visibleItems.map(getId))
-			setDrag({
+			const order = latestRef.current.visibleItems.map(latestRef.current.getId)
+			const state: DragState = {
 				id,
-				pointerId: e.pointerId,
+				pointerId,
 				x: rect.left,
 				y: rect.top,
 				width: rect.width,
 				height: rect.height,
 				offsetX: startX - rect.left,
 				offsetY: startY - rect.top
-			})
+			}
+			dragRef.current = state
+			orderRef.current = order
+			lastReorderRef.current = 0
+			setDragOrder(order)
+			setDrag(state)
 			navigator.vibrate?.(15)
 		}, LONG_PRESS_MS)
-		pressRef.current = { timer, startX, startY, pointerId: e.pointerId }
+		pressRef.current = { timer, startX, startY, pointerId }
 	}
 
 	const onPointerMove = (e: React.PointerEvent) => {
 		const press = pressRef.current
 		if (press && e.pointerId === press.pointerId) {
 			if (Math.hypot(e.clientX - press.startX, e.clientY - press.startY) > MOVE_CANCEL_PX) cancelPress()
-			return
 		}
-		if (!drag || e.pointerId !== drag.pointerId || !dragOrder) return
-		e.preventDefault()
-		setDrag({ ...drag, x: e.clientX - drag.offsetX, y: e.clientY - drag.offsetY })
-		const from = dragOrder.indexOf(drag.id)
-		for (const id of dragOrder) {
-			if (id === drag.id) continue
-			const el = itemRefs.current.get(id)
-			if (!el) continue
-			const r = el.getBoundingClientRect()
-			if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
-				const to = dragOrder.indexOf(id)
-				if (to !== from) {
-					const next = [...dragOrder]
-					next.splice(from, 1)
-					next.splice(to, 0, drag.id)
-					setDragOrder(next)
-				}
-				break
-			}
-		}
-	}
-
-	const endDrag = (commit: boolean) => {
-		cancelPress()
-		if (drag && dragOrder && commit) {
-			const visibleIds = new Set(dragOrder)
-			const queue = [...dragOrder]
-			const byId = new Map(items.map(item => [getId(item), item]))
-			const next = items.map(item => (visibleIds.has(getId(item)) ? byId.get(queue.shift()!)! : item))
-			if (next.some((item, i) => getId(item) !== getId(items[i]))) onReorder?.(next)
-		}
-		setDrag(null)
-		setDragOrder(null)
-		window.setTimeout(() => (suppressClickRef.current = false), 50)
 	}
 
 	const containerProps = {
 		onPointerMove,
-		onPointerUp: () => endDrag(true),
-		onPointerCancel: () => endDrag(false),
+		onPointerUp: () => cancelPress(),
+		onPointerCancel: () => cancelPress(),
 		onClickCapture: (e: React.MouseEvent) => {
 			if (suppressClickRef.current) {
 				e.preventDefault()
@@ -150,10 +208,9 @@ export function useLongPressDragSort<T>({ items, visibleItems, getId, enabled, o
 			className: cn(
 				'transition-opacity duration-150',
 				enabled && 'select-none [-webkit-touch-callout:none] [&_img]:pointer-events-none',
-				drag?.id === id && 'pointer-events-none opacity-30',
-				drag && drag.id !== id && 'pointer-events-none'
+				drag?.id === id && 'opacity-30'
 			),
-			style: drag ? { touchAction: 'none' as const } : undefined
+			style: enabled ? { touchAction: 'pan-y' as const } : undefined
 		}
 	}
 
