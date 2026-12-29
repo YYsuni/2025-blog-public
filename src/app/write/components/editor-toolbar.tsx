@@ -21,6 +21,8 @@ import {
 	LeftToRightListNumberIcon,
 	MinusSignIcon,
 	Link01Icon,
+	EyeIcon,
+	CodeXmlIcon,
 	RowInsertIcon,
 	ColumnInsertIcon,
 	RowDeleteIcon,
@@ -72,7 +74,15 @@ function ToolbarButton({ item }: { item: ToolbarItem }) {
 	)
 }
 
-export function EditorToolbar({ editor }: { editor: Editor | null }) {
+export type EditorMode = 'rich' | 'source'
+
+type EditorToolbarProps = {
+	editor: Editor | null
+	mode: EditorMode
+	onModeChange: (mode: EditorMode) => void
+}
+
+export function EditorToolbar({ editor, mode, onModeChange }: EditorToolbarProps) {
 	const state = useEditorState({
 		editor,
 		selector: ({ editor: e }) => ({
@@ -144,16 +154,44 @@ export function EditorToolbar({ editor }: { editor: Editor | null }) {
 		]
 	]
 
+	const modeOptions: { key: EditorMode; label: string; icon: IconSvgElement }[] = [
+		{ key: 'rich', label: '所见即所得', icon: EyeIcon },
+		{ key: 'source', label: '源码', icon: CodeXmlIcon }
+	]
+
 	return (
 		<div className='mb-3 flex flex-wrap items-center gap-y-1 pb-3'>
-			{groups.map((group, i) => (
-				<Fragment key={i}>
-					{i > 0 && <div className='mx-1.5 h-5 w-px bg-black/10' />}
-					{group.map(item => (
-						<ToolbarButton key={item.key} item={item} />
-					))}
-				</Fragment>
-			))}
+			{mode === 'rich' &&
+				groups.map((group, i) => (
+					<Fragment key={i}>
+						{i > 0 && <div className='mx-1.5 h-5 w-px bg-black/10' />}
+						{group.map(item => (
+							<ToolbarButton key={item.key} item={item} />
+						))}
+					</Fragment>
+				))}
+			{mode === 'source' && <span className='text-secondary text-xs'>Markdown 源码，直接修改后切回所见即所得即可</span>}
+			<div
+				className='ml-auto flex shrink-0 rounded-lg p-0.5'
+				style={{ background: 'color-mix(in srgb, var(--color-primary) 8%, transparent)' }}
+				role='tablist'
+				aria-label='编辑模式'>
+				{modeOptions.map(option => (
+					<button
+						key={option.key}
+						type='button'
+						role='tab'
+						aria-selected={mode === option.key}
+						onClick={() => onModeChange(option.key)}
+						className={cn(
+							'flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs transition-colors',
+							mode === option.key ? 'bg-article text-primary shadow-sm' : 'text-secondary hover:text-primary'
+						)}>
+						<HugeiconsIcon icon={option.icon} size={16} strokeWidth={1.8} />
+						{option.label}
+					</button>
+				))}
+			</div>
 		</div>
 	)
 }

@@ -119,6 +119,11 @@
 	font-family: var(--font-mono);
 }
 .prose pre {
+	/* Shiki puts its one-light foreground (#383A42) inline on the pre; plain
+	   (unlabelled) code inherits it and vanishes on dark themes whose pre
+	   background is dark. Theme foreground wins; highlighted spans keep
+	   their own colours. */
+	color: var(--color-primary) !important;
 	border: 1px solid rgba(0, 0, 0, 0.06);
 	padding: 1rem 1.25rem;
 	border-radius: 12px;

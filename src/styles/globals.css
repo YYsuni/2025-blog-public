@@ -24,7 +24,6 @@
 		'Hiragino Sans GB', 'Microsoft YaHei', Arial;
 }
 
-
 @utility scrollbar-none {
 	scrollbar-width: none;
 	&::-webkit-scrollbar {
@@ -217,11 +216,137 @@
 .tiptap-editor.prose pre {
 	white-space: pre-wrap;
 	word-break: break-word;
+	/* Plain code text follows the theme foreground (dark on light themes,
+	   light on lotus-moonlight) instead of a fixed grey */
+	color: var(--color-primary);
+	background: color-mix(in srgb, var(--color-primary) 5%, transparent);
+	border-color: color-mix(in srgb, var(--color-primary) 14%, transparent);
 }
 
 .tiptap-editor.prose pre code {
 	display: block;
 	white-space: inherit;
+}
+
+/* Code block NodeView: pre + Typora-style language box at bottom-right */
+.tiptap-editor .code-block-node {
+	margin: 1em 0 1.5em;
+}
+
+.tiptap-editor .code-block-node pre {
+	margin: 0;
+}
+
+.tiptap-editor .code-block-language {
+	position: relative;
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 0.375rem;
+}
+
+/* lowlight (highlight.js) token colours in the editor, light themes */
+.tiptap-editor .hljs-keyword,
+.tiptap-editor .hljs-selector-tag,
+.tiptap-editor .hljs-doctag,
+.tiptap-editor .hljs-template-tag {
+	color: #cf222e;
+}
+.tiptap-editor .hljs-string,
+.tiptap-editor .hljs-regexp,
+.tiptap-editor .hljs-addition {
+	color: #116329;
+}
+.tiptap-editor .hljs-number,
+.tiptap-editor .hljs-literal,
+.tiptap-editor .hljs-attr,
+.tiptap-editor .hljs-attribute,
+.tiptap-editor .hljs-variable,
+.tiptap-editor .hljs-template-variable,
+.tiptap-editor .hljs-selector-attr,
+.tiptap-editor .hljs-selector-class,
+.tiptap-editor .hljs-selector-id {
+	color: #0550ae;
+}
+.tiptap-editor .hljs-title,
+.tiptap-editor .hljs-section {
+	color: #8250df;
+}
+.tiptap-editor .hljs-type,
+.tiptap-editor .hljs-built_in,
+.tiptap-editor .hljs-class .hljs-title {
+	color: #953800;
+}
+.tiptap-editor .hljs-name,
+.tiptap-editor .hljs-tag {
+	color: #116329;
+}
+.tiptap-editor .hljs-meta,
+.tiptap-editor .hljs-symbol,
+.tiptap-editor .hljs-bullet,
+.tiptap-editor .hljs-link {
+	color: #6e7781;
+}
+.tiptap-editor .hljs-comment,
+.tiptap-editor .hljs-quote {
+	color: var(--color-secondary);
+	font-style: italic;
+}
+.tiptap-editor .hljs-deletion {
+	color: #cf222e;
+}
+.tiptap-editor .hljs-emphasis {
+	font-style: italic;
+}
+.tiptap-editor .hljs-strong {
+	font-weight: 700;
+}
+
+/* Same tokens on the dark lotus-moonlight editor card */
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-keyword,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-selector-tag,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-doctag,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-template-tag,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-deletion {
+	color: #ff7b72;
+}
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-string,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-regexp,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-addition {
+	color: #a5d6ff;
+}
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-number,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-literal,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-attr,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-attribute,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-selector-attr,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-selector-class,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-selector-id {
+	color: #79c0ff;
+}
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-title,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-section {
+	color: #d2a8ff;
+}
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-type,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-built_in,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-variable,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-template-variable,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-class .hljs-title {
+	color: #ffa657;
+}
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-name,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-tag {
+	color: #7ee787;
+}
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-meta,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-symbol,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-bullet,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-link {
+	color: #a5d6ff;
+}
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-comment,
+html[data-theme='lotus-moonlight'] .tiptap-editor .hljs-quote {
+	color: #8b949e;
 }
 
 .tiptap-editor p.is-editor-empty:first-child::before {
